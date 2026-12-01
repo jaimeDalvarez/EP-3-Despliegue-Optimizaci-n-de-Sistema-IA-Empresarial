@@ -1,0 +1,28 @@
+Kernel: python3 (/home/ec2-user/anaconda3/envs/python3/bin/python)
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/ec2-user/anaconda3/envs/python3/bin/python -m pip install --upgrade pip
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796111260.987948   42346 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+TF 2.22.0 | sklearn 1.7.2 | pandas 2.3.3
+=== 1/2 Notebook: entrenamiento, evaluación y despliegue (Tue Dec  1 07:47:46 UTC 2026) ===
+[NbConvertApp] Converting notebook modelo_IA_ShopFast.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796111270.816514   42496 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[NbConvertApp] Writing 296980 bytes to modelo_IA_ShopFast.ipynb
+=== 2/2 EC2 de la aplicación (Tue Dec  1 07:52:49 UTC 2026) ===
+Código y .env subidos a s3://sagemaker-us-east-1-252628638180/shopfast/app/
+Traceback (most recent call last):
+  File "/home/ec2-user/SageMaker/ShopFast_EP3/infra/lanzar_ec2.py", line 139, in <module>
+    main()
+  File "/home/ec2-user/SageMaker/ShopFast_EP3/infra/lanzar_ec2.py", line 99, in main
+    ec2.authorize_security_group_ingress(GroupId=sg, IpPermissions=[
+  File "/home/ec2-user/anaconda3/envs/python3/lib/python3.10/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/home/ec2-user/anaconda3/envs/python3/lib/python3.10/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/home/ec2-user/anaconda3/envs/python3/lib/python3.10/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (InvalidParameterValue) when calling the AuthorizeSecurityGroupIngress operation: Invalid rule description. Valid descriptions are strings less than 256 characters from the following set:  a-zA-Z0-9. _-:/()#,@[]+=&;{}!$*

@@ -1,0 +1,2501 @@
+product_id,categoria,precio
+PROD_0001,Monitores y Pantallas,661.99
+PROD_0002,Accesorios y Periféricos,33.99
+PROD_0003,Smart Home y IoT,180.99
+PROD_0004,Monitores y Pantallas,255.99
+PROD_0005,Audio y Audífonos,45.99
+PROD_0006,Almacenamiento y Redes,73.99
+PROD_0007,Smart Home y IoT,97.99
+PROD_0008,Smart Home y IoT,32.99
+PROD_0009,Monitores y Pantallas,386.99
+PROD_0010,Laptops y Computadores,1479.99
+PROD_0011,Audio y Audífonos,250.99
+PROD_0012,Monitores y Pantallas,649.99
+PROD_0013,Audio y Audífonos,180.99
+PROD_0014,Audio y Audífonos,103.99
+PROD_0015,Almacenamiento y Redes,47.99
+PROD_0016,Smart Home y IoT,165.99
+PROD_0017,Accesorios y Periféricos,106.99
+PROD_0018,Almacenamiento y Redes,84.99
+PROD_0019,Almacenamiento y Redes,37.99
+PROD_0020,Audio y Audífonos,35.99
+PROD_0021,Gaming y Consolas,287.99
+PROD_0022,Smart Home y IoT,154.99
+PROD_0023,Laptops y Computadores,1840.99
+PROD_0024,Almacenamiento y Redes,52.99
+PROD_0025,Accesorios y Periféricos,119.99
+PROD_0026,Gaming y Consolas,68.99
+PROD_0027,Gaming y Consolas,80.99
+PROD_0028,Laptops y Computadores,1675.99
+PROD_0029,Almacenamiento y Redes,162.99
+PROD_0030,Accesorios y Periféricos,70.99
+PROD_0031,Smart Home y IoT,47.99
+PROD_0032,Smartphones y Telefonía,724.99
+PROD_0033,Accesorios y Periféricos,89.99
+PROD_0034,Laptops y Computadores,1347.99
+PROD_0035,Gaming y Consolas,98.99
+PROD_0036,Smart Home y IoT,83.99
+PROD_0037,Accesorios y Periféricos,158.99
+PROD_0038,Smartphones y Telefonía,1174.99
+PROD_0039,Smartphones y Telefonía,340.99
+PROD_0040,Audio y Audífonos,238.99
+PROD_0041,Audio y Audífonos,204.99
+PROD_0042,Monitores y Pantallas,274.99
+PROD_0043,Laptops y Computadores,2154.99
+PROD_0044,Almacenamiento y Redes,59.99
+PROD_0045,Accesorios y Periféricos,26.99
+PROD_0046,Accesorios y Periféricos,57.99
+PROD_0047,Almacenamiento y Redes,193.99
+PROD_0048,Monitores y Pantallas,624.99
+PROD_0049,Gaming y Consolas,257.99
+PROD_0050,Gaming y Consolas,642.99
+PROD_0051,Monitores y Pantallas,709.99
+PROD_0052,Gaming y Consolas,312.99
+PROD_0053,Audio y Audífonos,182.99
+PROD_0054,Accesorios y Periféricos,163.99
+PROD_0055,Monitores y Pantallas,307.99
+PROD_0056,Accesorios y Periféricos,165.99
+PROD_0057,Almacenamiento y Redes,144.99
+PROD_0058,Smartphones y Telefonía,919.99
+PROD_0059,Audio y Audífonos,257.99
+PROD_0060,Smart Home y IoT,69.99
+PROD_0061,Audio y Audífonos,340.99
+PROD_0062,Monitores y Pantallas,700.99
+PROD_0063,Smart Home y IoT,83.99
+PROD_0064,Smartphones y Telefonía,617.99
+PROD_0065,Monitores y Pantallas,363.99
+PROD_0066,Laptops y Computadores,693.99
+PROD_0067,Accesorios y Periféricos,174.99
+PROD_0068,Smartphones y Telefonía,839.99
+PROD_0069,Accesorios y Periféricos,142.99
+PROD_0070,Gaming y Consolas,631.99
+PROD_0071,Laptops y Computadores,824.99
+PROD_0072,Laptops y Computadores,705.99
+PROD_0073,Smartphones y Telefonía,503.99
+PROD_0074,Laptops y Computadores,1175.99
+PROD_0075,Smart Home y IoT,165.99
+PROD_0076,Laptops y Computadores,700.99
+PROD_0077,Accesorios y Periféricos,20.99
+PROD_0078,Accesorios y Periféricos,124.99
+PROD_0079,Monitores y Pantallas,693.99
+PROD_0080,Accesorios y Periféricos,111.99
+PROD_0081,Monitores y Pantallas,259.99
+PROD_0082,Accesorios y Periféricos,59.99
+PROD_0083,Smart Home y IoT,146.99
+PROD_0084,Almacenamiento y Redes,27.99
+PROD_0085,Monitores y Pantallas,426.99
+PROD_0086,Audio y Audífonos,127.99
+PROD_0087,Gaming y Consolas,74.99
+PROD_0088,Smartphones y Telefonía,1185.99
+PROD_0089,Accesorios y Periféricos,15.99
+PROD_0090,Laptops y Computadores,1549.99
+PROD_0091,Almacenamiento y Redes,110.99
+PROD_0092,Accesorios y Periféricos,95.99
+PROD_0093,Laptops y Computadores,650.99
+PROD_0094,Gaming y Consolas,234.99
+PROD_0095,Gaming y Consolas,170.99
+PROD_0096,Gaming y Consolas,631.99
+PROD_0097,Laptops y Computadores,1610.99
+PROD_0098,Accesorios y Periféricos,157.99
+PROD_0099,Gaming y Consolas,465.99
+PROD_0100,Smart Home y IoT,237.99
+PROD_0101,Monitores y Pantallas,457.99
+PROD_0102,Laptops y Computadores,1963.99
+PROD_0103,Laptops y Computadores,454.99
+PROD_0104,Accesorios y Periféricos,128.99
+PROD_0105,Laptops y Computadores,787.99
+PROD_0106,Laptops y Computadores,1108.99
+PROD_0107,Gaming y Consolas,113.99
+PROD_0108,Accesorios y Periféricos,179.99
+PROD_0109,Gaming y Consolas,635.99
+PROD_0110,Monitores y Pantallas,711.99
+PROD_0111,Almacenamiento y Redes,132.99
+PROD_0112,Monitores y Pantallas,716.99
+PROD_0113,Almacenamiento y Redes,84.99
+PROD_0114,Gaming y Consolas,534.99
+PROD_0115,Monitores y Pantallas,662.99
+PROD_0116,Accesorios y Periféricos,149.99
+PROD_0117,Smartphones y Telefonía,721.99
+PROD_0118,Gaming y Consolas,244.99
+PROD_0119,Almacenamiento y Redes,98.99
+PROD_0120,Smart Home y IoT,114.99
+PROD_0121,Almacenamiento y Redes,67.99
+PROD_0122,Smart Home y IoT,79.99
+PROD_0123,Laptops y Computadores,1485.99
+PROD_0124,Monitores y Pantallas,540.99
+PROD_0125,Smart Home y IoT,113.99
+PROD_0126,Almacenamiento y Redes,123.99
+PROD_0127,Laptops y Computadores,445.99
+PROD_0128,Smartphones y Telefonía,548.99
+PROD_0129,Accesorios y Periféricos,110.99
+PROD_0130,Accesorios y Periféricos,114.99
+PROD_0131,Accesorios y Periféricos,148.99
+PROD_0132,Smart Home y IoT,239.99
+PROD_0133,Smartphones y Telefonía,355.99
+PROD_0134,Smart Home y IoT,171.99
+PROD_0135,Monitores y Pantallas,285.99
+PROD_0136,Smart Home y IoT,42.99
+PROD_0137,Smartphones y Telefonía,518.99
+PROD_0138,Smartphones y Telefonía,659.99
+PROD_0139,Monitores y Pantallas,313.99
+PROD_0140,Smartphones y Telefonía,992.99
+PROD_0141,Almacenamiento y Redes,81.99
+PROD_0142,Smartphones y Telefonía,901.99
+PROD_0143,Accesorios y Periféricos,82.99
+PROD_0144,Almacenamiento y Redes,55.99
+PROD_0145,Almacenamiento y Redes,55.99
+PROD_0146,Monitores y Pantallas,601.99
+PROD_0147,Audio y Audífonos,208.99
+PROD_0148,Audio y Audífonos,337.99
+PROD_0149,Smartphones y Telefonía,995.99
+PROD_0150,Almacenamiento y Redes,28.99
+PROD_0151,Audio y Audífonos,333.99
+PROD_0152,Audio y Audífonos,290.99
+PROD_0153,Smartphones y Telefonía,388.99
+PROD_0154,Audio y Audífonos,223.99
+PROD_0155,Smart Home y IoT,214.99
+PROD_0156,Laptops y Computadores,1035.99
+PROD_0157,Monitores y Pantallas,650.99
+PROD_0158,Laptops y Computadores,1880.99
+PROD_0159,Smartphones y Telefonía,850.99
+PROD_0160,Accesorios y Periféricos,117.99
+PROD_0161,Monitores y Pantallas,518.99
+PROD_0162,Smartphones y Telefonía,923.99
+PROD_0163,Almacenamiento y Redes,62.99
+PROD_0164,Accesorios y Periféricos,18.99
+PROD_0165,Laptops y Computadores,1492.99
+PROD_0166,Smartphones y Telefonía,393.99
+PROD_0167,Almacenamiento y Redes,138.99
+PROD_0168,Monitores y Pantallas,791.99
+PROD_0169,Monitores y Pantallas,592.99
+PROD_0170,Gaming y Consolas,306.99
+PROD_0171,Almacenamiento y Redes,157.99
+PROD_0172,Smart Home y IoT,57.99
+PROD_0173,Audio y Audífonos,259.99
+PROD_0174,Accesorios y Periféricos,59.99
+PROD_0175,Almacenamiento y Redes,36.99
+PROD_0176,Gaming y Consolas,164.99
+PROD_0177,Audio y Audífonos,98.99
+PROD_0178,Audio y Audífonos,47.99
+PROD_0179,Smartphones y Telefonía,220.99
+PROD_0180,Audio y Audífonos,100.99
+PROD_0181,Smart Home y IoT,223.99
+PROD_0182,Monitores y Pantallas,481.99
+PROD_0183,Gaming y Consolas,249.99
+PROD_0184,Audio y Audífonos,347.99
+PROD_0185,Smartphones y Telefonía,735.99
+PROD_0186,Smart Home y IoT,131.99
+PROD_0187,Laptops y Computadores,1411.99
+PROD_0188,Monitores y Pantallas,238.99
+PROD_0189,Monitores y Pantallas,256.99
+PROD_0190,Gaming y Consolas,107.99
+PROD_0191,Monitores y Pantallas,633.99
+PROD_0192,Audio y Audífonos,240.99
+PROD_0193,Smartphones y Telefonía,1123.99
+PROD_0194,Monitores y Pantallas,391.99
+PROD_0195,Monitores y Pantallas,794.99
+PROD_0196,Laptops y Computadores,1371.99
+PROD_0197,Laptops y Computadores,1337.99
+PROD_0198,Accesorios y Periféricos,29.99
+PROD_0199,Smart Home y IoT,57.99
+PROD_0200,Audio y Audífonos,278.99
+PROD_0201,Monitores y Pantallas,144.99
+PROD_0202,Almacenamiento y Redes,72.99
+PROD_0203,Monitores y Pantallas,179.99
+PROD_0204,Smartphones y Telefonía,730.99
+PROD_0205,Accesorios y Periféricos,80.99
+PROD_0206,Smart Home y IoT,161.99
+PROD_0207,Almacenamiento y Redes,203.99
+PROD_0208,Accesorios y Periféricos,178.99
+PROD_0209,Gaming y Consolas,174.99
+PROD_0210,Smart Home y IoT,55.99
+PROD_0211,Monitores y Pantallas,378.99
+PROD_0212,Monitores y Pantallas,709.99
+PROD_0213,Smart Home y IoT,203.99
+PROD_0214,Monitores y Pantallas,174.99
+PROD_0215,Audio y Audífonos,80.99
+PROD_0216,Smart Home y IoT,105.99
+PROD_0217,Accesorios y Periféricos,120.99
+PROD_0218,Smart Home y IoT,58.99
+PROD_0219,Almacenamiento y Redes,204.99
+PROD_0220,Monitores y Pantallas,531.99
+PROD_0221,Audio y Audífonos,81.99
+PROD_0222,Audio y Audífonos,154.99
+PROD_0223,Gaming y Consolas,270.99
+PROD_0224,Accesorios y Periféricos,18.99
+PROD_0225,Laptops y Computadores,2133.99
+PROD_0226,Laptops y Computadores,2137.99
+PROD_0227,Smart Home y IoT,98.99
+PROD_0228,Gaming y Consolas,313.99
+PROD_0229,Smartphones y Telefonía,822.99
+PROD_0230,Smart Home y IoT,165.99
+PROD_0231,Gaming y Consolas,140.99
+PROD_0232,Accesorios y Periféricos,143.99
+PROD_0233,Accesorios y Periféricos,24.99
+PROD_0234,Accesorios y Periféricos,24.99
+PROD_0235,Accesorios y Periféricos,176.99
+PROD_0236,Accesorios y Periféricos,37.99
+PROD_0237,Gaming y Consolas,231.99
+PROD_0238,Gaming y Consolas,464.99
+PROD_0239,Audio y Audífonos,190.99
+PROD_0240,Almacenamiento y Redes,182.99
+PROD_0241,Laptops y Computadores,950.99
+PROD_0242,Monitores y Pantallas,477.99
+PROD_0243,Accesorios y Periféricos,36.99
+PROD_0244,Smartphones y Telefonía,621.99
+PROD_0245,Monitores y Pantallas,369.99
+PROD_0246,Gaming y Consolas,546.99
+PROD_0247,Smartphones y Telefonía,957.99
+PROD_0248,Smartphones y Telefonía,586.99
+PROD_0249,Smartphones y Telefonía,169.99
+PROD_0250,Audio y Audífonos,271.99
+PROD_0251,Gaming y Consolas,370.99
+PROD_0252,Smartphones y Telefonía,162.99
+PROD_0253,Accesorios y Periféricos,175.99
+PROD_0254,Smart Home y IoT,240.99
+PROD_0255,Smartphones y Telefonía,264.99
+PROD_0256,Audio y Audífonos,172.99
+PROD_0257,Monitores y Pantallas,186.99
+PROD_0258,Gaming y Consolas,139.99
+PROD_0259,Almacenamiento y Redes,166.99
+PROD_0260,Audio y Audífonos,146.99
+PROD_0261,Smartphones y Telefonía,631.99
+PROD_0262,Gaming y Consolas,584.99
+PROD_0263,Smart Home y IoT,202.99
+PROD_0264,Smartphones y Telefonía,872.99
+PROD_0265,Audio y Audífonos,107.99
+PROD_0266,Laptops y Computadores,468.99
+PROD_0267,Accesorios y Periféricos,90.99
+PROD_0268,Almacenamiento y Redes,151.99
+PROD_0269,Monitores y Pantallas,552.99
+PROD_0270,Audio y Audífonos,46.99
+PROD_0271,Gaming y Consolas,139.99
+PROD_0272,Almacenamiento y Redes,121.99
+PROD_0273,Almacenamiento y Redes,27.99
+PROD_0274,Almacenamiento y Redes,162.99
+PROD_0275,Smartphones y Telefonía,224.99
+PROD_0276,Accesorios y Periféricos,172.99
+PROD_0277,Smartphones y Telefonía,520.99
+PROD_0278,Gaming y Consolas,259.99
+PROD_0279,Smartphones y Telefonía,843.99
+PROD_0280,Laptops y Computadores,712.99
+PROD_0281,Accesorios y Periféricos,123.99
+PROD_0282,Accesorios y Periféricos,58.99
+PROD_0283,Gaming y Consolas,98.99
+PROD_0284,Monitores y Pantallas,320.99
+PROD_0285,Laptops y Computadores,1523.99
+PROD_0286,Audio y Audífonos,91.99
+PROD_0287,Smartphones y Telefonía,795.99
+PROD_0288,Smart Home y IoT,171.99
+PROD_0289,Smartphones y Telefonía,193.99
+PROD_0290,Almacenamiento y Redes,179.99
+PROD_0291,Smartphones y Telefonía,1178.99
+PROD_0292,Audio y Audífonos,213.99
+PROD_0293,Smartphones y Telefonía,1001.99
+PROD_0294,Laptops y Computadores,630.99
+PROD_0295,Laptops y Computadores,2070.99
+PROD_0296,Accesorios y Periféricos,75.99
+PROD_0297,Gaming y Consolas,313.99
+PROD_0298,Monitores y Pantallas,760.99
+PROD_0299,Smart Home y IoT,56.99
+PROD_0300,Almacenamiento y Redes,196.99
+PROD_0301,Smartphones y Telefonía,449.99
+PROD_0302,Smartphones y Telefonía,1053.99
+PROD_0303,Audio y Audífonos,323.99
+PROD_0304,Gaming y Consolas,502.99
+PROD_0305,Laptops y Computadores,1915.99
+PROD_0306,Smart Home y IoT,200.99
+PROD_0307,Accesorios y Periféricos,43.99
+PROD_0308,Laptops y Computadores,2171.99
+PROD_0309,Almacenamiento y Redes,28.99
+PROD_0310,Gaming y Consolas,128.99
+PROD_0311,Almacenamiento y Redes,183.99
+PROD_0312,Monitores y Pantallas,463.99
+PROD_0313,Accesorios y Periféricos,135.99
+PROD_0314,Monitores y Pantallas,520.99
+PROD_0315,Audio y Audífonos,121.99
+PROD_0316,Almacenamiento y Redes,157.99
+PROD_0317,Audio y Audífonos,231.99
+PROD_0318,Smartphones y Telefonía,317.99
+PROD_0319,Monitores y Pantallas,125.99
+PROD_0320,Gaming y Consolas,485.99
+PROD_0321,Almacenamiento y Redes,39.99
+PROD_0322,Smart Home y IoT,205.99
+PROD_0323,Accesorios y Periféricos,106.99
+PROD_0324,Laptops y Computadores,1508.99
+PROD_0325,Gaming y Consolas,262.99
+PROD_0326,Gaming y Consolas,382.99
+PROD_0327,Audio y Audífonos,271.99
+PROD_0328,Monitores y Pantallas,626.99
+PROD_0329,Almacenamiento y Redes,211.99
+PROD_0330,Almacenamiento y Redes,84.99
+PROD_0331,Smartphones y Telefonía,470.99
+PROD_0332,Smartphones y Telefonía,1195.99
+PROD_0333,Accesorios y Periféricos,88.99
+PROD_0334,Audio y Audífonos,312.99
+PROD_0335,Gaming y Consolas,284.99
+PROD_0336,Almacenamiento y Redes,158.99
+PROD_0337,Smart Home y IoT,165.99
+PROD_0338,Audio y Audífonos,282.99
+PROD_0339,Accesorios y Periféricos,111.99
+PROD_0340,Accesorios y Periféricos,120.99
+PROD_0341,Audio y Audífonos,212.99
+PROD_0342,Accesorios y Periféricos,107.99
+PROD_0343,Audio y Audífonos,244.99
+PROD_0344,Laptops y Computadores,885.99
+PROD_0345,Audio y Audífonos,186.99
+PROD_0346,Monitores y Pantallas,159.99
+PROD_0347,Audio y Audífonos,279.99
+PROD_0348,Accesorios y Periféricos,144.99
+PROD_0349,Almacenamiento y Redes,107.99
+PROD_0350,Monitores y Pantallas,342.99
+PROD_0351,Accesorios y Periféricos,29.99
+PROD_0352,Smartphones y Telefonía,777.99
+PROD_0353,Smartphones y Telefonía,1197.99
+PROD_0354,Almacenamiento y Redes,148.99
+PROD_0355,Almacenamiento y Redes,146.99
+PROD_0356,Monitores y Pantallas,199.99
+PROD_0357,Laptops y Computadores,1911.99
+PROD_0358,Almacenamiento y Redes,133.99
+PROD_0359,Smartphones y Telefonía,343.99
+PROD_0360,Audio y Audífonos,133.99
+PROD_0361,Accesorios y Periféricos,18.99
+PROD_0362,Smartphones y Telefonía,436.99
+PROD_0363,Smartphones y Telefonía,463.99
+PROD_0364,Laptops y Computadores,866.99
+PROD_0365,Monitores y Pantallas,712.99
+PROD_0366,Monitores y Pantallas,246.99
+PROD_0367,Gaming y Consolas,324.99
+PROD_0368,Laptops y Computadores,639.99
+PROD_0369,Audio y Audífonos,261.99
+PROD_0370,Monitores y Pantallas,416.99
+PROD_0371,Accesorios y Periféricos,140.99
+PROD_0372,Almacenamiento y Redes,141.99
+PROD_0373,Laptops y Computadores,1751.99
+PROD_0374,Almacenamiento y Redes,210.99
+PROD_0375,Smartphones y Telefonía,209.99
+PROD_0376,Accesorios y Periféricos,57.99
+PROD_0377,Accesorios y Periféricos,164.99
+PROD_0378,Smartphones y Telefonía,435.99
+PROD_0379,Laptops y Computadores,1209.99
+PROD_0380,Smartphones y Telefonía,218.99
+PROD_0381,Almacenamiento y Redes,26.99
+PROD_0382,Gaming y Consolas,593.99
+PROD_0383,Accesorios y Periféricos,102.99
+PROD_0384,Smart Home y IoT,105.99
+PROD_0385,Smart Home y IoT,34.99
+PROD_0386,Almacenamiento y Redes,212.99
+PROD_0387,Audio y Audífonos,328.99
+PROD_0388,Monitores y Pantallas,404.99
+PROD_0389,Smartphones y Telefonía,916.99
+PROD_0390,Smartphones y Telefonía,418.99
+PROD_0391,Audio y Audífonos,88.99
+PROD_0392,Audio y Audífonos,175.99
+PROD_0393,Almacenamiento y Redes,141.99
+PROD_0394,Almacenamiento y Redes,42.99
+PROD_0395,Audio y Audífonos,97.99
+PROD_0396,Accesorios y Periféricos,154.99
+PROD_0397,Almacenamiento y Redes,124.99
+PROD_0398,Gaming y Consolas,565.99
+PROD_0399,Almacenamiento y Redes,33.99
+PROD_0400,Smartphones y Telefonía,720.99
+PROD_0401,Almacenamiento y Redes,111.99
+PROD_0402,Accesorios y Periféricos,41.99
+PROD_0403,Audio y Audífonos,300.99
+PROD_0404,Smartphones y Telefonía,634.99
+PROD_0405,Almacenamiento y Redes,149.99
+PROD_0406,Accesorios y Periféricos,24.99
+PROD_0407,Gaming y Consolas,533.99
+PROD_0408,Almacenamiento y Redes,29.99
+PROD_0409,Accesorios y Periféricos,47.99
+PROD_0410,Gaming y Consolas,148.99
+PROD_0411,Audio y Audífonos,270.99
+PROD_0412,Almacenamiento y Redes,60.99
+PROD_0413,Gaming y Consolas,577.99
+PROD_0414,Smartphones y Telefonía,400.99
+PROD_0415,Audio y Audífonos,344.99
+PROD_0416,Smartphones y Telefonía,178.99
+PROD_0417,Smart Home y IoT,131.99
+PROD_0418,Laptops y Computadores,1369.99
+PROD_0419,Almacenamiento y Redes,40.99
+PROD_0420,Gaming y Consolas,542.99
+PROD_0421,Laptops y Computadores,1795.99
+PROD_0422,Laptops y Computadores,766.99
+PROD_0423,Gaming y Consolas,221.99
+PROD_0424,Audio y Audífonos,212.99
+PROD_0425,Almacenamiento y Redes,179.99
+PROD_0426,Smart Home y IoT,230.99
+PROD_0427,Smartphones y Telefonía,315.99
+PROD_0428,Accesorios y Periféricos,145.99
+PROD_0429,Smartphones y Telefonía,1049.99
+PROD_0430,Accesorios y Periféricos,60.99
+PROD_0431,Smartphones y Telefonía,297.99
+PROD_0432,Gaming y Consolas,160.99
+PROD_0433,Smart Home y IoT,173.99
+PROD_0434,Almacenamiento y Redes,107.99
+PROD_0435,Accesorios y Periféricos,28.99
+PROD_0436,Almacenamiento y Redes,180.99
+PROD_0437,Almacenamiento y Redes,212.99
+PROD_0438,Almacenamiento y Redes,216.99
+PROD_0439,Monitores y Pantallas,551.99
+PROD_0440,Audio y Audífonos,311.99
+PROD_0441,Smartphones y Telefonía,319.99
+PROD_0442,Almacenamiento y Redes,131.99
+PROD_0443,Smartphones y Telefonía,904.99
+PROD_0444,Almacenamiento y Redes,35.99
+PROD_0445,Accesorios y Periféricos,45.99
+PROD_0446,Audio y Audífonos,290.99
+PROD_0447,Audio y Audífonos,255.99
+PROD_0448,Gaming y Consolas,332.99
+PROD_0449,Monitores y Pantallas,431.99
+PROD_0450,Gaming y Consolas,346.99
+PROD_0451,Gaming y Consolas,250.99
+PROD_0452,Gaming y Consolas,476.99
+PROD_0453,Gaming y Consolas,109.99
+PROD_0454,Gaming y Consolas,134.99
+PROD_0455,Smart Home y IoT,128.99
+PROD_0456,Audio y Audífonos,236.99
+PROD_0457,Gaming y Consolas,260.99
+PROD_0458,Almacenamiento y Redes,113.99
+PROD_0459,Audio y Audífonos,230.99
+PROD_0460,Audio y Audífonos,244.99
+PROD_0461,Laptops y Computadores,1634.99
+PROD_0462,Smart Home y IoT,67.99
+PROD_0463,Gaming y Consolas,185.99
+PROD_0464,Smartphones y Telefonía,442.99
+PROD_0465,Accesorios y Periféricos,129.99
+PROD_0466,Monitores y Pantallas,327.99
+PROD_0467,Almacenamiento y Redes,26.99
+PROD_0468,Smartphones y Telefonía,835.99
+PROD_0469,Smart Home y IoT,221.99
+PROD_0470,Accesorios y Periféricos,144.99
+PROD_0471,Smart Home y IoT,86.99
+PROD_0472,Almacenamiento y Redes,153.99
+PROD_0473,Audio y Audífonos,60.99
+PROD_0474,Accesorios y Periféricos,90.99
+PROD_0475,Audio y Audífonos,202.99
+PROD_0476,Almacenamiento y Redes,214.99
+PROD_0477,Smartphones y Telefonía,593.99
+PROD_0478,Almacenamiento y Redes,167.99
+PROD_0479,Smartphones y Telefonía,443.99
+PROD_0480,Accesorios y Periféricos,62.99
+PROD_0481,Accesorios y Periféricos,138.99
+PROD_0482,Gaming y Consolas,60.99
+PROD_0483,Smart Home y IoT,189.99
+PROD_0484,Gaming y Consolas,547.99
+PROD_0485,Smart Home y IoT,221.99
+PROD_0486,Gaming y Consolas,471.99
+PROD_0487,Audio y Audífonos,55.99
+PROD_0488,Accesorios y Periféricos,16.99
+PROD_0489,Smartphones y Telefonía,465.99
+PROD_0490,Smart Home y IoT,94.99
+PROD_0491,Almacenamiento y Redes,168.99
+PROD_0492,Smart Home y IoT,228.99
+PROD_0493,Smartphones y Telefonía,850.99
+PROD_0494,Gaming y Consolas,584.99
+PROD_0495,Smart Home y IoT,46.99
+PROD_0496,Monitores y Pantallas,659.99
+PROD_0497,Audio y Audífonos,213.99
+PROD_0498,Accesorios y Periféricos,155.99
+PROD_0499,Smartphones y Telefonía,216.99
+PROD_0500,Accesorios y Periféricos,113.99
+PROD_0501,Monitores y Pantallas,183.99
+PROD_0502,Smart Home y IoT,176.99
+PROD_0503,Smart Home y IoT,222.99
+PROD_0504,Almacenamiento y Redes,122.99
+PROD_0505,Monitores y Pantallas,335.99
+PROD_0506,Smartphones y Telefonía,962.99
+PROD_0507,Almacenamiento y Redes,198.99
+PROD_0508,Audio y Audífonos,221.99
+PROD_0509,Almacenamiento y Redes,137.99
+PROD_0510,Laptops y Computadores,826.99
+PROD_0511,Smartphones y Telefonía,258.99
+PROD_0512,Laptops y Computadores,1277.99
+PROD_0513,Monitores y Pantallas,765.99
+PROD_0514,Gaming y Consolas,495.99
+PROD_0515,Laptops y Computadores,1540.99
+PROD_0516,Audio y Audífonos,107.99
+PROD_0517,Almacenamiento y Redes,113.99
+PROD_0518,Gaming y Consolas,133.99
+PROD_0519,Almacenamiento y Redes,213.99
+PROD_0520,Laptops y Computadores,1267.99
+PROD_0521,Almacenamiento y Redes,141.99
+PROD_0522,Monitores y Pantallas,260.99
+PROD_0523,Gaming y Consolas,52.99
+PROD_0524,Monitores y Pantallas,268.99
+PROD_0525,Laptops y Computadores,593.99
+PROD_0526,Monitores y Pantallas,665.99
+PROD_0527,Audio y Audífonos,191.99
+PROD_0528,Laptops y Computadores,2076.99
+PROD_0529,Laptops y Computadores,556.99
+PROD_0530,Laptops y Computadores,604.99
+PROD_0531,Smartphones y Telefonía,682.99
+PROD_0532,Almacenamiento y Redes,118.99
+PROD_0533,Smartphones y Telefonía,1191.99
+PROD_0534,Smartphones y Telefonía,437.99
+PROD_0535,Audio y Audífonos,161.99
+PROD_0536,Gaming y Consolas,594.99
+PROD_0537,Almacenamiento y Redes,141.99
+PROD_0538,Monitores y Pantallas,679.99
+PROD_0539,Smart Home y IoT,210.99
+PROD_0540,Laptops y Computadores,1545.99
+PROD_0541,Monitores y Pantallas,294.99
+PROD_0542,Laptops y Computadores,1486.99
+PROD_0543,Audio y Audífonos,61.99
+PROD_0544,Laptops y Computadores,1220.99
+PROD_0545,Smartphones y Telefonía,276.99
+PROD_0546,Almacenamiento y Redes,169.99
+PROD_0547,Smart Home y IoT,47.99
+PROD_0548,Accesorios y Periféricos,169.99
+PROD_0549,Laptops y Computadores,1621.99
+PROD_0550,Monitores y Pantallas,523.99
+PROD_0551,Smartphones y Telefonía,817.99
+PROD_0552,Accesorios y Periféricos,115.99
+PROD_0553,Smart Home y IoT,188.99
+PROD_0554,Accesorios y Periféricos,163.99
+PROD_0555,Smartphones y Telefonía,710.99
+PROD_0556,Almacenamiento y Redes,21.99
+PROD_0557,Almacenamiento y Redes,78.99
+PROD_0558,Gaming y Consolas,395.99
+PROD_0559,Almacenamiento y Redes,44.99
+PROD_0560,Gaming y Consolas,255.99
+PROD_0561,Accesorios y Periféricos,122.99
+PROD_0562,Audio y Audífonos,249.99
+PROD_0563,Monitores y Pantallas,577.99
+PROD_0564,Monitores y Pantallas,327.99
+PROD_0565,Accesorios y Periféricos,88.99
+PROD_0566,Laptops y Computadores,1879.99
+PROD_0567,Laptops y Computadores,2049.99
+PROD_0568,Almacenamiento y Redes,83.99
+PROD_0569,Monitores y Pantallas,371.99
+PROD_0570,Monitores y Pantallas,599.99
+PROD_0571,Gaming y Consolas,274.99
+PROD_0572,Audio y Audífonos,164.99
+PROD_0573,Smartphones y Telefonía,1084.99
+PROD_0574,Laptops y Computadores,677.99
+PROD_0575,Monitores y Pantallas,558.99
+PROD_0576,Gaming y Consolas,253.99
+PROD_0577,Smart Home y IoT,119.99
+PROD_0578,Gaming y Consolas,455.99
+PROD_0579,Laptops y Computadores,1055.99
+PROD_0580,Laptops y Computadores,2177.99
+PROD_0581,Gaming y Consolas,462.99
+PROD_0582,Smartphones y Telefonía,659.99
+PROD_0583,Accesorios y Periféricos,97.99
+PROD_0584,Laptops y Computadores,1091.99
+PROD_0585,Gaming y Consolas,68.99
+PROD_0586,Monitores y Pantallas,228.99
+PROD_0587,Gaming y Consolas,503.99
+PROD_0588,Audio y Audífonos,118.99
+PROD_0589,Accesorios y Periféricos,33.99
+PROD_0590,Smart Home y IoT,98.99
+PROD_0591,Smartphones y Telefonía,782.99
+PROD_0592,Almacenamiento y Redes,216.99
+PROD_0593,Smart Home y IoT,240.99
+PROD_0594,Accesorios y Periféricos,78.99
+PROD_0595,Accesorios y Periféricos,103.99
+PROD_0596,Accesorios y Periféricos,105.99
+PROD_0597,Smart Home y IoT,197.99
+PROD_0598,Monitores y Pantallas,419.99
+PROD_0599,Accesorios y Periféricos,57.99
+PROD_0600,Gaming y Consolas,84.99
+PROD_0601,Smart Home y IoT,88.99
+PROD_0602,Almacenamiento y Redes,131.99
+PROD_0603,Accesorios y Periféricos,110.99
+PROD_0604,Gaming y Consolas,315.99
+PROD_0605,Monitores y Pantallas,451.99
+PROD_0606,Audio y Audífonos,347.99
+PROD_0607,Monitores y Pantallas,543.99
+PROD_0608,Almacenamiento y Redes,143.99
+PROD_0609,Accesorios y Periféricos,79.99
+PROD_0610,Almacenamiento y Redes,114.99
+PROD_0611,Smart Home y IoT,79.99
+PROD_0612,Laptops y Computadores,2036.99
+PROD_0613,Accesorios y Periféricos,102.99
+PROD_0614,Laptops y Computadores,634.99
+PROD_0615,Gaming y Consolas,124.99
+PROD_0616,Audio y Audífonos,114.99
+PROD_0617,Smartphones y Telefonía,1140.99
+PROD_0618,Almacenamiento y Redes,112.99
+PROD_0619,Monitores y Pantallas,448.99
+PROD_0620,Audio y Audífonos,215.99
+PROD_0621,Accesorios y Periféricos,61.99
+PROD_0622,Laptops y Computadores,1770.99
+PROD_0623,Monitores y Pantallas,467.99
+PROD_0624,Laptops y Computadores,1438.99
+PROD_0625,Smart Home y IoT,245.99
+PROD_0626,Laptops y Computadores,1889.99
+PROD_0627,Smart Home y IoT,155.99
+PROD_0628,Gaming y Consolas,169.99
+PROD_0629,Monitores y Pantallas,700.99
+PROD_0630,Monitores y Pantallas,695.99
+PROD_0631,Smartphones y Telefonía,215.99
+PROD_0632,Accesorios y Periféricos,88.99
+PROD_0633,Smart Home y IoT,167.99
+PROD_0634,Smartphones y Telefonía,169.99
+PROD_0635,Laptops y Computadores,1637.99
+PROD_0636,Laptops y Computadores,1646.99
+PROD_0637,Smartphones y Telefonía,463.99
+PROD_0638,Monitores y Pantallas,666.99
+PROD_0639,Laptops y Computadores,778.99
+PROD_0640,Almacenamiento y Redes,21.99
+PROD_0641,Gaming y Consolas,455.99
+PROD_0642,Gaming y Consolas,226.99
+PROD_0643,Almacenamiento y Redes,167.99
+PROD_0644,Smartphones y Telefonía,926.99
+PROD_0645,Almacenamiento y Redes,170.99
+PROD_0646,Smart Home y IoT,174.99
+PROD_0647,Smart Home y IoT,215.99
+PROD_0648,Smartphones y Telefonía,242.99
+PROD_0649,Almacenamiento y Redes,35.99
+PROD_0650,Smart Home y IoT,119.99
+PROD_0651,Monitores y Pantallas,356.99
+PROD_0652,Almacenamiento y Redes,181.99
+PROD_0653,Monitores y Pantallas,168.99
+PROD_0654,Smart Home y IoT,144.99
+PROD_0655,Gaming y Consolas,95.99
+PROD_0656,Smart Home y IoT,204.99
+PROD_0657,Monitores y Pantallas,153.99
+PROD_0658,Audio y Audífonos,155.99
+PROD_0659,Accesorios y Periféricos,52.99
+PROD_0660,Laptops y Computadores,1845.99
+PROD_0661,Almacenamiento y Redes,100.99
+PROD_0662,Audio y Audífonos,128.99
+PROD_0663,Smart Home y IoT,79.99
+PROD_0664,Gaming y Consolas,636.99
+PROD_0665,Smartphones y Telefonía,525.99
+PROD_0666,Smart Home y IoT,56.99
+PROD_0667,Gaming y Consolas,351.99
+PROD_0668,Accesorios y Periféricos,111.99
+PROD_0669,Smart Home y IoT,45.99
+PROD_0670,Monitores y Pantallas,284.99
+PROD_0671,Smartphones y Telefonía,1013.99
+PROD_0672,Gaming y Consolas,381.99
+PROD_0673,Gaming y Consolas,135.99
+PROD_0674,Gaming y Consolas,212.99
+PROD_0675,Accesorios y Periféricos,61.99
+PROD_0676,Smart Home y IoT,168.99
+PROD_0677,Accesorios y Periféricos,138.99
+PROD_0678,Almacenamiento y Redes,19.99
+PROD_0679,Laptops y Computadores,483.99
+PROD_0680,Laptops y Computadores,1672.99
+PROD_0681,Almacenamiento y Redes,187.99
+PROD_0682,Smart Home y IoT,83.99
+PROD_0683,Monitores y Pantallas,334.99
+PROD_0684,Accesorios y Periféricos,73.99
+PROD_0685,Smartphones y Telefonía,1034.99
+PROD_0686,Gaming y Consolas,522.99
+PROD_0687,Gaming y Consolas,309.99
+PROD_0688,Smart Home y IoT,112.99
+PROD_0689,Monitores y Pantallas,180.99
+PROD_0690,Laptops y Computadores,1288.99
+PROD_0691,Laptops y Computadores,1538.99
+PROD_0692,Gaming y Consolas,52.99
+PROD_0693,Smart Home y IoT,186.99
+PROD_0694,Accesorios y Periféricos,173.99
+PROD_0695,Laptops y Computadores,2110.99
+PROD_0696,Accesorios y Periféricos,63.99
+PROD_0697,Monitores y Pantallas,651.99
+PROD_0698,Laptops y Computadores,486.99
+PROD_0699,Laptops y Computadores,2121.99
+PROD_0700,Audio y Audífonos,165.99
+PROD_0701,Laptops y Computadores,775.99
+PROD_0702,Almacenamiento y Redes,93.99
+PROD_0703,Smartphones y Telefonía,955.99
+PROD_0704,Almacenamiento y Redes,183.99
+PROD_0705,Smart Home y IoT,76.99
+PROD_0706,Smart Home y IoT,133.99
+PROD_0707,Accesorios y Periféricos,50.99
+PROD_0708,Almacenamiento y Redes,141.99
+PROD_0709,Almacenamiento y Redes,46.99
+PROD_0710,Almacenamiento y Redes,167.99
+PROD_0711,Monitores y Pantallas,557.99
+PROD_0712,Laptops y Computadores,1683.99
+PROD_0713,Smartphones y Telefonía,1084.99
+PROD_0714,Accesorios y Periféricos,75.99
+PROD_0715,Almacenamiento y Redes,41.99
+PROD_0716,Almacenamiento y Redes,73.99
+PROD_0717,Audio y Audífonos,29.99
+PROD_0718,Accesorios y Periféricos,70.99
+PROD_0719,Almacenamiento y Redes,44.99
+PROD_0720,Accesorios y Periféricos,95.99
+PROD_0721,Laptops y Computadores,1355.99
+PROD_0722,Audio y Audífonos,27.99
+PROD_0723,Accesorios y Periféricos,173.99
+PROD_0724,Smartphones y Telefonía,860.99
+PROD_0725,Smartphones y Telefonía,962.99
+PROD_0726,Smart Home y IoT,144.99
+PROD_0727,Audio y Audífonos,65.99
+PROD_0728,Audio y Audífonos,274.99
+PROD_0729,Smart Home y IoT,55.99
+PROD_0730,Accesorios y Periféricos,17.99
+PROD_0731,Audio y Audífonos,275.99
+PROD_0732,Smartphones y Telefonía,515.99
+PROD_0733,Smartphones y Telefonía,150.99
+PROD_0734,Almacenamiento y Redes,148.99
+PROD_0735,Laptops y Computadores,1924.99
+PROD_0736,Audio y Audífonos,316.99
+PROD_0737,Accesorios y Periféricos,143.99
+PROD_0738,Smart Home y IoT,117.99
+PROD_0739,Smart Home y IoT,43.99
+PROD_0740,Accesorios y Periféricos,55.99
+PROD_0741,Monitores y Pantallas,627.99
+PROD_0742,Gaming y Consolas,84.99
+PROD_0743,Laptops y Computadores,2096.99
+PROD_0744,Smart Home y IoT,247.99
+PROD_0745,Audio y Audífonos,337.99
+PROD_0746,Laptops y Computadores,1057.99
+PROD_0747,Audio y Audífonos,88.99
+PROD_0748,Monitores y Pantallas,542.99
+PROD_0749,Smartphones y Telefonía,756.99
+PROD_0750,Laptops y Computadores,1859.99
+PROD_0751,Almacenamiento y Redes,97.99
+PROD_0752,Smart Home y IoT,86.99
+PROD_0753,Laptops y Computadores,2050.99
+PROD_0754,Laptops y Computadores,1245.99
+PROD_0755,Laptops y Computadores,1673.99
+PROD_0756,Gaming y Consolas,137.99
+PROD_0757,Laptops y Computadores,1535.99
+PROD_0758,Audio y Audífonos,68.99
+PROD_0759,Smartphones y Telefonía,705.99
+PROD_0760,Monitores y Pantallas,459.99
+PROD_0761,Accesorios y Periféricos,27.99
+PROD_0762,Laptops y Computadores,1852.99
+PROD_0763,Smart Home y IoT,149.99
+PROD_0764,Laptops y Computadores,478.99
+PROD_0765,Smart Home y IoT,127.99
+PROD_0766,Audio y Audífonos,40.99
+PROD_0767,Smart Home y IoT,245.99
+PROD_0768,Almacenamiento y Redes,190.99
+PROD_0769,Accesorios y Periféricos,173.99
+PROD_0770,Smartphones y Telefonía,1148.99
+PROD_0771,Smart Home y IoT,186.99
+PROD_0772,Smart Home y IoT,154.99
+PROD_0773,Smartphones y Telefonía,608.99
+PROD_0774,Accesorios y Periféricos,26.99
+PROD_0775,Laptops y Computadores,2165.99
+PROD_0776,Smart Home y IoT,203.99
+PROD_0777,Smartphones y Telefonía,1140.99
+PROD_0778,Almacenamiento y Redes,123.99
+PROD_0779,Almacenamiento y Redes,170.99
+PROD_0780,Audio y Audífonos,179.99
+PROD_0781,Smartphones y Telefonía,409.99
+PROD_0782,Audio y Audífonos,241.99
+PROD_0783,Almacenamiento y Redes,132.99
+PROD_0784,Accesorios y Periféricos,96.99
+PROD_0785,Laptops y Computadores,415.99
+PROD_0786,Smartphones y Telefonía,1122.99
+PROD_0787,Monitores y Pantallas,550.99
+PROD_0788,Almacenamiento y Redes,83.99
+PROD_0789,Almacenamiento y Redes,165.99
+PROD_0790,Monitores y Pantallas,411.99
+PROD_0791,Gaming y Consolas,338.99
+PROD_0792,Almacenamiento y Redes,43.99
+PROD_0793,Smart Home y IoT,117.99
+PROD_0794,Accesorios y Periféricos,178.99
+PROD_0795,Smartphones y Telefonía,948.99
+PROD_0796,Monitores y Pantallas,386.99
+PROD_0797,Smart Home y IoT,231.99
+PROD_0798,Monitores y Pantallas,511.99
+PROD_0799,Smartphones y Telefonía,976.99
+PROD_0800,Audio y Audífonos,207.99
+PROD_0801,Smartphones y Telefonía,838.99
+PROD_0802,Gaming y Consolas,164.99
+PROD_0803,Smartphones y Telefonía,256.99
+PROD_0804,Smartphones y Telefonía,381.99
+PROD_0805,Gaming y Consolas,71.99
+PROD_0806,Accesorios y Periféricos,157.99
+PROD_0807,Almacenamiento y Redes,209.99
+PROD_0808,Smartphones y Telefonía,607.99
+PROD_0809,Gaming y Consolas,359.99
+PROD_0810,Smart Home y IoT,91.99
+PROD_0811,Audio y Audífonos,315.99
+PROD_0812,Audio y Audífonos,314.99
+PROD_0813,Smartphones y Telefonía,968.99
+PROD_0814,Accesorios y Periféricos,96.99
+PROD_0815,Accesorios y Periféricos,112.99
+PROD_0816,Smart Home y IoT,102.99
+PROD_0817,Smartphones y Telefonía,366.99
+PROD_0818,Audio y Audífonos,46.99
+PROD_0819,Accesorios y Periféricos,98.99
+PROD_0820,Smartphones y Telefonía,1000.99
+PROD_0821,Monitores y Pantallas,345.99
+PROD_0822,Accesorios y Periféricos,141.99
+PROD_0823,Gaming y Consolas,140.99
+PROD_0824,Monitores y Pantallas,486.99
+PROD_0825,Almacenamiento y Redes,104.99
+PROD_0826,Accesorios y Periféricos,35.99
+PROD_0827,Audio y Audífonos,24.99
+PROD_0828,Laptops y Computadores,1340.99
+PROD_0829,Monitores y Pantallas,781.99
+PROD_0830,Almacenamiento y Redes,80.99
+PROD_0831,Smart Home y IoT,80.99
+PROD_0832,Smart Home y IoT,189.99
+PROD_0833,Audio y Audífonos,97.99
+PROD_0834,Accesorios y Periféricos,136.99
+PROD_0835,Smartphones y Telefonía,593.99
+PROD_0836,Accesorios y Periféricos,68.99
+PROD_0837,Audio y Audífonos,289.99
+PROD_0838,Smart Home y IoT,111.99
+PROD_0839,Accesorios y Periféricos,147.99
+PROD_0840,Smart Home y IoT,195.99
+PROD_0841,Monitores y Pantallas,521.99
+PROD_0842,Almacenamiento y Redes,35.99
+PROD_0843,Smartphones y Telefonía,894.99
+PROD_0844,Monitores y Pantallas,650.99
+PROD_0845,Smart Home y IoT,238.99
+PROD_0846,Smart Home y IoT,87.99
+PROD_0847,Laptops y Computadores,933.99
+PROD_0848,Laptops y Computadores,1765.99
+PROD_0849,Monitores y Pantallas,468.99
+PROD_0850,Gaming y Consolas,271.99
+PROD_0851,Monitores y Pantallas,682.99
+PROD_0852,Laptops y Computadores,1685.99
+PROD_0853,Smart Home y IoT,232.99
+PROD_0854,Audio y Audífonos,261.99
+PROD_0855,Monitores y Pantallas,305.99
+PROD_0856,Smart Home y IoT,72.99
+PROD_0857,Audio y Audífonos,133.99
+PROD_0858,Audio y Audífonos,302.99
+PROD_0859,Laptops y Computadores,1708.99
+PROD_0860,Monitores y Pantallas,763.99
+PROD_0861,Accesorios y Periféricos,77.99
+PROD_0862,Smartphones y Telefonía,975.99
+PROD_0863,Laptops y Computadores,1091.99
+PROD_0864,Laptops y Computadores,1909.99
+PROD_0865,Accesorios y Periféricos,130.99
+PROD_0866,Smartphones y Telefonía,609.99
+PROD_0867,Smart Home y IoT,184.99
+PROD_0868,Gaming y Consolas,377.99
+PROD_0869,Monitores y Pantallas,154.99
+PROD_0870,Gaming y Consolas,480.99
+PROD_0871,Smart Home y IoT,68.99
+PROD_0872,Almacenamiento y Redes,130.99
+PROD_0873,Laptops y Computadores,636.99
+PROD_0874,Smartphones y Telefonía,314.99
+PROD_0875,Laptops y Computadores,921.99
+PROD_0876,Audio y Audífonos,243.99
+PROD_0877,Laptops y Computadores,850.99
+PROD_0878,Laptops y Computadores,1428.99
+PROD_0879,Smart Home y IoT,228.99
+PROD_0880,Smart Home y IoT,177.99
+PROD_0881,Smart Home y IoT,150.99
+PROD_0882,Gaming y Consolas,233.99
+PROD_0883,Audio y Audífonos,226.99
+PROD_0884,Almacenamiento y Redes,166.99
+PROD_0885,Almacenamiento y Redes,33.99
+PROD_0886,Smart Home y IoT,92.99
+PROD_0887,Smartphones y Telefonía,869.99
+PROD_0888,Gaming y Consolas,83.99
+PROD_0889,Accesorios y Periféricos,170.99
+PROD_0890,Smartphones y Telefonía,854.99
+PROD_0891,Monitores y Pantallas,254.99
+PROD_0892,Monitores y Pantallas,630.99
+PROD_0893,Smartphones y Telefonía,441.99
+PROD_0894,Smart Home y IoT,124.99
+PROD_0895,Accesorios y Periféricos,25.99
+PROD_0896,Accesorios y Periféricos,44.99
+PROD_0897,Gaming y Consolas,117.99
+PROD_0898,Accesorios y Periféricos,136.99
+PROD_0899,Monitores y Pantallas,406.99
+PROD_0900,Audio y Audífonos,153.99
+PROD_0901,Smart Home y IoT,74.99
+PROD_0902,Accesorios y Periféricos,58.99
+PROD_0903,Gaming y Consolas,443.99
+PROD_0904,Monitores y Pantallas,529.99
+PROD_0905,Audio y Audífonos,49.99
+PROD_0906,Laptops y Computadores,934.99
+PROD_0907,Laptops y Computadores,1477.99
+PROD_0908,Audio y Audífonos,235.99
+PROD_0909,Monitores y Pantallas,129.99
+PROD_0910,Gaming y Consolas,200.99
+PROD_0911,Audio y Audífonos,254.99
+PROD_0912,Smart Home y IoT,98.99
+PROD_0913,Smart Home y IoT,160.99
+PROD_0914,Laptops y Computadores,2103.99
+PROD_0915,Accesorios y Periféricos,40.99
+PROD_0916,Gaming y Consolas,491.99
+PROD_0917,Laptops y Computadores,764.99
+PROD_0918,Accesorios y Periféricos,130.99
+PROD_0919,Accesorios y Periféricos,81.99
+PROD_0920,Almacenamiento y Redes,136.99
+PROD_0921,Smart Home y IoT,128.99
+PROD_0922,Monitores y Pantallas,390.99
+PROD_0923,Smartphones y Telefonía,347.99
+PROD_0924,Monitores y Pantallas,783.99
+PROD_0925,Smartphones y Telefonía,158.99
+PROD_0926,Audio y Audífonos,54.99
+PROD_0927,Smart Home y IoT,230.99
+PROD_0928,Accesorios y Periféricos,57.99
+PROD_0929,Gaming y Consolas,483.99
+PROD_0930,Smartphones y Telefonía,768.99
+PROD_0931,Monitores y Pantallas,553.99
+PROD_0932,Accesorios y Periféricos,132.99
+PROD_0933,Smartphones y Telefonía,358.99
+PROD_0934,Smartphones y Telefonía,925.99
+PROD_0935,Almacenamiento y Redes,69.99
+PROD_0936,Smartphones y Telefonía,433.99
+PROD_0937,Gaming y Consolas,87.99
+PROD_0938,Smart Home y IoT,190.99
+PROD_0939,Gaming y Consolas,453.99
+PROD_0940,Laptops y Computadores,2112.99
+PROD_0941,Accesorios y Periféricos,147.99
+PROD_0942,Smart Home y IoT,234.99
+PROD_0943,Almacenamiento y Redes,59.99
+PROD_0944,Smart Home y IoT,192.99
+PROD_0945,Smart Home y IoT,144.99
+PROD_0946,Monitores y Pantallas,371.99
+PROD_0947,Smart Home y IoT,158.99
+PROD_0948,Almacenamiento y Redes,73.99
+PROD_0949,Gaming y Consolas,586.99
+PROD_0950,Smart Home y IoT,202.99
+PROD_0951,Audio y Audífonos,229.99
+PROD_0952,Accesorios y Periféricos,130.99
+PROD_0953,Smart Home y IoT,126.99
+PROD_0954,Accesorios y Periféricos,168.99
+PROD_0955,Audio y Audífonos,292.99
+PROD_0956,Audio y Audífonos,168.99
+PROD_0957,Accesorios y Periféricos,64.99
+PROD_0958,Smartphones y Telefonía,208.99
+PROD_0959,Laptops y Computadores,2068.99
+PROD_0960,Monitores y Pantallas,639.99
+PROD_0961,Smartphones y Telefonía,837.99
+PROD_0962,Smartphones y Telefonía,316.99
+PROD_0963,Gaming y Consolas,91.99
+PROD_0964,Monitores y Pantallas,571.99
+PROD_0965,Monitores y Pantallas,673.99
+PROD_0966,Smartphones y Telefonía,265.99
+PROD_0967,Smart Home y IoT,97.99
+PROD_0968,Gaming y Consolas,358.99
+PROD_0969,Gaming y Consolas,263.99
+PROD_0970,Audio y Audífonos,293.99
+PROD_0971,Almacenamiento y Redes,81.99
+PROD_0972,Monitores y Pantallas,767.99
+PROD_0973,Smartphones y Telefonía,521.99
+PROD_0974,Audio y Audífonos,330.99
+PROD_0975,Accesorios y Periféricos,31.99
+PROD_0976,Laptops y Computadores,1395.99
+PROD_0977,Almacenamiento y Redes,58.99
+PROD_0978,Almacenamiento y Redes,154.99
+PROD_0979,Almacenamiento y Redes,191.99
+PROD_0980,Gaming y Consolas,313.99
+PROD_0981,Accesorios y Periféricos,40.99
+PROD_0982,Almacenamiento y Redes,55.99
+PROD_0983,Accesorios y Periféricos,52.99
+PROD_0984,Smart Home y IoT,65.99
+PROD_0985,Almacenamiento y Redes,163.99
+PROD_0986,Laptops y Computadores,1326.99
+PROD_0987,Accesorios y Periféricos,28.99
+PROD_0988,Accesorios y Periféricos,41.99
+PROD_0989,Laptops y Computadores,834.99
+PROD_0990,Almacenamiento y Redes,40.99
+PROD_0991,Laptops y Computadores,1334.99
+PROD_0992,Accesorios y Periféricos,54.99
+PROD_0993,Laptops y Computadores,1103.99
+PROD_0994,Accesorios y Periféricos,50.99
+PROD_0995,Accesorios y Periféricos,116.99
+PROD_0996,Smart Home y IoT,120.99
+PROD_0997,Smartphones y Telefonía,717.99
+PROD_0998,Accesorios y Periféricos,130.99
+PROD_0999,Almacenamiento y Redes,119.99
+PROD_1000,Audio y Audífonos,307.99
+PROD_1001,Gaming y Consolas,369.99
+PROD_1002,Monitores y Pantallas,531.99
+PROD_1003,Smartphones y Telefonía,503.99
+PROD_1004,Smartphones y Telefonía,876.99
+PROD_1005,Smartphones y Telefonía,560.99
+PROD_1006,Smart Home y IoT,74.99
+PROD_1007,Accesorios y Periféricos,83.99
+PROD_1008,Smart Home y IoT,203.99
+PROD_1009,Accesorios y Periféricos,92.99
+PROD_1010,Almacenamiento y Redes,145.99
+PROD_1011,Smart Home y IoT,85.99
+PROD_1012,Smart Home y IoT,188.99
+PROD_1013,Gaming y Consolas,551.99
+PROD_1014,Audio y Audífonos,298.99
+PROD_1015,Smart Home y IoT,102.99
+PROD_1016,Gaming y Consolas,320.99
+PROD_1017,Laptops y Computadores,1938.99
+PROD_1018,Audio y Audífonos,176.99
+PROD_1019,Almacenamiento y Redes,97.99
+PROD_1020,Smart Home y IoT,227.99
+PROD_1021,Monitores y Pantallas,165.99
+PROD_1022,Smartphones y Telefonía,558.99
+PROD_1023,Laptops y Computadores,2142.99
+PROD_1024,Laptops y Computadores,1566.99
+PROD_1025,Almacenamiento y Redes,94.99
+PROD_1026,Gaming y Consolas,309.99
+PROD_1027,Laptops y Computadores,1405.99
+PROD_1028,Audio y Audífonos,96.99
+PROD_1029,Smart Home y IoT,111.99
+PROD_1030,Smart Home y IoT,110.99
+PROD_1031,Monitores y Pantallas,610.99
+PROD_1032,Almacenamiento y Redes,161.99
+PROD_1033,Smartphones y Telefonía,378.99
+PROD_1034,Gaming y Consolas,339.99
+PROD_1035,Smartphones y Telefonía,994.99
+PROD_1036,Laptops y Computadores,1386.99
+PROD_1037,Almacenamiento y Redes,172.99
+PROD_1038,Monitores y Pantallas,651.99
+PROD_1039,Smartphones y Telefonía,992.99
+PROD_1040,Audio y Audífonos,70.99
+PROD_1041,Smart Home y IoT,166.99
+PROD_1042,Laptops y Computadores,705.99
+PROD_1043,Monitores y Pantallas,724.99
+PROD_1044,Smartphones y Telefonía,1103.99
+PROD_1045,Gaming y Consolas,407.99
+PROD_1046,Audio y Audífonos,313.99
+PROD_1047,Audio y Audífonos,230.99
+PROD_1048,Smartphones y Telefonía,647.99
+PROD_1049,Smart Home y IoT,89.99
+PROD_1050,Smartphones y Telefonía,479.99
+PROD_1051,Laptops y Computadores,786.99
+PROD_1052,Smartphones y Telefonía,1102.99
+PROD_1053,Audio y Audífonos,85.99
+PROD_1054,Monitores y Pantallas,592.99
+PROD_1055,Smartphones y Telefonía,1012.99
+PROD_1056,Smart Home y IoT,204.99
+PROD_1057,Almacenamiento y Redes,157.99
+PROD_1058,Monitores y Pantallas,758.99
+PROD_1059,Gaming y Consolas,244.99
+PROD_1060,Accesorios y Periféricos,46.99
+PROD_1061,Smartphones y Telefonía,379.99
+PROD_1062,Smart Home y IoT,87.99
+PROD_1063,Monitores y Pantallas,673.99
+PROD_1064,Smart Home y IoT,196.99
+PROD_1065,Gaming y Consolas,102.99
+PROD_1066,Audio y Audífonos,144.99
+PROD_1067,Smart Home y IoT,36.99
+PROD_1068,Monitores y Pantallas,142.99
+PROD_1069,Smart Home y IoT,83.99
+PROD_1070,Smart Home y IoT,38.99
+PROD_1071,Smart Home y IoT,100.99
+PROD_1072,Laptops y Computadores,1998.99
+PROD_1073,Laptops y Computadores,2021.99
+PROD_1074,Audio y Audífonos,292.99
+PROD_1075,Smartphones y Telefonía,410.99
+PROD_1076,Smart Home y IoT,44.99
+PROD_1077,Gaming y Consolas,648.99
+PROD_1078,Smartphones y Telefonía,935.99
+PROD_1079,Gaming y Consolas,564.99
+PROD_1080,Smartphones y Telefonía,403.99
+PROD_1081,Audio y Audífonos,158.99
+PROD_1082,Smart Home y IoT,34.99
+PROD_1083,Smart Home y IoT,201.99
+PROD_1084,Accesorios y Periféricos,66.99
+PROD_1085,Gaming y Consolas,188.99
+PROD_1086,Smartphones y Telefonía,952.99
+PROD_1087,Smartphones y Telefonía,949.99
+PROD_1088,Almacenamiento y Redes,186.99
+PROD_1089,Almacenamiento y Redes,132.99
+PROD_1090,Laptops y Computadores,1955.99
+PROD_1091,Accesorios y Periféricos,110.99
+PROD_1092,Monitores y Pantallas,634.99
+PROD_1093,Almacenamiento y Redes,160.99
+PROD_1094,Monitores y Pantallas,275.99
+PROD_1095,Laptops y Computadores,2070.99
+PROD_1096,Laptops y Computadores,1014.99
+PROD_1097,Laptops y Computadores,780.99
+PROD_1098,Gaming y Consolas,638.99
+PROD_1099,Gaming y Consolas,532.99
+PROD_1100,Audio y Audífonos,217.99
+PROD_1101,Audio y Audífonos,172.99
+PROD_1102,Laptops y Computadores,1619.99
+PROD_1103,Accesorios y Periféricos,169.99
+PROD_1104,Smartphones y Telefonía,674.99
+PROD_1105,Gaming y Consolas,467.99
+PROD_1106,Accesorios y Periféricos,59.99
+PROD_1107,Smart Home y IoT,169.99
+PROD_1108,Gaming y Consolas,157.99
+PROD_1109,Gaming y Consolas,322.99
+PROD_1110,Audio y Audífonos,296.99
+PROD_1111,Smartphones y Telefonía,169.99
+PROD_1112,Smartphones y Telefonía,789.99
+PROD_1113,Almacenamiento y Redes,187.99
+PROD_1114,Monitores y Pantallas,772.99
+PROD_1115,Monitores y Pantallas,451.99
+PROD_1116,Monitores y Pantallas,224.99
+PROD_1117,Monitores y Pantallas,307.99
+PROD_1118,Smart Home y IoT,157.99
+PROD_1119,Smart Home y IoT,107.99
+PROD_1120,Gaming y Consolas,68.99
+PROD_1121,Laptops y Computadores,551.99
+PROD_1122,Audio y Audífonos,310.99
+PROD_1123,Audio y Audífonos,238.99
+PROD_1124,Monitores y Pantallas,706.99
+PROD_1125,Gaming y Consolas,167.99
+PROD_1126,Almacenamiento y Redes,76.99
+PROD_1127,Accesorios y Periféricos,179.99
+PROD_1128,Laptops y Computadores,2014.99
+PROD_1129,Gaming y Consolas,633.99
+PROD_1130,Laptops y Computadores,1924.99
+PROD_1131,Laptops y Computadores,1003.99
+PROD_1132,Laptops y Computadores,2155.99
+PROD_1133,Gaming y Consolas,561.99
+PROD_1134,Monitores y Pantallas,177.99
+PROD_1135,Audio y Audífonos,47.99
+PROD_1136,Audio y Audífonos,99.99
+PROD_1137,Monitores y Pantallas,302.99
+PROD_1138,Laptops y Computadores,700.99
+PROD_1139,Accesorios y Periféricos,175.99
+PROD_1140,Smartphones y Telefonía,1165.99
+PROD_1141,Gaming y Consolas,216.99
+PROD_1142,Smartphones y Telefonía,492.99
+PROD_1143,Almacenamiento y Redes,66.99
+PROD_1144,Monitores y Pantallas,293.99
+PROD_1145,Accesorios y Periféricos,125.99
+PROD_1146,Gaming y Consolas,175.99
+PROD_1147,Monitores y Pantallas,219.99
+PROD_1148,Laptops y Computadores,1955.99
+PROD_1149,Audio y Audífonos,51.99
+PROD_1150,Smartphones y Telefonía,467.99
+PROD_1151,Smart Home y IoT,206.99
+PROD_1152,Smart Home y IoT,157.99
+PROD_1153,Accesorios y Periféricos,38.99
+PROD_1154,Laptops y Computadores,892.99
+PROD_1155,Almacenamiento y Redes,35.99
+PROD_1156,Smartphones y Telefonía,471.99
+PROD_1157,Laptops y Computadores,502.99
+PROD_1158,Smartphones y Telefonía,630.99
+PROD_1159,Accesorios y Periféricos,109.99
+PROD_1160,Accesorios y Periféricos,142.99
+PROD_1161,Almacenamiento y Redes,82.99
+PROD_1162,Smart Home y IoT,214.99
+PROD_1163,Laptops y Computadores,2000.99
+PROD_1164,Gaming y Consolas,166.99
+PROD_1165,Smart Home y IoT,192.99
+PROD_1166,Laptops y Computadores,1269.99
+PROD_1167,Smart Home y IoT,109.99
+PROD_1168,Gaming y Consolas,293.99
+PROD_1169,Audio y Audífonos,172.99
+PROD_1170,Audio y Audífonos,65.99
+PROD_1171,Almacenamiento y Redes,209.99
+PROD_1172,Audio y Audífonos,209.99
+PROD_1173,Audio y Audífonos,183.99
+PROD_1174,Monitores y Pantallas,275.99
+PROD_1175,Smartphones y Telefonía,540.99
+PROD_1176,Monitores y Pantallas,215.99
+PROD_1177,Monitores y Pantallas,245.99
+PROD_1178,Almacenamiento y Redes,63.99
+PROD_1179,Monitores y Pantallas,680.99
+PROD_1180,Audio y Audífonos,325.99
+PROD_1181,Gaming y Consolas,392.99
+PROD_1182,Almacenamiento y Redes,94.99
+PROD_1183,Almacenamiento y Redes,92.99
+PROD_1184,Accesorios y Periféricos,106.99
+PROD_1185,Almacenamiento y Redes,178.99
+PROD_1186,Accesorios y Periféricos,125.99
+PROD_1187,Almacenamiento y Redes,63.99
+PROD_1188,Smartphones y Telefonía,411.99
+PROD_1189,Audio y Audífonos,24.99
+PROD_1190,Almacenamiento y Redes,178.99
+PROD_1191,Audio y Audífonos,268.99
+PROD_1192,Audio y Audífonos,173.99
+PROD_1193,Smart Home y IoT,50.99
+PROD_1194,Almacenamiento y Redes,203.99
+PROD_1195,Laptops y Computadores,924.99
+PROD_1196,Smart Home y IoT,81.99
+PROD_1197,Laptops y Computadores,1242.99
+PROD_1198,Audio y Audífonos,271.99
+PROD_1199,Audio y Audífonos,182.99
+PROD_1200,Smart Home y IoT,160.99
+PROD_1201,Smart Home y IoT,198.99
+PROD_1202,Laptops y Computadores,1889.99
+PROD_1203,Accesorios y Periféricos,19.99
+PROD_1204,Laptops y Computadores,1012.99
+PROD_1205,Smart Home y IoT,164.99
+PROD_1206,Gaming y Consolas,355.99
+PROD_1207,Smart Home y IoT,40.99
+PROD_1208,Gaming y Consolas,380.99
+PROD_1209,Smartphones y Telefonía,1030.99
+PROD_1210,Smart Home y IoT,34.99
+PROD_1211,Smartphones y Telefonía,398.99
+PROD_1212,Accesorios y Periféricos,134.99
+PROD_1213,Laptops y Computadores,1494.99
+PROD_1214,Gaming y Consolas,153.99
+PROD_1215,Laptops y Computadores,1842.99
+PROD_1216,Smartphones y Telefonía,937.99
+PROD_1217,Gaming y Consolas,513.99
+PROD_1218,Laptops y Computadores,1618.99
+PROD_1219,Smart Home y IoT,233.99
+PROD_1220,Audio y Audífonos,46.99
+PROD_1221,Smartphones y Telefonía,1017.99
+PROD_1222,Laptops y Computadores,1794.99
+PROD_1223,Smartphones y Telefonía,511.99
+PROD_1224,Monitores y Pantallas,773.99
+PROD_1225,Smartphones y Telefonía,1129.99
+PROD_1226,Gaming y Consolas,416.99
+PROD_1227,Monitores y Pantallas,335.99
+PROD_1228,Almacenamiento y Redes,208.99
+PROD_1229,Gaming y Consolas,492.99
+PROD_1230,Audio y Audífonos,116.99
+PROD_1231,Monitores y Pantallas,126.99
+PROD_1232,Almacenamiento y Redes,160.99
+PROD_1233,Smart Home y IoT,247.99
+PROD_1234,Smartphones y Telefonía,506.99
+PROD_1235,Laptops y Computadores,1196.99
+PROD_1236,Accesorios y Periféricos,71.99
+PROD_1237,Smartphones y Telefonía,1131.99
+PROD_1238,Almacenamiento y Redes,94.99
+PROD_1239,Smartphones y Telefonía,214.99
+PROD_1240,Audio y Audífonos,77.99
+PROD_1241,Smart Home y IoT,62.99
+PROD_1242,Accesorios y Periféricos,88.99
+PROD_1243,Monitores y Pantallas,287.99
+PROD_1244,Monitores y Pantallas,569.99
+PROD_1245,Monitores y Pantallas,632.99
+PROD_1246,Almacenamiento y Redes,200.99
+PROD_1247,Gaming y Consolas,503.99
+PROD_1248,Gaming y Consolas,53.99
+PROD_1249,Laptops y Computadores,1593.99
+PROD_1250,Accesorios y Periféricos,80.99
+PROD_1251,Monitores y Pantallas,728.99
+PROD_1252,Gaming y Consolas,237.99
+PROD_1253,Almacenamiento y Redes,73.99
+PROD_1254,Laptops y Computadores,731.99
+PROD_1255,Smart Home y IoT,124.99
+PROD_1256,Laptops y Computadores,615.99
+PROD_1257,Gaming y Consolas,368.99
+PROD_1258,Audio y Audífonos,184.99
+PROD_1259,Almacenamiento y Redes,138.99
+PROD_1260,Audio y Audífonos,77.99
+PROD_1261,Monitores y Pantallas,491.99
+PROD_1262,Audio y Audífonos,136.99
+PROD_1263,Monitores y Pantallas,567.99
+PROD_1264,Monitores y Pantallas,677.99
+PROD_1265,Gaming y Consolas,443.99
+PROD_1266,Audio y Audífonos,154.99
+PROD_1267,Monitores y Pantallas,126.99
+PROD_1268,Accesorios y Periféricos,146.99
+PROD_1269,Smart Home y IoT,156.99
+PROD_1270,Laptops y Computadores,613.99
+PROD_1271,Laptops y Computadores,785.99
+PROD_1272,Gaming y Consolas,406.99
+PROD_1273,Audio y Audífonos,35.99
+PROD_1274,Audio y Audífonos,197.99
+PROD_1275,Monitores y Pantallas,236.99
+PROD_1276,Almacenamiento y Redes,78.99
+PROD_1277,Smartphones y Telefonía,1009.99
+PROD_1278,Monitores y Pantallas,296.99
+PROD_1279,Smart Home y IoT,124.99
+PROD_1280,Accesorios y Periféricos,22.99
+PROD_1281,Laptops y Computadores,1645.99
+PROD_1282,Monitores y Pantallas,273.99
+PROD_1283,Smartphones y Telefonía,415.99
+PROD_1284,Smartphones y Telefonía,526.99
+PROD_1285,Monitores y Pantallas,677.99
+PROD_1286,Gaming y Consolas,259.99
+PROD_1287,Laptops y Computadores,1849.99
+PROD_1288,Gaming y Consolas,174.99
+PROD_1289,Accesorios y Periféricos,91.99
+PROD_1290,Smartphones y Telefonía,1032.99
+PROD_1291,Smartphones y Telefonía,549.99
+PROD_1292,Smart Home y IoT,210.99
+PROD_1293,Accesorios y Periféricos,90.99
+PROD_1294,Smartphones y Telefonía,1128.99
+PROD_1295,Accesorios y Periféricos,168.99
+PROD_1296,Laptops y Computadores,1356.99
+PROD_1297,Audio y Audífonos,179.99
+PROD_1298,Smartphones y Telefonía,318.99
+PROD_1299,Smart Home y IoT,243.99
+PROD_1300,Laptops y Computadores,1686.99
+PROD_1301,Monitores y Pantallas,403.99
+PROD_1302,Accesorios y Periféricos,115.99
+PROD_1303,Monitores y Pantallas,569.99
+PROD_1304,Gaming y Consolas,262.99
+PROD_1305,Laptops y Computadores,1125.99
+PROD_1306,Monitores y Pantallas,673.99
+PROD_1307,Almacenamiento y Redes,94.99
+PROD_1308,Almacenamiento y Redes,40.99
+PROD_1309,Smartphones y Telefonía,583.99
+PROD_1310,Accesorios y Periféricos,123.99
+PROD_1311,Audio y Audífonos,152.99
+PROD_1312,Laptops y Computadores,681.99
+PROD_1313,Smartphones y Telefonía,193.99
+PROD_1314,Smart Home y IoT,66.99
+PROD_1315,Gaming y Consolas,383.99
+PROD_1316,Accesorios y Periféricos,97.99
+PROD_1317,Laptops y Computadores,2124.99
+PROD_1318,Almacenamiento y Redes,196.99
+PROD_1319,Laptops y Computadores,2049.99
+PROD_1320,Audio y Audífonos,229.99
+PROD_1321,Almacenamiento y Redes,169.99
+PROD_1322,Audio y Audífonos,244.99
+PROD_1323,Smart Home y IoT,190.99
+PROD_1324,Gaming y Consolas,137.99
+PROD_1325,Smart Home y IoT,148.99
+PROD_1326,Smartphones y Telefonía,602.99
+PROD_1327,Smartphones y Telefonía,1110.99
+PROD_1328,Smart Home y IoT,215.99
+PROD_1329,Gaming y Consolas,357.99
+PROD_1330,Smart Home y IoT,155.99
+PROD_1331,Gaming y Consolas,73.99
+PROD_1332,Gaming y Consolas,53.99
+PROD_1333,Monitores y Pantallas,776.99
+PROD_1334,Almacenamiento y Redes,165.99
+PROD_1335,Accesorios y Periféricos,125.99
+PROD_1336,Gaming y Consolas,617.99
+PROD_1337,Audio y Audífonos,279.99
+PROD_1338,Gaming y Consolas,643.99
+PROD_1339,Gaming y Consolas,411.99
+PROD_1340,Gaming y Consolas,462.99
+PROD_1341,Monitores y Pantallas,757.99
+PROD_1342,Almacenamiento y Redes,144.99
+PROD_1343,Monitores y Pantallas,328.99
+PROD_1344,Smartphones y Telefonía,587.99
+PROD_1345,Monitores y Pantallas,235.99
+PROD_1346,Audio y Audífonos,270.99
+PROD_1347,Audio y Audífonos,51.99
+PROD_1348,Monitores y Pantallas,187.99
+PROD_1349,Almacenamiento y Redes,151.99
+PROD_1350,Smart Home y IoT,65.99
+PROD_1351,Accesorios y Periféricos,18.99
+PROD_1352,Almacenamiento y Redes,214.99
+PROD_1353,Monitores y Pantallas,276.99
+PROD_1354,Gaming y Consolas,605.99
+PROD_1355,Laptops y Computadores,490.99
+PROD_1356,Accesorios y Periféricos,109.99
+PROD_1357,Accesorios y Periféricos,19.99
+PROD_1358,Audio y Audífonos,28.99
+PROD_1359,Accesorios y Periféricos,65.99
+PROD_1360,Monitores y Pantallas,519.99
+PROD_1361,Gaming y Consolas,633.99
+PROD_1362,Gaming y Consolas,214.99
+PROD_1363,Smartphones y Telefonía,434.99
+PROD_1364,Gaming y Consolas,274.99
+PROD_1365,Almacenamiento y Redes,29.99
+PROD_1366,Gaming y Consolas,548.99
+PROD_1367,Audio y Audífonos,97.99
+PROD_1368,Gaming y Consolas,539.99
+PROD_1369,Smartphones y Telefonía,249.99
+PROD_1370,Laptops y Computadores,1006.99
+PROD_1371,Monitores y Pantallas,176.99
+PROD_1372,Audio y Audífonos,269.99
+PROD_1373,Almacenamiento y Redes,118.99
+PROD_1374,Laptops y Computadores,1001.99
+PROD_1375,Audio y Audífonos,196.99
+PROD_1376,Smart Home y IoT,155.99
+PROD_1377,Accesorios y Periféricos,139.99
+PROD_1378,Smart Home y IoT,62.99
+PROD_1379,Gaming y Consolas,266.99
+PROD_1380,Laptops y Computadores,1622.99
+PROD_1381,Gaming y Consolas,70.99
+PROD_1382,Accesorios y Periféricos,129.99
+PROD_1383,Audio y Audífonos,232.99
+PROD_1384,Accesorios y Periféricos,160.99
+PROD_1385,Smartphones y Telefonía,461.99
+PROD_1386,Accesorios y Periféricos,82.99
+PROD_1387,Smartphones y Telefonía,855.99
+PROD_1388,Accesorios y Periféricos,125.99
+PROD_1389,Monitores y Pantallas,389.99
+PROD_1390,Smartphones y Telefonía,924.99
+PROD_1391,Laptops y Computadores,1607.99
+PROD_1392,Gaming y Consolas,98.99
+PROD_1393,Almacenamiento y Redes,50.99
+PROD_1394,Gaming y Consolas,635.99
+PROD_1395,Smart Home y IoT,174.99
+PROD_1396,Gaming y Consolas,569.99
+PROD_1397,Audio y Audífonos,176.99
+PROD_1398,Monitores y Pantallas,399.99
+PROD_1399,Accesorios y Periféricos,68.99
+PROD_1400,Smart Home y IoT,216.99
+PROD_1401,Audio y Audífonos,328.99
+PROD_1402,Audio y Audífonos,292.99
+PROD_1403,Smartphones y Telefonía,967.99
+PROD_1404,Gaming y Consolas,540.99
+PROD_1405,Laptops y Computadores,2001.99
+PROD_1406,Almacenamiento y Redes,78.99
+PROD_1407,Laptops y Computadores,1777.99
+PROD_1408,Smart Home y IoT,219.99
+PROD_1409,Monitores y Pantallas,205.99
+PROD_1410,Laptops y Computadores,1612.99
+PROD_1411,Accesorios y Periféricos,68.99
+PROD_1412,Laptops y Computadores,1469.99
+PROD_1413,Smart Home y IoT,179.99
+PROD_1414,Almacenamiento y Redes,105.99
+PROD_1415,Laptops y Computadores,1782.99
+PROD_1416,Accesorios y Periféricos,128.99
+PROD_1417,Smartphones y Telefonía,806.99
+PROD_1418,Monitores y Pantallas,268.99
+PROD_1419,Smart Home y IoT,58.99
+PROD_1420,Smartphones y Telefonía,1041.99
+PROD_1421,Smartphones y Telefonía,920.99
+PROD_1422,Smartphones y Telefonía,651.99
+PROD_1423,Audio y Audífonos,132.99
+PROD_1424,Monitores y Pantallas,128.99
+PROD_1425,Almacenamiento y Redes,71.99
+PROD_1426,Gaming y Consolas,428.99
+PROD_1427,Monitores y Pantallas,492.99
+PROD_1428,Audio y Audífonos,120.99
+PROD_1429,Gaming y Consolas,628.99
+PROD_1430,Monitores y Pantallas,724.99
+PROD_1431,Smartphones y Telefonía,741.99
+PROD_1432,Smart Home y IoT,44.99
+PROD_1433,Gaming y Consolas,410.99
+PROD_1434,Accesorios y Periféricos,165.99
+PROD_1435,Accesorios y Periféricos,38.99
+PROD_1436,Laptops y Computadores,927.99
+PROD_1437,Gaming y Consolas,468.99
+PROD_1438,Smart Home y IoT,203.99
+PROD_1439,Almacenamiento y Redes,155.99
+PROD_1440,Audio y Audífonos,120.99
+PROD_1441,Smartphones y Telefonía,435.99
+PROD_1442,Laptops y Computadores,1590.99
+PROD_1443,Accesorios y Periféricos,112.99
+PROD_1444,Audio y Audífonos,261.99
+PROD_1445,Audio y Audífonos,240.99
+PROD_1446,Smartphones y Telefonía,509.99
+PROD_1447,Almacenamiento y Redes,38.99
+PROD_1448,Almacenamiento y Redes,203.99
+PROD_1449,Gaming y Consolas,111.99
+PROD_1450,Accesorios y Periféricos,134.99
+PROD_1451,Almacenamiento y Redes,43.99
+PROD_1452,Smart Home y IoT,186.99
+PROD_1453,Almacenamiento y Redes,70.99
+PROD_1454,Audio y Audífonos,200.99
+PROD_1455,Smartphones y Telefonía,1155.99
+PROD_1456,Smart Home y IoT,142.99
+PROD_1457,Gaming y Consolas,378.99
+PROD_1458,Accesorios y Periféricos,114.99
+PROD_1459,Gaming y Consolas,193.99
+PROD_1460,Audio y Audífonos,126.99
+PROD_1461,Smart Home y IoT,68.99
+PROD_1462,Smart Home y IoT,127.99
+PROD_1463,Smart Home y IoT,221.99
+PROD_1464,Audio y Audífonos,213.99
+PROD_1465,Audio y Audífonos,130.99
+PROD_1466,Gaming y Consolas,291.99
+PROD_1467,Laptops y Computadores,1627.99
+PROD_1468,Gaming y Consolas,129.99
+PROD_1469,Accesorios y Periféricos,35.99
+PROD_1470,Smartphones y Telefonía,877.99
+PROD_1471,Smart Home y IoT,195.99
+PROD_1472,Laptops y Computadores,1299.99
+PROD_1473,Smartphones y Telefonía,799.99
+PROD_1474,Laptops y Computadores,445.99
+PROD_1475,Almacenamiento y Redes,108.99
+PROD_1476,Almacenamiento y Redes,189.99
+PROD_1477,Monitores y Pantallas,204.99
+PROD_1478,Almacenamiento y Redes,41.99
+PROD_1479,Gaming y Consolas,400.99
+PROD_1480,Almacenamiento y Redes,36.99
+PROD_1481,Audio y Audífonos,58.99
+PROD_1482,Smart Home y IoT,149.99
+PROD_1483,Gaming y Consolas,432.99
+PROD_1484,Smartphones y Telefonía,193.99
+PROD_1485,Monitores y Pantallas,588.99
+PROD_1486,Monitores y Pantallas,328.99
+PROD_1487,Monitores y Pantallas,730.99
+PROD_1488,Smartphones y Telefonía,761.99
+PROD_1489,Smartphones y Telefonía,532.99
+PROD_1490,Smartphones y Telefonía,638.99
+PROD_1491,Smartphones y Telefonía,886.99
+PROD_1492,Monitores y Pantallas,363.99
+PROD_1493,Monitores y Pantallas,133.99
+PROD_1494,Laptops y Computadores,501.99
+PROD_1495,Gaming y Consolas,470.99
+PROD_1496,Smart Home y IoT,178.99
+PROD_1497,Almacenamiento y Redes,170.99
+PROD_1498,Almacenamiento y Redes,101.99
+PROD_1499,Audio y Audífonos,106.99
+PROD_1500,Monitores y Pantallas,516.99
+PROD_1501,Audio y Audífonos,147.99
+PROD_1502,Gaming y Consolas,253.99
+PROD_1503,Gaming y Consolas,146.99
+PROD_1504,Audio y Audífonos,348.99
+PROD_1505,Monitores y Pantallas,360.99
+PROD_1506,Audio y Audífonos,61.99
+PROD_1507,Almacenamiento y Redes,102.99
+PROD_1508,Laptops y Computadores,1586.99
+PROD_1509,Almacenamiento y Redes,149.99
+PROD_1510,Accesorios y Periféricos,148.99
+PROD_1511,Monitores y Pantallas,560.99
+PROD_1512,Monitores y Pantallas,222.99
+PROD_1513,Smart Home y IoT,161.99
+PROD_1514,Smartphones y Telefonía,571.99
+PROD_1515,Accesorios y Periféricos,35.99
+PROD_1516,Gaming y Consolas,147.99
+PROD_1517,Monitores y Pantallas,261.99
+PROD_1518,Audio y Audífonos,204.99
+PROD_1519,Accesorios y Periféricos,158.99
+PROD_1520,Smart Home y IoT,105.99
+PROD_1521,Gaming y Consolas,373.99
+PROD_1522,Smartphones y Telefonía,743.99
+PROD_1523,Smartphones y Telefonía,565.99
+PROD_1524,Smart Home y IoT,61.99
+PROD_1525,Smart Home y IoT,124.99
+PROD_1526,Audio y Audífonos,50.99
+PROD_1527,Monitores y Pantallas,632.99
+PROD_1528,Smartphones y Telefonía,1019.99
+PROD_1529,Gaming y Consolas,335.99
+PROD_1530,Accesorios y Periféricos,151.99
+PROD_1531,Gaming y Consolas,215.99
+PROD_1532,Laptops y Computadores,623.99
+PROD_1533,Laptops y Computadores,2147.99
+PROD_1534,Smart Home y IoT,188.99
+PROD_1535,Audio y Audífonos,156.99
+PROD_1536,Laptops y Computadores,1444.99
+PROD_1537,Smartphones y Telefonía,855.99
+PROD_1538,Gaming y Consolas,535.99
+PROD_1539,Gaming y Consolas,62.99
+PROD_1540,Smart Home y IoT,48.99
+PROD_1541,Monitores y Pantallas,310.99
+PROD_1542,Monitores y Pantallas,418.99
+PROD_1543,Accesorios y Periféricos,77.99
+PROD_1544,Smart Home y IoT,161.99
+PROD_1545,Almacenamiento y Redes,96.99
+PROD_1546,Accesorios y Periféricos,87.99
+PROD_1547,Almacenamiento y Redes,183.99
+PROD_1548,Monitores y Pantallas,519.99
+PROD_1549,Smart Home y IoT,205.99
+PROD_1550,Almacenamiento y Redes,184.99
+PROD_1551,Smart Home y IoT,202.99
+PROD_1552,Smart Home y IoT,120.99
+PROD_1553,Monitores y Pantallas,487.99
+PROD_1554,Accesorios y Periféricos,50.99
+PROD_1555,Accesorios y Periféricos,108.99
+PROD_1556,Smart Home y IoT,42.99
+PROD_1557,Laptops y Computadores,1774.99
+PROD_1558,Audio y Audífonos,98.99
+PROD_1559,Monitores y Pantallas,173.99
+PROD_1560,Audio y Audífonos,77.99
+PROD_1561,Audio y Audífonos,90.99
+PROD_1562,Accesorios y Periféricos,22.99
+PROD_1563,Accesorios y Periféricos,98.99
+PROD_1564,Laptops y Computadores,1088.99
+PROD_1565,Audio y Audífonos,71.99
+PROD_1566,Audio y Audífonos,44.99
+PROD_1567,Smart Home y IoT,155.99
+PROD_1568,Accesorios y Periféricos,159.99
+PROD_1569,Audio y Audífonos,336.99
+PROD_1570,Gaming y Consolas,108.99
+PROD_1571,Laptops y Computadores,732.99
+PROD_1572,Almacenamiento y Redes,148.99
+PROD_1573,Gaming y Consolas,617.99
+PROD_1574,Gaming y Consolas,227.99
+PROD_1575,Almacenamiento y Redes,53.99
+PROD_1576,Monitores y Pantallas,203.99
+PROD_1577,Monitores y Pantallas,286.99
+PROD_1578,Laptops y Computadores,2180.99
+PROD_1579,Gaming y Consolas,618.99
+PROD_1580,Audio y Audífonos,148.99
+PROD_1581,Accesorios y Periféricos,27.99
+PROD_1582,Laptops y Computadores,1606.99
+PROD_1583,Smart Home y IoT,119.99
+PROD_1584,Almacenamiento y Redes,102.99
+PROD_1585,Gaming y Consolas,250.99
+PROD_1586,Laptops y Computadores,576.99
+PROD_1587,Smartphones y Telefonía,778.99
+PROD_1588,Smartphones y Telefonía,480.99
+PROD_1589,Monitores y Pantallas,280.99
+PROD_1590,Almacenamiento y Redes,55.99
+PROD_1591,Accesorios y Periféricos,126.99
+PROD_1592,Audio y Audífonos,178.99
+PROD_1593,Accesorios y Periféricos,26.99
+PROD_1594,Accesorios y Periféricos,72.99
+PROD_1595,Accesorios y Periféricos,178.99
+PROD_1596,Almacenamiento y Redes,194.99
+PROD_1597,Accesorios y Periféricos,51.99
+PROD_1598,Smart Home y IoT,119.99
+PROD_1599,Almacenamiento y Redes,55.99
+PROD_1600,Smart Home y IoT,103.99
+PROD_1601,Almacenamiento y Redes,103.99
+PROD_1602,Monitores y Pantallas,685.99
+PROD_1603,Laptops y Computadores,1959.99
+PROD_1604,Smartphones y Telefonía,876.99
+PROD_1605,Accesorios y Periféricos,83.99
+PROD_1606,Monitores y Pantallas,393.99
+PROD_1607,Laptops y Computadores,2193.99
+PROD_1608,Smartphones y Telefonía,858.99
+PROD_1609,Gaming y Consolas,129.99
+PROD_1610,Audio y Audífonos,333.99
+PROD_1611,Smart Home y IoT,229.99
+PROD_1612,Gaming y Consolas,174.99
+PROD_1613,Almacenamiento y Redes,153.99
+PROD_1614,Smartphones y Telefonía,588.99
+PROD_1615,Gaming y Consolas,405.99
+PROD_1616,Audio y Audífonos,76.99
+PROD_1617,Monitores y Pantallas,495.99
+PROD_1618,Smartphones y Telefonía,370.99
+PROD_1619,Gaming y Consolas,64.99
+PROD_1620,Smart Home y IoT,201.99
+PROD_1621,Smart Home y IoT,86.99
+PROD_1622,Laptops y Computadores,1420.99
+PROD_1623,Gaming y Consolas,490.99
+PROD_1624,Accesorios y Periféricos,95.99
+PROD_1625,Gaming y Consolas,206.99
+PROD_1626,Monitores y Pantallas,527.99
+PROD_1627,Smartphones y Telefonía,452.99
+PROD_1628,Smartphones y Telefonía,670.99
+PROD_1629,Monitores y Pantallas,619.99
+PROD_1630,Gaming y Consolas,400.99
+PROD_1631,Monitores y Pantallas,238.99
+PROD_1632,Audio y Audífonos,54.99
+PROD_1633,Almacenamiento y Redes,129.99
+PROD_1634,Monitores y Pantallas,474.99
+PROD_1635,Smart Home y IoT,72.99
+PROD_1636,Monitores y Pantallas,705.99
+PROD_1637,Smartphones y Telefonía,1084.99
+PROD_1638,Smart Home y IoT,207.99
+PROD_1639,Smartphones y Telefonía,936.99
+PROD_1640,Laptops y Computadores,1429.99
+PROD_1641,Accesorios y Periféricos,58.99
+PROD_1642,Smartphones y Telefonía,408.99
+PROD_1643,Smart Home y IoT,151.99
+PROD_1644,Laptops y Computadores,1167.99
+PROD_1645,Smartphones y Telefonía,235.99
+PROD_1646,Audio y Audífonos,80.99
+PROD_1647,Monitores y Pantallas,265.99
+PROD_1648,Accesorios y Periféricos,80.99
+PROD_1649,Smartphones y Telefonía,164.99
+PROD_1650,Laptops y Computadores,1603.99
+PROD_1651,Audio y Audífonos,327.99
+PROD_1652,Gaming y Consolas,141.99
+PROD_1653,Laptops y Computadores,1224.99
+PROD_1654,Monitores y Pantallas,570.99
+PROD_1655,Laptops y Computadores,2076.99
+PROD_1656,Audio y Audífonos,258.99
+PROD_1657,Laptops y Computadores,1983.99
+PROD_1658,Audio y Audífonos,99.99
+PROD_1659,Smartphones y Telefonía,418.99
+PROD_1660,Almacenamiento y Redes,47.99
+PROD_1661,Audio y Audífonos,187.99
+PROD_1662,Audio y Audífonos,102.99
+PROD_1663,Accesorios y Periféricos,139.99
+PROD_1664,Audio y Audífonos,157.99
+PROD_1665,Audio y Audífonos,341.99
+PROD_1666,Gaming y Consolas,610.99
+PROD_1667,Almacenamiento y Redes,175.99
+PROD_1668,Smartphones y Telefonía,875.99
+PROD_1669,Monitores y Pantallas,387.99
+PROD_1670,Accesorios y Periféricos,125.99
+PROD_1671,Gaming y Consolas,394.99
+PROD_1672,Smart Home y IoT,140.99
+PROD_1673,Almacenamiento y Redes,104.99
+PROD_1674,Smartphones y Telefonía,931.99
+PROD_1675,Smartphones y Telefonía,575.99
+PROD_1676,Smart Home y IoT,73.99
+PROD_1677,Monitores y Pantallas,737.99
+PROD_1678,Audio y Audífonos,268.99
+PROD_1679,Gaming y Consolas,557.99
+PROD_1680,Laptops y Computadores,2120.99
+PROD_1681,Accesorios y Periféricos,70.99
+PROD_1682,Laptops y Computadores,1274.99
+PROD_1683,Smart Home y IoT,84.99
+PROD_1684,Smartphones y Telefonía,998.99
+PROD_1685,Monitores y Pantallas,325.99
+PROD_1686,Smartphones y Telefonía,1049.99
+PROD_1687,Accesorios y Periféricos,38.99
+PROD_1688,Smartphones y Telefonía,1141.99
+PROD_1689,Smartphones y Telefonía,497.99
+PROD_1690,Accesorios y Periféricos,121.99
+PROD_1691,Gaming y Consolas,121.99
+PROD_1692,Gaming y Consolas,530.99
+PROD_1693,Accesorios y Periféricos,37.99
+PROD_1694,Monitores y Pantallas,343.99
+PROD_1695,Smart Home y IoT,194.99
+PROD_1696,Almacenamiento y Redes,208.99
+PROD_1697,Smartphones y Telefonía,1050.99
+PROD_1698,Monitores y Pantallas,598.99
+PROD_1699,Smartphones y Telefonía,861.99
+PROD_1700,Almacenamiento y Redes,194.99
+PROD_1701,Smart Home y IoT,41.99
+PROD_1702,Gaming y Consolas,334.99
+PROD_1703,Monitores y Pantallas,380.99
+PROD_1704,Audio y Audífonos,296.99
+PROD_1705,Audio y Audífonos,85.99
+PROD_1706,Almacenamiento y Redes,121.99
+PROD_1707,Audio y Audífonos,174.99
+PROD_1708,Gaming y Consolas,547.99
+PROD_1709,Almacenamiento y Redes,40.99
+PROD_1710,Gaming y Consolas,452.99
+PROD_1711,Smart Home y IoT,109.99
+PROD_1712,Smartphones y Telefonía,911.99
+PROD_1713,Smart Home y IoT,119.99
+PROD_1714,Smart Home y IoT,39.99
+PROD_1715,Gaming y Consolas,456.99
+PROD_1716,Almacenamiento y Redes,73.99
+PROD_1717,Almacenamiento y Redes,207.99
+PROD_1718,Audio y Audífonos,276.99
+PROD_1719,Laptops y Computadores,650.99
+PROD_1720,Smartphones y Telefonía,720.99
+PROD_1721,Gaming y Consolas,270.99
+PROD_1722,Audio y Audífonos,136.99
+PROD_1723,Monitores y Pantallas,419.99
+PROD_1724,Laptops y Computadores,1309.99
+PROD_1725,Laptops y Computadores,648.99
+PROD_1726,Gaming y Consolas,199.99
+PROD_1727,Accesorios y Periféricos,123.99
+PROD_1728,Smartphones y Telefonía,585.99
+PROD_1729,Laptops y Computadores,1812.99
+PROD_1730,Gaming y Consolas,541.99
+PROD_1731,Gaming y Consolas,300.99
+PROD_1732,Audio y Audífonos,107.99
+PROD_1733,Monitores y Pantallas,468.99
+PROD_1734,Accesorios y Periféricos,112.99
+PROD_1735,Smartphones y Telefonía,606.99
+PROD_1736,Almacenamiento y Redes,88.99
+PROD_1737,Smart Home y IoT,74.99
+PROD_1738,Monitores y Pantallas,268.99
+PROD_1739,Monitores y Pantallas,741.99
+PROD_1740,Audio y Audífonos,265.99
+PROD_1741,Almacenamiento y Redes,43.99
+PROD_1742,Laptops y Computadores,1702.99
+PROD_1743,Laptops y Computadores,1174.99
+PROD_1744,Audio y Audífonos,191.99
+PROD_1745,Gaming y Consolas,274.99
+PROD_1746,Laptops y Computadores,1693.99
+PROD_1747,Accesorios y Periféricos,20.99
+PROD_1748,Smartphones y Telefonía,393.99
+PROD_1749,Monitores y Pantallas,248.99
+PROD_1750,Monitores y Pantallas,385.99
+PROD_1751,Accesorios y Periféricos,70.99
+PROD_1752,Almacenamiento y Redes,154.99
+PROD_1753,Laptops y Computadores,1950.99
+PROD_1754,Monitores y Pantallas,126.99
+PROD_1755,Smart Home y IoT,130.99
+PROD_1756,Almacenamiento y Redes,116.99
+PROD_1757,Smartphones y Telefonía,941.99
+PROD_1758,Smartphones y Telefonía,714.99
+PROD_1759,Monitores y Pantallas,702.99
+PROD_1760,Audio y Audífonos,254.99
+PROD_1761,Almacenamiento y Redes,20.99
+PROD_1762,Monitores y Pantallas,279.99
+PROD_1763,Audio y Audífonos,134.99
+PROD_1764,Monitores y Pantallas,119.99
+PROD_1765,Smart Home y IoT,82.99
+PROD_1766,Almacenamiento y Redes,33.99
+PROD_1767,Gaming y Consolas,382.99
+PROD_1768,Smartphones y Telefonía,587.99
+PROD_1769,Monitores y Pantallas,715.99
+PROD_1770,Smart Home y IoT,137.99
+PROD_1771,Audio y Audífonos,59.99
+PROD_1772,Audio y Audífonos,44.99
+PROD_1773,Smartphones y Telefonía,462.99
+PROD_1774,Accesorios y Periféricos,41.99
+PROD_1775,Monitores y Pantallas,202.99
+PROD_1776,Almacenamiento y Redes,44.99
+PROD_1777,Laptops y Computadores,2036.99
+PROD_1778,Audio y Audífonos,291.99
+PROD_1779,Almacenamiento y Redes,35.99
+PROD_1780,Almacenamiento y Redes,68.99
+PROD_1781,Gaming y Consolas,150.99
+PROD_1782,Almacenamiento y Redes,22.99
+PROD_1783,Almacenamiento y Redes,173.99
+PROD_1784,Gaming y Consolas,595.99
+PROD_1785,Audio y Audífonos,313.99
+PROD_1786,Almacenamiento y Redes,76.99
+PROD_1787,Accesorios y Periféricos,76.99
+PROD_1788,Accesorios y Periféricos,104.99
+PROD_1789,Smart Home y IoT,181.99
+PROD_1790,Gaming y Consolas,235.99
+PROD_1791,Smart Home y IoT,204.99
+PROD_1792,Gaming y Consolas,436.99
+PROD_1793,Monitores y Pantallas,491.99
+PROD_1794,Monitores y Pantallas,376.99
+PROD_1795,Almacenamiento y Redes,27.99
+PROD_1796,Laptops y Computadores,2119.99
+PROD_1797,Monitores y Pantallas,359.99
+PROD_1798,Laptops y Computadores,721.99
+PROD_1799,Monitores y Pantallas,763.99
+PROD_1800,Smartphones y Telefonía,951.99
+PROD_1801,Monitores y Pantallas,786.99
+PROD_1802,Smart Home y IoT,200.99
+PROD_1803,Audio y Audífonos,228.99
+PROD_1804,Almacenamiento y Redes,48.99
+PROD_1805,Smart Home y IoT,231.99
+PROD_1806,Audio y Audífonos,227.99
+PROD_1807,Accesorios y Periféricos,25.99
+PROD_1808,Smart Home y IoT,98.99
+PROD_1809,Accesorios y Periféricos,73.99
+PROD_1810,Laptops y Computadores,1473.99
+PROD_1811,Laptops y Computadores,1087.99
+PROD_1812,Smartphones y Telefonía,356.99
+PROD_1813,Monitores y Pantallas,323.99
+PROD_1814,Smart Home y IoT,161.99
+PROD_1815,Accesorios y Periféricos,74.99
+PROD_1816,Audio y Audífonos,90.99
+PROD_1817,Laptops y Computadores,1841.99
+PROD_1818,Monitores y Pantallas,194.99
+PROD_1819,Laptops y Computadores,1016.99
+PROD_1820,Audio y Audífonos,32.99
+PROD_1821,Monitores y Pantallas,334.99
+PROD_1822,Monitores y Pantallas,534.99
+PROD_1823,Accesorios y Periféricos,78.99
+PROD_1824,Accesorios y Periféricos,38.99
+PROD_1825,Smart Home y IoT,49.99
+PROD_1826,Smart Home y IoT,30.99
+PROD_1827,Gaming y Consolas,123.99
+PROD_1828,Almacenamiento y Redes,204.99
+PROD_1829,Gaming y Consolas,628.99
+PROD_1830,Smartphones y Telefonía,928.99
+PROD_1831,Laptops y Computadores,1991.99
+PROD_1832,Smart Home y IoT,147.99
+PROD_1833,Accesorios y Periféricos,41.99
+PROD_1834,Audio y Audífonos,131.99
+PROD_1835,Accesorios y Periféricos,139.99
+PROD_1836,Laptops y Computadores,2113.99
+PROD_1837,Gaming y Consolas,407.99
+PROD_1838,Accesorios y Periféricos,22.99
+PROD_1839,Almacenamiento y Redes,112.99
+PROD_1840,Smartphones y Telefonía,930.99
+PROD_1841,Laptops y Computadores,1162.99
+PROD_1842,Gaming y Consolas,626.99
+PROD_1843,Almacenamiento y Redes,117.99
+PROD_1844,Audio y Audífonos,320.99
+PROD_1845,Gaming y Consolas,506.99
+PROD_1846,Monitores y Pantallas,351.99
+PROD_1847,Almacenamiento y Redes,189.99
+PROD_1848,Almacenamiento y Redes,178.99
+PROD_1849,Smartphones y Telefonía,803.99
+PROD_1850,Laptops y Computadores,1848.99
+PROD_1851,Audio y Audífonos,152.99
+PROD_1852,Smartphones y Telefonía,571.99
+PROD_1853,Gaming y Consolas,319.99
+PROD_1854,Smartphones y Telefonía,524.99
+PROD_1855,Almacenamiento y Redes,56.99
+PROD_1856,Laptops y Computadores,1381.99
+PROD_1857,Smart Home y IoT,93.99
+PROD_1858,Smartphones y Telefonía,656.99
+PROD_1859,Monitores y Pantallas,777.99
+PROD_1860,Smartphones y Telefonía,1154.99
+PROD_1861,Gaming y Consolas,334.99
+PROD_1862,Gaming y Consolas,364.99
+PROD_1863,Audio y Audífonos,106.99
+PROD_1864,Gaming y Consolas,123.99
+PROD_1865,Accesorios y Periféricos,14.99
+PROD_1866,Laptops y Computadores,2158.99
+PROD_1867,Laptops y Computadores,1593.99
+PROD_1868,Smart Home y IoT,150.99
+PROD_1869,Smart Home y IoT,189.99
+PROD_1870,Laptops y Computadores,1715.99
+PROD_1871,Monitores y Pantallas,782.99
+PROD_1872,Smart Home y IoT,104.99
+PROD_1873,Audio y Audífonos,46.99
+PROD_1874,Gaming y Consolas,121.99
+PROD_1875,Laptops y Computadores,1867.99
+PROD_1876,Almacenamiento y Redes,98.99
+PROD_1877,Smart Home y IoT,217.99
+PROD_1878,Laptops y Computadores,1964.99
+PROD_1879,Accesorios y Periféricos,142.99
+PROD_1880,Smartphones y Telefonía,340.99
+PROD_1881,Gaming y Consolas,148.99
+PROD_1882,Laptops y Computadores,1363.99
+PROD_1883,Smartphones y Telefonía,355.99
+PROD_1884,Smart Home y IoT,38.99
+PROD_1885,Smartphones y Telefonía,737.99
+PROD_1886,Gaming y Consolas,449.99
+PROD_1887,Laptops y Computadores,2115.99
+PROD_1888,Accesorios y Periféricos,167.99
+PROD_1889,Monitores y Pantallas,295.99
+PROD_1890,Smart Home y IoT,189.99
+PROD_1891,Laptops y Computadores,944.99
+PROD_1892,Gaming y Consolas,388.99
+PROD_1893,Smart Home y IoT,66.99
+PROD_1894,Audio y Audífonos,225.99
+PROD_1895,Smartphones y Telefonía,913.99
+PROD_1896,Monitores y Pantallas,637.99
+PROD_1897,Gaming y Consolas,164.99
+PROD_1898,Audio y Audífonos,227.99
+PROD_1899,Almacenamiento y Redes,117.99
+PROD_1900,Laptops y Computadores,1001.99
+PROD_1901,Accesorios y Periféricos,47.99
+PROD_1902,Smart Home y IoT,70.99
+PROD_1903,Smartphones y Telefonía,607.99
+PROD_1904,Smart Home y IoT,125.99
+PROD_1905,Monitores y Pantallas,499.99
+PROD_1906,Laptops y Computadores,2078.99
+PROD_1907,Smart Home y IoT,140.99
+PROD_1908,Smartphones y Telefonía,923.99
+PROD_1909,Laptops y Computadores,1254.99
+PROD_1910,Smart Home y IoT,232.99
+PROD_1911,Accesorios y Periféricos,105.99
+PROD_1912,Gaming y Consolas,340.99
+PROD_1913,Laptops y Computadores,2149.99
+PROD_1914,Gaming y Consolas,418.99
+PROD_1915,Almacenamiento y Redes,116.99
+PROD_1916,Laptops y Computadores,534.99
+PROD_1917,Accesorios y Periféricos,152.99
+PROD_1918,Gaming y Consolas,166.99
+PROD_1919,Audio y Audífonos,274.99
+PROD_1920,Smartphones y Telefonía,755.99
+PROD_1921,Audio y Audífonos,36.99
+PROD_1922,Smart Home y IoT,213.99
+PROD_1923,Accesorios y Periféricos,21.99
+PROD_1924,Audio y Audífonos,298.99
+PROD_1925,Laptops y Computadores,1158.99
+PROD_1926,Smart Home y IoT,128.99
+PROD_1927,Smart Home y IoT,155.99
+PROD_1928,Audio y Audífonos,127.99
+PROD_1929,Almacenamiento y Redes,92.99
+PROD_1930,Audio y Audífonos,273.99
+PROD_1931,Almacenamiento y Redes,213.99
+PROD_1932,Accesorios y Periféricos,113.99
+PROD_1933,Smartphones y Telefonía,448.99
+PROD_1934,Audio y Audífonos,172.99
+PROD_1935,Monitores y Pantallas,634.99
+PROD_1936,Almacenamiento y Redes,83.99
+PROD_1937,Audio y Audífonos,42.99
+PROD_1938,Gaming y Consolas,597.99
+PROD_1939,Laptops y Computadores,1383.99
+PROD_1940,Monitores y Pantallas,352.99
+PROD_1941,Monitores y Pantallas,499.99
+PROD_1942,Almacenamiento y Redes,39.99
+PROD_1943,Gaming y Consolas,627.99
+PROD_1944,Gaming y Consolas,411.99
+PROD_1945,Smart Home y IoT,179.99
+PROD_1946,Almacenamiento y Redes,134.99
+PROD_1947,Smartphones y Telefonía,760.99
+PROD_1948,Laptops y Computadores,1131.99
+PROD_1949,Accesorios y Periféricos,121.99
+PROD_1950,Monitores y Pantallas,543.99
+PROD_1951,Accesorios y Periféricos,65.99
+PROD_1952,Audio y Audífonos,319.99
+PROD_1953,Audio y Audífonos,244.99
+PROD_1954,Accesorios y Periféricos,44.99
+PROD_1955,Audio y Audífonos,178.99
+PROD_1956,Smartphones y Telefonía,796.99
+PROD_1957,Gaming y Consolas,245.99
+PROD_1958,Audio y Audífonos,72.99
+PROD_1959,Smart Home y IoT,75.99
+PROD_1960,Audio y Audífonos,90.99
+PROD_1961,Laptops y Computadores,1165.99
+PROD_1962,Smartphones y Telefonía,171.99
+PROD_1963,Laptops y Computadores,1201.99
+PROD_1964,Laptops y Computadores,1992.99
+PROD_1965,Smart Home y IoT,147.99
+PROD_1966,Smartphones y Telefonía,556.99
+PROD_1967,Smartphones y Telefonía,289.99
+PROD_1968,Almacenamiento y Redes,169.99
+PROD_1969,Smartphones y Telefonía,859.99
+PROD_1970,Smartphones y Telefonía,1134.99
+PROD_1971,Smartphones y Telefonía,498.99
+PROD_1972,Smart Home y IoT,197.99
+PROD_1973,Audio y Audífonos,91.99
+PROD_1974,Almacenamiento y Redes,167.99
+PROD_1975,Laptops y Computadores,1096.99
+PROD_1976,Smartphones y Telefonía,469.99
+PROD_1977,Monitores y Pantallas,556.99
+PROD_1978,Audio y Audífonos,341.99
+PROD_1979,Audio y Audífonos,285.99
+PROD_1980,Laptops y Computadores,1964.99
+PROD_1981,Smart Home y IoT,237.99
+PROD_1982,Accesorios y Periféricos,68.99
+PROD_1983,Accesorios y Periféricos,79.99
+PROD_1984,Audio y Audífonos,168.99
+PROD_1985,Gaming y Consolas,186.99
+PROD_1986,Gaming y Consolas,229.99
+PROD_1987,Laptops y Computadores,701.99
+PROD_1988,Accesorios y Periféricos,80.99
+PROD_1989,Audio y Audífonos,214.99
+PROD_1990,Smart Home y IoT,62.99
+PROD_1991,Accesorios y Periféricos,124.99
+PROD_1992,Audio y Audífonos,252.99
+PROD_1993,Audio y Audífonos,188.99
+PROD_1994,Smartphones y Telefonía,875.99
+PROD_1995,Smart Home y IoT,37.99
+PROD_1996,Smartphones y Telefonía,1177.99
+PROD_1997,Laptops y Computadores,1303.99
+PROD_1998,Smartphones y Telefonía,902.99
+PROD_1999,Monitores y Pantallas,662.99
+PROD_2000,Smartphones y Telefonía,629.99
+PROD_2001,Monitores y Pantallas,382.99
+PROD_2002,Accesorios y Periféricos,129.99
+PROD_2003,Gaming y Consolas,567.99
+PROD_2004,Almacenamiento y Redes,33.99
+PROD_2005,Almacenamiento y Redes,102.99
+PROD_2006,Audio y Audífonos,90.99
+PROD_2007,Almacenamiento y Redes,131.99
+PROD_2008,Monitores y Pantallas,780.99
+PROD_2009,Smart Home y IoT,93.99
+PROD_2010,Smartphones y Telefonía,1050.99
+PROD_2011,Monitores y Pantallas,250.99
+PROD_2012,Smart Home y IoT,95.99
+PROD_2013,Gaming y Consolas,332.99
+PROD_2014,Almacenamiento y Redes,52.99
+PROD_2015,Gaming y Consolas,613.99
+PROD_2016,Almacenamiento y Redes,217.99
+PROD_2017,Smartphones y Telefonía,337.99
+PROD_2018,Laptops y Computadores,1228.99
+PROD_2019,Smartphones y Telefonía,1182.99
+PROD_2020,Accesorios y Periféricos,30.99
+PROD_2021,Monitores y Pantallas,311.99
+PROD_2022,Audio y Audífonos,37.99
+PROD_2023,Laptops y Computadores,1793.99
+PROD_2024,Smartphones y Telefonía,640.99
+PROD_2025,Smart Home y IoT,123.99
+PROD_2026,Laptops y Computadores,1809.99
+PROD_2027,Monitores y Pantallas,637.99
+PROD_2028,Almacenamiento y Redes,106.99
+PROD_2029,Laptops y Computadores,1258.99
+PROD_2030,Almacenamiento y Redes,196.99
+PROD_2031,Monitores y Pantallas,347.99
+PROD_2032,Smartphones y Telefonía,1122.99
+PROD_2033,Monitores y Pantallas,465.99
+PROD_2034,Laptops y Computadores,901.99
+PROD_2035,Smart Home y IoT,60.99
+PROD_2036,Gaming y Consolas,219.99
+PROD_2037,Laptops y Computadores,1128.99
+PROD_2038,Monitores y Pantallas,156.99
+PROD_2039,Gaming y Consolas,99.99
+PROD_2040,Monitores y Pantallas,418.99
+PROD_2041,Smart Home y IoT,86.99
+PROD_2042,Monitores y Pantallas,178.99
+PROD_2043,Smartphones y Telefonía,1164.99
+PROD_2044,Audio y Audífonos,133.99
+PROD_2045,Almacenamiento y Redes,201.99
+PROD_2046,Almacenamiento y Redes,181.99
+PROD_2047,Laptops y Computadores,563.99
+PROD_2048,Audio y Audífonos,336.99
+PROD_2049,Monitores y Pantallas,129.99
+PROD_2050,Smart Home y IoT,128.99
+PROD_2051,Laptops y Computadores,1719.99
+PROD_2052,Monitores y Pantallas,315.99
+PROD_2053,Gaming y Consolas,369.99
+PROD_2054,Accesorios y Periféricos,42.99
+PROD_2055,Monitores y Pantallas,699.99
+PROD_2056,Audio y Audífonos,220.99
+PROD_2057,Laptops y Computadores,1378.99
+PROD_2058,Audio y Audífonos,191.99
+PROD_2059,Laptops y Computadores,1499.99
+PROD_2060,Monitores y Pantallas,644.99
+PROD_2061,Smartphones y Telefonía,553.99
+PROD_2062,Gaming y Consolas,308.99
+PROD_2063,Monitores y Pantallas,448.99
+PROD_2064,Almacenamiento y Redes,134.99
+PROD_2065,Audio y Audífonos,287.99
+PROD_2066,Accesorios y Periféricos,51.99
+PROD_2067,Accesorios y Periféricos,57.99
+PROD_2068,Smart Home y IoT,172.99
+PROD_2069,Laptops y Computadores,1201.99
+PROD_2070,Audio y Audífonos,210.99
+PROD_2071,Smart Home y IoT,60.99
+PROD_2072,Audio y Audífonos,306.99
+PROD_2073,Almacenamiento y Redes,163.99
+PROD_2074,Laptops y Computadores,565.99
+PROD_2075,Monitores y Pantallas,387.99
+PROD_2076,Monitores y Pantallas,285.99
+PROD_2077,Accesorios y Periféricos,172.99
+PROD_2078,Monitores y Pantallas,356.99
+PROD_2079,Monitores y Pantallas,776.99
+PROD_2080,Almacenamiento y Redes,83.99
+PROD_2081,Smartphones y Telefonía,871.99
+PROD_2082,Accesorios y Periféricos,136.99
+PROD_2083,Smart Home y IoT,40.99
+PROD_2084,Gaming y Consolas,261.99
+PROD_2085,Smartphones y Telefonía,665.99
+PROD_2086,Smart Home y IoT,71.99
+PROD_2087,Laptops y Computadores,2154.99
+PROD_2088,Smartphones y Telefonía,616.99
+PROD_2089,Almacenamiento y Redes,216.99
+PROD_2090,Smart Home y IoT,179.99
+PROD_2091,Laptops y Computadores,1492.99
+PROD_2092,Accesorios y Periféricos,126.99
+PROD_2093,Gaming y Consolas,407.99
+PROD_2094,Laptops y Computadores,779.99
+PROD_2095,Monitores y Pantallas,140.99
+PROD_2096,Audio y Audífonos,174.99
+PROD_2097,Laptops y Computadores,640.99
+PROD_2098,Laptops y Computadores,530.99
+PROD_2099,Gaming y Consolas,258.99
+PROD_2100,Audio y Audífonos,201.99
+PROD_2101,Monitores y Pantallas,316.99
+PROD_2102,Smart Home y IoT,76.99
+PROD_2103,Smart Home y IoT,184.99
+PROD_2104,Laptops y Computadores,1059.99
+PROD_2105,Almacenamiento y Redes,214.99
+PROD_2106,Almacenamiento y Redes,179.99
+PROD_2107,Audio y Audífonos,46.99
+PROD_2108,Audio y Audífonos,111.99
+PROD_2109,Monitores y Pantallas,648.99
+PROD_2110,Gaming y Consolas,556.99
+PROD_2111,Accesorios y Periféricos,127.99
+PROD_2112,Smart Home y IoT,42.99
+PROD_2113,Gaming y Consolas,55.99
+PROD_2114,Smartphones y Telefonía,495.99
+PROD_2115,Smart Home y IoT,198.99
+PROD_2116,Gaming y Consolas,536.99
+PROD_2117,Smart Home y IoT,127.99
+PROD_2118,Accesorios y Periféricos,128.99
+PROD_2119,Smartphones y Telefonía,385.99
+PROD_2120,Almacenamiento y Redes,141.99
+PROD_2121,Almacenamiento y Redes,50.99
+PROD_2122,Accesorios y Periféricos,108.99
+PROD_2123,Monitores y Pantallas,442.99
+PROD_2124,Smartphones y Telefonía,757.99
+PROD_2125,Laptops y Computadores,1424.99
+PROD_2126,Gaming y Consolas,360.99
+PROD_2127,Smartphones y Telefonía,394.99
+PROD_2128,Monitores y Pantallas,330.99
+PROD_2129,Monitores y Pantallas,462.99
+PROD_2130,Accesorios y Periféricos,57.99
+PROD_2131,Smart Home y IoT,58.99
+PROD_2132,Smartphones y Telefonía,1060.99
+PROD_2133,Gaming y Consolas,113.99
+PROD_2134,Smartphones y Telefonía,997.99
+PROD_2135,Audio y Audífonos,61.99
+PROD_2136,Smart Home y IoT,213.99
+PROD_2137,Gaming y Consolas,437.99
+PROD_2138,Almacenamiento y Redes,125.99
+PROD_2139,Gaming y Consolas,432.99
+PROD_2140,Laptops y Computadores,1182.99
+PROD_2141,Accesorios y Periféricos,104.99
+PROD_2142,Laptops y Computadores,1644.99
+PROD_2143,Gaming y Consolas,147.99
+PROD_2144,Smart Home y IoT,61.99
+PROD_2145,Smartphones y Telefonía,704.99
+PROD_2146,Almacenamiento y Redes,40.99
+PROD_2147,Smartphones y Telefonía,1060.99
+PROD_2148,Smart Home y IoT,167.99
+PROD_2149,Gaming y Consolas,116.99
+PROD_2150,Monitores y Pantallas,294.99
+PROD_2151,Smartphones y Telefonía,422.99
+PROD_2152,Monitores y Pantallas,760.99
+PROD_2153,Smartphones y Telefonía,1026.99
+PROD_2154,Smartphones y Telefonía,267.99
+PROD_2155,Almacenamiento y Redes,74.99
+PROD_2156,Accesorios y Periféricos,70.99
+PROD_2157,Accesorios y Periféricos,57.99
+PROD_2158,Audio y Audífonos,326.99
+PROD_2159,Laptops y Computadores,1653.99
+PROD_2160,Smart Home y IoT,213.99
+PROD_2161,Smart Home y IoT,244.99
+PROD_2162,Smart Home y IoT,210.99
+PROD_2163,Audio y Audífonos,234.99
+PROD_2164,Accesorios y Periféricos,121.99
+PROD_2165,Gaming y Consolas,596.99
+PROD_2166,Monitores y Pantallas,146.99
+PROD_2167,Almacenamiento y Redes,184.99
+PROD_2168,Monitores y Pantallas,431.99
+PROD_2169,Gaming y Consolas,305.99
+PROD_2170,Almacenamiento y Redes,205.99
+PROD_2171,Audio y Audífonos,125.99
+PROD_2172,Gaming y Consolas,89.99
+PROD_2173,Smart Home y IoT,108.99
+PROD_2174,Laptops y Computadores,1039.99
+PROD_2175,Smartphones y Telefonía,844.99
+PROD_2176,Monitores y Pantallas,301.99
+PROD_2177,Accesorios y Periféricos,35.99
+PROD_2178,Accesorios y Periféricos,21.99
+PROD_2179,Audio y Audífonos,307.99
+PROD_2180,Almacenamiento y Redes,109.99
+PROD_2181,Accesorios y Periféricos,27.99
+PROD_2182,Smart Home y IoT,210.99
+PROD_2183,Monitores y Pantallas,405.99
+PROD_2184,Gaming y Consolas,575.99
+PROD_2185,Smart Home y IoT,150.99
+PROD_2186,Audio y Audífonos,57.99
+PROD_2187,Smart Home y IoT,210.99
+PROD_2188,Gaming y Consolas,78.99
+PROD_2189,Laptops y Computadores,1187.99
+PROD_2190,Audio y Audífonos,202.99
+PROD_2191,Laptops y Computadores,1761.99
+PROD_2192,Smartphones y Telefonía,345.99
+PROD_2193,Laptops y Computadores,731.99
+PROD_2194,Smartphones y Telefonía,766.99
+PROD_2195,Smartphones y Telefonía,167.99
+PROD_2196,Laptops y Computadores,1430.99
+PROD_2197,Audio y Audífonos,130.99
+PROD_2198,Almacenamiento y Redes,138.99
+PROD_2199,Gaming y Consolas,65.99
+PROD_2200,Smart Home y IoT,167.99
+PROD_2201,Smart Home y IoT,192.99
+PROD_2202,Gaming y Consolas,173.99
+PROD_2203,Monitores y Pantallas,205.99
+PROD_2204,Monitores y Pantallas,579.99
+PROD_2205,Smartphones y Telefonía,1160.99
+PROD_2206,Smartphones y Telefonía,342.99
+PROD_2207,Audio y Audífonos,288.99
+PROD_2208,Accesorios y Periféricos,116.99
+PROD_2209,Laptops y Computadores,1665.99
+PROD_2210,Smartphones y Telefonía,208.99
+PROD_2211,Smart Home y IoT,216.99
+PROD_2212,Audio y Audífonos,232.99
+PROD_2213,Laptops y Computadores,2123.99
+PROD_2214,Audio y Audífonos,212.99
+PROD_2215,Laptops y Computadores,1681.99
+PROD_2216,Laptops y Computadores,823.99
+PROD_2217,Gaming y Consolas,598.99
+PROD_2218,Smartphones y Telefonía,300.99
+PROD_2219,Almacenamiento y Redes,119.99
+PROD_2220,Audio y Audífonos,72.99
+PROD_2221,Almacenamiento y Redes,66.99
+PROD_2222,Audio y Audífonos,246.99
+PROD_2223,Gaming y Consolas,502.99
+PROD_2224,Smart Home y IoT,128.99
+PROD_2225,Almacenamiento y Redes,216.99
+PROD_2226,Smart Home y IoT,94.99
+PROD_2227,Monitores y Pantallas,503.99
+PROD_2228,Smartphones y Telefonía,1110.99
+PROD_2229,Smartphones y Telefonía,1090.99
+PROD_2230,Accesorios y Periféricos,122.99
+PROD_2231,Gaming y Consolas,150.99
+PROD_2232,Smart Home y IoT,129.99
+PROD_2233,Laptops y Computadores,1617.99
+PROD_2234,Audio y Audífonos,85.99
+PROD_2235,Smartphones y Telefonía,247.99
+PROD_2236,Almacenamiento y Redes,40.99
+PROD_2237,Audio y Audífonos,283.99
+PROD_2238,Audio y Audífonos,66.99
+PROD_2239,Accesorios y Periféricos,47.99
+PROD_2240,Smart Home y IoT,66.99
+PROD_2241,Smartphones y Telefonía,1012.99
+PROD_2242,Audio y Audífonos,237.99
+PROD_2243,Smartphones y Telefonía,860.99
+PROD_2244,Laptops y Computadores,1531.99
+PROD_2245,Accesorios y Periféricos,20.99
+PROD_2246,Laptops y Computadores,2003.99
+PROD_2247,Smartphones y Telefonía,1023.99
+PROD_2248,Monitores y Pantallas,230.99
+PROD_2249,Almacenamiento y Redes,154.99
+PROD_2250,Smartphones y Telefonía,1184.99
+PROD_2251,Smart Home y IoT,83.99
+PROD_2252,Audio y Audífonos,59.99
+PROD_2253,Audio y Audífonos,320.99
+PROD_2254,Laptops y Computadores,1534.99
+PROD_2255,Almacenamiento y Redes,107.99
+PROD_2256,Accesorios y Periféricos,140.99
+PROD_2257,Monitores y Pantallas,759.99
+PROD_2258,Gaming y Consolas,574.99
+PROD_2259,Almacenamiento y Redes,70.99
+PROD_2260,Audio y Audífonos,111.99
+PROD_2261,Smart Home y IoT,168.99
+PROD_2262,Almacenamiento y Redes,70.99
+PROD_2263,Laptops y Computadores,450.99
+PROD_2264,Laptops y Computadores,1527.99
+PROD_2265,Gaming y Consolas,543.99
+PROD_2266,Smart Home y IoT,173.99
+PROD_2267,Accesorios y Periféricos,112.99
+PROD_2268,Almacenamiento y Redes,22.99
+PROD_2269,Smart Home y IoT,88.99
+PROD_2270,Accesorios y Periféricos,179.99
+PROD_2271,Smart Home y IoT,87.99
+PROD_2272,Smart Home y IoT,241.99
+PROD_2273,Smartphones y Telefonía,677.99
+PROD_2274,Laptops y Computadores,643.99
+PROD_2275,Almacenamiento y Redes,212.99
+PROD_2276,Smart Home y IoT,95.99
+PROD_2277,Almacenamiento y Redes,73.99
+PROD_2278,Gaming y Consolas,276.99
+PROD_2279,Smart Home y IoT,104.99
+PROD_2280,Audio y Audífonos,229.99
+PROD_2281,Laptops y Computadores,699.99
+PROD_2282,Audio y Audífonos,291.99
+PROD_2283,Almacenamiento y Redes,33.99
+PROD_2284,Almacenamiento y Redes,43.99
+PROD_2285,Laptops y Computadores,2071.99
+PROD_2286,Almacenamiento y Redes,188.99
+PROD_2287,Audio y Audífonos,254.99
+PROD_2288,Smart Home y IoT,67.99
+PROD_2289,Smart Home y IoT,169.99
+PROD_2290,Smartphones y Telefonía,529.99
+PROD_2291,Gaming y Consolas,647.99
+PROD_2292,Almacenamiento y Redes,182.99
+PROD_2293,Audio y Audífonos,283.99
+PROD_2294,Almacenamiento y Redes,196.99
+PROD_2295,Almacenamiento y Redes,140.99
+PROD_2296,Accesorios y Periféricos,83.99
+PROD_2297,Smartphones y Telefonía,247.99
+PROD_2298,Audio y Audífonos,308.99
+PROD_2299,Audio y Audífonos,93.99
+PROD_2300,Almacenamiento y Redes,83.99
+PROD_2301,Smartphones y Telefonía,320.99
+PROD_2302,Smart Home y IoT,216.99
+PROD_2303,Audio y Audífonos,156.99
+PROD_2304,Smart Home y IoT,61.99
+PROD_2305,Smartphones y Telefonía,170.99
+PROD_2306,Smart Home y IoT,129.99
+PROD_2307,Laptops y Computadores,412.99
+PROD_2308,Accesorios y Periféricos,132.99
+PROD_2309,Monitores y Pantallas,617.99
+PROD_2310,Audio y Audífonos,288.99
+PROD_2311,Gaming y Consolas,175.99
+PROD_2312,Accesorios y Periféricos,118.99
+PROD_2313,Monitores y Pantallas,402.99
+PROD_2314,Smart Home y IoT,220.99
+PROD_2315,Audio y Audífonos,170.99
+PROD_2316,Smart Home y IoT,74.99
+PROD_2317,Laptops y Computadores,1045.99
+PROD_2318,Smartphones y Telefonía,653.99
+PROD_2319,Audio y Audífonos,208.99
+PROD_2320,Monitores y Pantallas,664.99
+PROD_2321,Monitores y Pantallas,608.99
+PROD_2322,Laptops y Computadores,1285.99
+PROD_2323,Laptops y Computadores,1234.99
+PROD_2324,Almacenamiento y Redes,202.99
+PROD_2325,Audio y Audífonos,333.99
+PROD_2326,Smart Home y IoT,168.99
+PROD_2327,Gaming y Consolas,127.99
+PROD_2328,Monitores y Pantallas,186.99
+PROD_2329,Monitores y Pantallas,423.99
+PROD_2330,Laptops y Computadores,796.99
+PROD_2331,Accesorios y Periféricos,81.99
+PROD_2332,Laptops y Computadores,1678.99
+PROD_2333,Gaming y Consolas,359.99
+PROD_2334,Smart Home y IoT,246.99
+PROD_2335,Smart Home y IoT,92.99
+PROD_2336,Accesorios y Periféricos,32.99
+PROD_2337,Monitores y Pantallas,238.99
+PROD_2338,Laptops y Computadores,841.99
+PROD_2339,Almacenamiento y Redes,174.99
+PROD_2340,Smart Home y IoT,164.99
+PROD_2341,Gaming y Consolas,96.99
+PROD_2342,Audio y Audífonos,105.99
+PROD_2343,Smartphones y Telefonía,558.99
+PROD_2344,Smartphones y Telefonía,868.99
+PROD_2345,Smartphones y Telefonía,400.99
+PROD_2346,Almacenamiento y Redes,101.99
+PROD_2347,Monitores y Pantallas,132.99
+PROD_2348,Laptops y Computadores,2137.99
+PROD_2349,Accesorios y Periféricos,70.99
+PROD_2350,Almacenamiento y Redes,155.99
+PROD_2351,Almacenamiento y Redes,48.99
+PROD_2352,Smart Home y IoT,203.99
+PROD_2353,Audio y Audífonos,39.99
+PROD_2354,Almacenamiento y Redes,81.99
+PROD_2355,Gaming y Consolas,511.99
+PROD_2356,Audio y Audífonos,154.99
+PROD_2357,Gaming y Consolas,293.99
+PROD_2358,Monitores y Pantallas,448.99
+PROD_2359,Laptops y Computadores,2033.99
+PROD_2360,Smartphones y Telefonía,1132.99
+PROD_2361,Almacenamiento y Redes,177.99
+PROD_2362,Laptops y Computadores,1848.99
+PROD_2363,Monitores y Pantallas,316.99
+PROD_2364,Accesorios y Periféricos,22.99
+PROD_2365,Accesorios y Periféricos,103.99
+PROD_2366,Monitores y Pantallas,558.99
+PROD_2367,Gaming y Consolas,625.99
+PROD_2368,Smart Home y IoT,60.99
+PROD_2369,Smart Home y IoT,154.99
+PROD_2370,Gaming y Consolas,449.99
+PROD_2371,Accesorios y Periféricos,16.99
+PROD_2372,Accesorios y Periféricos,90.99
+PROD_2373,Almacenamiento y Redes,33.99
+PROD_2374,Accesorios y Periféricos,97.99
+PROD_2375,Laptops y Computadores,1273.99
+PROD_2376,Accesorios y Periféricos,121.99
+PROD_2377,Audio y Audífonos,308.99
+PROD_2378,Almacenamiento y Redes,50.99
+PROD_2379,Smartphones y Telefonía,693.99
+PROD_2380,Accesorios y Periféricos,117.99
+PROD_2381,Gaming y Consolas,531.99
+PROD_2382,Smartphones y Telefonía,1177.99
+PROD_2383,Laptops y Computadores,1218.99
+PROD_2384,Gaming y Consolas,128.99
+PROD_2385,Smartphones y Telefonía,723.99
+PROD_2386,Gaming y Consolas,300.99
+PROD_2387,Laptops y Computadores,1940.99
+PROD_2388,Almacenamiento y Redes,37.99
+PROD_2389,Audio y Audífonos,308.99
+PROD_2390,Laptops y Computadores,1695.99
+PROD_2391,Laptops y Computadores,1521.99
+PROD_2392,Gaming y Consolas,522.99
+PROD_2393,Almacenamiento y Redes,147.99
+PROD_2394,Monitores y Pantallas,604.99
+PROD_2395,Smart Home y IoT,57.99
+PROD_2396,Accesorios y Periféricos,112.99
+PROD_2397,Accesorios y Periféricos,85.99
+PROD_2398,Audio y Audífonos,252.99
+PROD_2399,Audio y Audífonos,58.99
+PROD_2400,Accesorios y Periféricos,148.99
+PROD_2401,Smart Home y IoT,142.99
+PROD_2402,Accesorios y Periféricos,102.99
+PROD_2403,Monitores y Pantallas,696.99
+PROD_2404,Smart Home y IoT,133.99
+PROD_2405,Audio y Audífonos,299.99
+PROD_2406,Smartphones y Telefonía,573.99
+PROD_2407,Gaming y Consolas,344.99
+PROD_2408,Monitores y Pantallas,281.99
+PROD_2409,Monitores y Pantallas,450.99
+PROD_2410,Almacenamiento y Redes,40.99
+PROD_2411,Audio y Audífonos,333.99
+PROD_2412,Audio y Audífonos,79.99
+PROD_2413,Laptops y Computadores,952.99
+PROD_2414,Monitores y Pantallas,339.99
+PROD_2415,Laptops y Computadores,1392.99
+PROD_2416,Laptops y Computadores,1204.99
+PROD_2417,Gaming y Consolas,275.99
+PROD_2418,Laptops y Computadores,837.99
+PROD_2419,Smart Home y IoT,196.99
+PROD_2420,Accesorios y Periféricos,131.99
+PROD_2421,Smartphones y Telefonía,589.99
+PROD_2422,Audio y Audífonos,134.99
+PROD_2423,Smart Home y IoT,74.99
+PROD_2424,Smartphones y Telefonía,204.99
+PROD_2425,Monitores y Pantallas,254.99
+PROD_2426,Monitores y Pantallas,359.99
+PROD_2427,Monitores y Pantallas,336.99
+PROD_2428,Smart Home y IoT,57.99
+PROD_2429,Smart Home y IoT,137.99
+PROD_2430,Audio y Audífonos,88.99
+PROD_2431,Accesorios y Periféricos,175.99
+PROD_2432,Almacenamiento y Redes,204.99
+PROD_2433,Laptops y Computadores,885.99
+PROD_2434,Monitores y Pantallas,567.99
+PROD_2435,Gaming y Consolas,208.99
+PROD_2436,Accesorios y Periféricos,23.99
+PROD_2437,Gaming y Consolas,51.99
+PROD_2438,Audio y Audífonos,285.99
+PROD_2439,Audio y Audífonos,190.99
+PROD_2440,Audio y Audífonos,73.99
+PROD_2441,Smartphones y Telefonía,544.99
+PROD_2442,Gaming y Consolas,373.99
+PROD_2443,Accesorios y Periféricos,17.99
+PROD_2444,Almacenamiento y Redes,101.99
+PROD_2445,Accesorios y Periféricos,119.99
+PROD_2446,Smart Home y IoT,132.99
+PROD_2447,Smart Home y IoT,53.99
+PROD_2448,Monitores y Pantallas,652.99
+PROD_2449,Almacenamiento y Redes,121.99
+PROD_2450,Smart Home y IoT,167.99
+PROD_2451,Audio y Audífonos,212.99
+PROD_2452,Accesorios y Periféricos,22.99
+PROD_2453,Gaming y Consolas,161.99
+PROD_2454,Audio y Audífonos,266.99
+PROD_2455,Smartphones y Telefonía,292.99
+PROD_2456,Smart Home y IoT,63.99
+PROD_2457,Audio y Audífonos,105.99
+PROD_2458,Audio y Audífonos,107.99
+PROD_2459,Smartphones y Telefonía,577.99
+PROD_2460,Laptops y Computadores,500.99
+PROD_2461,Accesorios y Periféricos,23.99
+PROD_2462,Gaming y Consolas,82.99
+PROD_2463,Monitores y Pantallas,467.99
+PROD_2464,Laptops y Computadores,1410.99
+PROD_2465,Smart Home y IoT,72.99
+PROD_2466,Audio y Audífonos,217.99
+PROD_2467,Almacenamiento y Redes,42.99
+PROD_2468,Smartphones y Telefonía,172.99
+PROD_2469,Smartphones y Telefonía,976.99
+PROD_2470,Almacenamiento y Redes,46.99
+PROD_2471,Accesorios y Periféricos,129.99
+PROD_2472,Laptops y Computadores,1808.99
+PROD_2473,Monitores y Pantallas,590.99
+PROD_2474,Accesorios y Periféricos,54.99
+PROD_2475,Almacenamiento y Redes,61.99
+PROD_2476,Audio y Audífonos,253.99
+PROD_2477,Almacenamiento y Redes,203.99
+PROD_2478,Accesorios y Periféricos,29.99
+PROD_2479,Gaming y Consolas,204.99
+PROD_2480,Smartphones y Telefonía,571.99
+PROD_2481,Smartphones y Telefonía,670.99
+PROD_2482,Smart Home y IoT,117.99
+PROD_2483,Smart Home y IoT,199.99
+PROD_2484,Almacenamiento y Redes,50.99
+PROD_2485,Monitores y Pantallas,373.99
+PROD_2486,Audio y Audífonos,283.99
+PROD_2487,Gaming y Consolas,163.99
+PROD_2488,Laptops y Computadores,589.99
+PROD_2489,Accesorios y Periféricos,34.99
+PROD_2490,Monitores y Pantallas,650.99
+PROD_2491,Audio y Audífonos,212.99
+PROD_2492,Smart Home y IoT,151.99
+PROD_2493,Almacenamiento y Redes,95.99
+PROD_2494,Accesorios y Periféricos,120.99
+PROD_2495,Smart Home y IoT,220.99
+PROD_2496,Almacenamiento y Redes,203.99
+PROD_2497,Accesorios y Periféricos,104.99
+PROD_2498,Laptops y Computadores,1761.99
+PROD_2499,Audio y Audífonos,78.99
+PROD_2500,Accesorios y Periféricos,133.99

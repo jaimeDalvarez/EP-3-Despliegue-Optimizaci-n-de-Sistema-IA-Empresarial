@@ -1,0 +1,91 @@
+# ShopFast EP3 · servicios de la capa de aplicación
+#
+#   Internet ──HTTPS──> Caddy ──> api (FastAPI) ──HTTPS/boto3──> Endpoint SageMaker (TF Serving)
+#                         │          │  └─AMQP──> RabbitMQ ──> worker ──> SQLite (/data)
+#                         └──> dashboard (Streamlit) ──HTTP──> api
+#
+# Producción (EC2):  docker compose up -d --build
+# Local sin AWS:     PREDICTOR=tfserving docker compose --profile local up -d --build
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-shopfast}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:?Defina RABBITMQ_PASS en .env}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    ports:
+      - "127.0.0.1:15672:15672"   # consola de administración solo por túnel SSH
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: { context: ., dockerfile: api/Dockerfile }
+    env_file: .env
+    environment:
+      ARTIFACTS_DIR: /app/artifacts/serving
+      LOCAL_MODEL_DIR: /app/artifacts/model/1
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-shopfast}:${RABBITMQ_PASS}@rabbitmq:5672/%2F
+      EVENTS_DB: /data/shopfast_events.db
+      TFSERVING_URL: http://tfserving:8501/v1/models/model:predict
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - eventos:/data
+    ports:
+      - "127.0.0.1:8000:8000"     # para pruebas locales; el acceso público es vía Caddy (HTTPS)
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+    restart: unless-stopped
+
+  worker:
+    build: { context: ., dockerfile: worker/Dockerfile }
+    environment:
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-shopfast}:${RABBITMQ_PASS}@rabbitmq:5672/%2F
+      EVENTS_DB: /data/shopfast_events.db
+    volumes:
+      - eventos:/data
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+    restart: unless-stopped
+
+  dashboard:
+    build: { context: ., dockerfile: dashboard/Dockerfile }
+    environment:
+      API_URL: http://api:8000
+      DASHBOARD_API_KEY: ${DASHBOARD_API_KEY}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:-}
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on: [api]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.8-alpine
+    environment:
+      DOMINIO: ${DOMINIO:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [api, dashboard]
+    restart: unless-stopped
+
+  # Solo con --profile local: el mismo servidor de modelos que usa SageMaker, en tu máquina
+  tfserving:
+    image: tensorflow/serving:latest
+    profiles: ["local"]
+    environment:
+      MODEL_NAME: model
+    volumes:
+      - ./artifacts/model:/models/model:ro
+
+volumes:
+  rabbitmq_data:
+  eventos:
+  caddy_data:

@@ -1,0 +1,159 @@
+{
+  "defaults": {
+    "u_interacciones": 0.0,
+    "u_tasa_high": 0.23463333333333333,
+    "u_tasa_conv": 0.269625,
+    "u_precio_promedio": 464.07325833333323,
+    "u_afinidad_categoria": 0.125,
+    "p_popularidad": 0.0,
+    "p_tasa_high": 0.23463333333333333,
+    "p_tasa_conv": 0.269625
+  },
+  "preprocesador": {
+    "num_cols": [
+      "precio",
+      "hora_dia",
+      "dia_semana",
+      "es_fin_semana",
+      "u_interacciones",
+      "u_tasa_high",
+      "u_tasa_conv",
+      "u_precio_promedio",
+      "u_afinidad_categoria",
+      "p_popularidad",
+      "p_tasa_high",
+      "p_tasa_conv",
+      "ratio_precio_usuario"
+    ],
+    "cat_cols": [
+      "categoria"
+    ],
+    "limites_iqr": {
+      "precio": [
+        -634.51,
+        1393.49
+      ],
+      "hora_dia": [
+        -12.0,
+        36.0
+      ],
+      "dia_semana": [
+        -5.0,
+        11.0
+      ],
+      "es_fin_semana": [
+        -1.5,
+        2.5
+      ],
+      "u_interacciones": [
+        -14.0,
+        58.0
+      ],
+      "u_tasa_high": [
+        0.008892196261206603,
+        0.45486471135354156
+      ],
+      "u_tasa_conv": [
+        0.048193347703540584,
+        0.4885258397358857
+      ],
+      "u_precio_promedio": [
+        -14.935697865353006,
+        923.7867980295566
+      ],
+      "u_afinidad_categoria": [
+        -0.15909090909090906,
+        0.6287878787878787
+      ],
+      "p_popularidad": [
+        -206.0,
+        442.0
+      ],
+      "p_tasa_high": [
+        0.023089629641422943,
+        0.4340919076964398
+      ],
+      "p_tasa_conv": [
+        0.14380342603033258,
+        0.3942771239031049
+      ],
+      "ratio_precio_usuario": [
+        -1.3026579051931035,
+        2.9624506524359573
+      ]
+    },
+    "centro": {
+      "precio": 238.99,
+      "hora_dia": 12.0,
+      "dia_semana": 3.0,
+      "es_fin_semana": 0.0,
+      "u_interacciones": 21.0,
+      "u_tasa_high": 0.22878704916631434,
+      "u_tasa_conv": 0.2653660947516654,
+      "u_precio_promedio": 447.97275862068966,
+      "u_afinidad_categoria": 0.2222222222222222,
+      "p_popularidad": 85.0,
+      "p_tasa_high": 0.22645528639821283,
+      "p_tasa_conv": 0.2692438059162308,
+      "ratio_precio_usuario": 0.6232997124498936
+    },
+    "escala": {
+      "precio": 507.0,
+      "hora_dia": 12.0,
+      "dia_semana": 4.0,
+      "es_fin_semana": 1.0,
+      "u_interacciones": 18.0,
+      "u_tasa_high": 0.11149312877308373,
+      "u_tasa_conv": 0.11008312300808629,
+      "u_precio_promedio": 234.6806239737274,
+      "u_afinidad_categoria": 0.19696969696969696,
+      "p_popularidad": 162.0,
+      "p_tasa_high": 0.10275056951375422,
+      "p_tasa_conv": 0.06261842446819307,
+      "ratio_precio_usuario": 1.0662771394072652
+    },
+    "categorias": {
+      "categoria": [
+        "Accesorios y Periféricos",
+        "Almacenamiento y Redes",
+        "Audio y Audífonos",
+        "Gaming y Consolas",
+        "Laptops y Computadores",
+        "Monitores y Pantallas",
+        "Smart Home y IoT",
+        "Smartphones y Telefonía"
+      ]
+    }
+  },
+  "targets": [
+    "is_high_rating",
+    "is_conversion"
+  ],
+  "umbrales": {
+    "is_high_rating": 0.22,
+    "is_conversion": 0.26
+  },
+  "feature_names": [
+    "precio",
+    "hora_dia",
+    "dia_semana",
+    "es_fin_semana",
+    "u_interacciones",
+    "u_tasa_high",
+    "u_tasa_conv",
+    "u_precio_promedio",
+    "u_afinidad_categoria",
+    "p_popularidad",
+    "p_tasa_high",
+    "p_tasa_conv",
+    "ratio_precio_usuario",
+    "categoria=Accesorios y Periféricos",
+    "categoria=Almacenamiento y Redes",
+    "categoria=Audio y Audífonos",
+    "categoria=Gaming y Consolas",
+    "categoria=Laptops y Computadores",
+    "categoria=Monitores y Pantallas",
+    "categoria=Smart Home y IoT",
+    "categoria=Smartphones y Telefonía"
+  ]
+}

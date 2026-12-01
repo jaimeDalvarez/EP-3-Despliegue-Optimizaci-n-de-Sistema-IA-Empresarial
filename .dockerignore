@@ -1,0 +1,10 @@
+.git
+.env
+data/
+docs/
+tests/
+load_tests/
+artifacts/
+*.ipynb
+model.tar.gz
+__pycache__
