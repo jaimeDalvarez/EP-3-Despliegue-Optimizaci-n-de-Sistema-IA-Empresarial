@@ -21,7 +21,7 @@ flowchart LR
     W --> DB[(SQLite<br/>eventos y auditoría)]
     A -. lee estadísticas .-> DB
     S -. métricas y logs .-> CW[CloudWatch]
-    subgraph EC2 t3.medium · Docker Compose
+    subgraph EC2["EC2 t3.medium - Docker Compose"]
       C; A; D; R; W; DB
     end
 ```
