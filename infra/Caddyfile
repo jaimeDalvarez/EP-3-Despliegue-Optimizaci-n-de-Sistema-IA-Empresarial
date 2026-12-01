@@ -1,0 +1,30 @@
+# Proxy inverso con HTTPS automático (Let's Encrypt).
+# DOMINIO = IP pública de la EC2 con guiones + .sslip.io, por ejemplo 54-91-10-22.sslip.io
+#   https://api.54-91-10-22.sslip.io        → API REST (Swagger en /docs)
+#   https://dashboard.54-91-10-22.sslip.io  → Dashboard
+#
+# Si Let's Encrypt fallara (límite de emisión), descomente "tls internal" en cada bloque:
+# el tráfico sigue cifrado con un certificado autofirmado (el navegador mostrará advertencia).
+
+(seguridad) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	encode gzip
+}
+
+api.{$DOMINIO} {
+	# tls internal
+	import seguridad
+	reverse_proxy api:8000
+}
+
+dashboard.{$DOMINIO} {
+	# tls internal
+	import seguridad
+	reverse_proxy dashboard:8501
+}

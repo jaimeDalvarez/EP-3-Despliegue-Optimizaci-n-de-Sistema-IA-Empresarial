@@ -1,0 +1,178 @@
+{
+  "fecha_entrenamiento": "2026-12-01 07:49",
+  "tensorflow": "2.22.0",
+  "dataset": {
+    "filas": 150000,
+    "usuarios": 7936,
+    "productos": 2500
+  },
+  "split": {
+    "train": 96000,
+    "validacion": 24000,
+    "test": 30000
+  },
+  "hiperparametros": {
+    "capas": [
+      64,
+      32,
+      16
+    ],
+    "dropout": [
+      0.3,
+      0.2
+    ],
+    "l2": 0.001,
+    "optimizador": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "epocas_max": 40,
+    "mejor_epoca": 35,
+    "segundos_entrenamiento": 72.2
+  },
+  "metricas_test": [
+    {
+      "etiqueta": "is_high_rating",
+      "umbral": "0.50 (antes)",
+      "accuracy": 0.7796,
+      "precision": 0.6012,
+      "recall": 0.1767,
+      "f1": 0.2731,
+      "auc": 0.658,
+      "lift@10%": 2.3457
+    },
+    {
+      "etiqueta": "is_high_rating",
+      "umbral": "0.22 (ajustado)",
+      "accuracy": 0.6931,
+      "precision": 0.3743,
+      "recall": 0.4613,
+      "f1": 0.4133,
+      "auc": 0.658,
+      "lift@10%": 2.3457
+    },
+    {
+      "etiqueta": "is_conversion",
+      "umbral": "0.50 (antes)",
+      "accuracy": 0.7304,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "auc": 0.5523,
+      "lift@10%": 1.3611
+    },
+    {
+      "etiqueta": "is_conversion",
+      "umbral": "0.26 (ajustado)",
+      "accuracy": 0.5709,
+      "precision": 0.3027,
+      "recall": 0.4536,
+      "f1": 0.3631,
+      "auc": 0.5523,
+      "lift@10%": 1.3611
+    }
+  ],
+  "lineas_base": [
+    {
+      "etiqueta": "is_high_rating",
+      "modelo": "Popularidad (tasa del producto)",
+      "auc": 0.5946
+    },
+    {
+      "etiqueta": "is_high_rating",
+      "modelo": "Gradient Boosting (sklearn)",
+      "auc": 0.6606
+    },
+    {
+      "etiqueta": "is_high_rating",
+      "modelo": "Red neuronal ShopFast",
+      "auc": 0.658
+    },
+    {
+      "etiqueta": "is_conversion",
+      "modelo": "Popularidad (tasa del producto)",
+      "auc": 0.5127
+    },
+    {
+      "etiqueta": "is_conversion",
+      "modelo": "Gradient Boosting (sklearn)",
+      "auc": 0.5562
+    },
+    {
+      "etiqueta": "is_conversion",
+      "modelo": "Red neuronal ShopFast",
+      "auc": 0.5523
+    }
+  ],
+  "importancia_variables": [
+    {
+      "variable": "u_afinidad_categoria",
+      "is_high_rating": 0.1482,
+      "is_conversion": 0.0491
+    },
+    {
+      "variable": "p_tasa_high",
+      "is_high_rating": 0.1112,
+      "is_conversion": 0.0267
+    },
+    {
+      "variable": "categoria",
+      "is_high_rating": 0.0237,
+      "is_conversion": 0.0044
+    },
+    {
+      "variable": "u_interacciones",
+      "is_high_rating": 0.0055,
+      "is_conversion": -0.0024
+    },
+    {
+      "variable": "u_precio_promedio",
+      "is_high_rating": 0.0034,
+      "is_conversion": -0.0012
+    },
+    {
+      "variable": "p_tasa_conv",
+      "is_high_rating": 0.0027,
+      "is_conversion": -0.0021
+    },
+    {
+      "variable": "ratio_precio_usuario",
+      "is_high_rating": 0.0016,
+      "is_conversion": -0.0004
+    },
+    {
+      "variable": "u_tasa_conv",
+      "is_high_rating": 0.0013,
+      "is_conversion": 0.0003
+    },
+    {
+      "variable": "u_tasa_high",
+      "is_high_rating": 0.0009,
+      "is_conversion": -0.001
+    },
+    {
+      "variable": "p_popularidad",
+      "is_high_rating": 0.0009,
+      "is_conversion": 0.0008
+    },
+    {
+      "variable": "hora_dia",
+      "is_high_rating": 0.0009,
+      "is_conversion": 0.0007
+    },
+    {
+      "variable": "es_fin_semana",
+      "is_high_rating": 0.0001,
+      "is_conversion": -0.0005
+    },
+    {
+      "variable": "dia_semana",
+      "is_high_rating": -0.0011,
+      "is_conversion": -0.0012
+    },
+    {
+      "variable": "precio",
+      "is_high_rating": -0.0016,
+      "is_conversion": -0.0037
+    }
+  ]
+}

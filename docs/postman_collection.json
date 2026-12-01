@@ -1,0 +1,409 @@
+{
+  "info": {
+    "name": "ShopFast EP3 · API de recomendaciones",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Flujo completo: salud → recomendación → lote → evento (RabbitMQ) → estadísticas → casos negativos. Defina baseUrl y apiKey."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.54-91-10-22.sslip.io"
+    },
+    {
+      "key": "apiKey",
+      "value": "<clave-de-postman>"
+    },
+    {
+      "key": "userId",
+      "value": "USR_04235"
+    },
+    {
+      "key": "productId",
+      "value": "PROD_0152"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('modelo activo', () => pm.expect(pm.response.json().modelo).to.include(':'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Top-10 recomendaciones",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/recomendaciones/{{userId}}?top_n=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "recomendaciones",
+            "{{userId}}"
+          ],
+          "query": [
+            {
+              "key": "top_n",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('10 recomendaciones', () => pm.expect(pm.response.json().recomendaciones.length).to.eql(10));",
+              "pm.test('p < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+              "pm.collectionVariables.set('productId', pm.response.json().recomendaciones[0].product_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Top-5 Gaming ≤ USD 300, por valor esperado",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/recomendaciones/{{userId}}?top_n=5&categoria=Gaming y Consolas&precio_max=300&orden=valor_esperado",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "recomendaciones",
+            "{{userId}}"
+          ],
+          "query": [
+            {
+              "key": "top_n",
+              "value": "5"
+            },
+            {
+              "key": "categoria",
+              "value": "Gaming y Consolas"
+            },
+            {
+              "key": "precio_max",
+              "value": "300"
+            },
+            {
+              "key": "orden",
+              "value": "valor_esperado"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('filtros respetados', () => pm.response.json().recomendaciones.forEach(r => { pm.expect(r.categoria).to.eql('Gaming y Consolas'); pm.expect(r.precio).to.be.at.most(300); }));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Predicción por lote",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/predicciones",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "predicciones"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"user_id\": \"{{userId}}\",\n      \"product_id\": \"PROD_0152\"\n    },\n    {\n      \"user_id\": \"{{userId}}\",\n      \"product_id\": \"PROD_2000\"\n    },\n    {\n      \"user_id\": \"USR_00001\",\n      \"product_id\": \"PROD_1428\",\n      \"hora_dia\": 21,\n      \"dia_semana\": 5\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('3 resultados', () => pm.expect(pm.response.json().resultados.length).to.eql(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Evento de compra → RabbitMQ",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/eventos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "eventos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{userId}}\",\n  \"product_id\": \"{{productId}}\",\n  \"interaction_type\": \"purchase\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('202 encolado', () => pm.response.to.have.status(202));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Estadísticas (evento procesado por el worker)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/estadisticas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "estadisticas"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Métricas del modelo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/modelo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "modelo"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Sin API Key → 401",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/recomendaciones/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "recomendaciones",
+            "{{userId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Parámetro inválido → 422",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/recomendaciones/{{userId}}?top_n=500",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "recomendaciones",
+            "{{userId}}"
+          ],
+          "query": [
+            {
+              "key": "top_n",
+              "value": "500"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('422', () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Evento inválido → 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/eventos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "eventos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{userId}}\",\n  \"product_id\": \"PROD_0152\",\n  \"interaction_type\": \"like\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('422', () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

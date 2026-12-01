@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/ec2-user/SageMaker/ShopFast_EP3
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, locust-2.46.0
+collected 27 items
+
+tests/test_api.py ................                                       [ 59%]
+tests/test_features.py ......                                            [ 81%]
+tests/test_recommender.py .....                                          [100%]
+
+=============================== warnings summary ===============================
+tests/test_api.py::test_cp12_health_sin_autenticacion
+  /home/ec2-user/anaconda3/envs/python3/lib/python3.10/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 27 passed, 1 warning in 2.59s =========================
