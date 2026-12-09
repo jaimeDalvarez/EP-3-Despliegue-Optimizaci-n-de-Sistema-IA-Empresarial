@@ -4,6 +4,33 @@ Tiempo total la primera vez: ~1 hora. Las siguientes veces, ~15 minutos (secció
 
 > Región: **us-east-1**. Rol: **LabRole** (el de AWS Academy; no se crean roles nuevos).
 
+## 0. Pipeline CI/CD (EFT): configuración única en GitHub
+
+El repositorio tiene dos workflows en `.github/workflows/`:
+
+| Workflow | Se dispara con | Jobs |
+|---|---|---|
+| `ci-cd.yml` | push a `main`, pull request o a mano | `calidad` (ruff, bandit, pip-audit, pytest, puerta de calidad) → `imagenes` (build, Trivy, prueba funcional E2E) → `desplegar` (EC2 vía SSM con rollback) |
+| `modelo.yml` | push que cambia `artifacts/model/**` o a mano | `validar` (puerta de calidad) → `desplegar-modelo` (blue/green en SageMaker con rollback por alarma) |
+
+`calidad` e `imagenes` corren siempre. Los jobs de despliegue necesitan:
+
+1. **Settings → Environments → New environment** `produccion` → **Required reviewers**: Lucas y Jaime (aprobación manual).
+2. **Settings → Secrets and variables → Actions → Secrets** (se renuevan en cada sesión del Learner Lab: *AWS Details → AWS CLI → Show*):
+   * `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`
+   * `SHOPFAST_API_KEY`: la clave de Postman de `infra/.env.generado` (para el smoke test público). En `API_KEYS` cada entrada es `clave:límite`; el secret lleva solo la clave, sin `:límite`.
+3. **Variables**: `DESPLIEGUE_HABILITADO` = `true` mientras el laboratorio esté encendido; `false` al apagarlo (así un push no intenta desplegar sin AWS).
+4. Para desplegar: push a `main`, aprobar en la pestaña **Actions**. Para volver atrás: **Actions → ci-cd → Run workflow → rollback ✔**.
+
+**Monitoreo** (una vez por sesión, después de lanzar la EC2 y el endpoint; el pipeline también lo ejecuta):
+
+```bash
+python infra/monitoreo.py                       # dashboard ShopFast-Operacion + 7 alarmas
+python infra/monitoreo.py --email tu@correo.cl  # opcional: avisos por correo (confirmar la suscripción)
+```
+
+**Actualizar el modelo sin cortar el servicio:** `python sagemaker/deploy.py --blue-green` (o el workflow `modelo`).
+
 ## Ruta automatizada (la que se usó el 1/12/2026)
 
 1. Learner Lab → **Start Lab** → **AWS** → SageMaker AI → *Notebook instances* → **Create**: nombre `shopfast`, `ml.t3.medium`, rol `LabRole`.
@@ -124,6 +151,17 @@ Las secciones siguientes explican el mismo proceso paso a paso, por si prefiere 
     y abra `http://localhost:15672` (usuario y contraseña de `.env`). **Captura:** exchange `shopfast`, colas `q.interacciones`, `q.predicciones` y `q.dead`.
 
 ## 6. Cuidar el crédito y preparar la presentación
+
+### Checklist para dejar el sistema operativo y registrar evidencias (~1 hora)
+
+1. Start Lab → SageMaker notebook → `nohup bash infra/run_all.sh > run_all.log 2>&1 &` (endpoint + EC2, ~20 min) o, si el notebook ya tiene el modelo entrenado, `python sagemaker/deploy.py && python sagemaker/autoscaling.py && python infra/lanzar_ec2.py`.
+2. `python infra/monitoreo.py` y abrir el dashboard de CloudWatch en una pestaña.
+3. Actualizar los secrets de GitHub con las credenciales nuevas, `DESPLIEGUE_HABILITADO=true`, y hacer un push pequeño para que el pipeline despliegue; guardar captura de la ejecución en verde en `docs/evidencias/`.
+4. Pestañas en orden: consola SageMaker (endpoint) · consola EC2 · Swagger `https://api.<IP>.sslip.io/docs` · dashboard · Postman con la colección · CloudWatch `ShopFast-Operacion` · GitHub Actions.
+5. Generar tráfico 10 minutos (Runner de Postman o `locust -u 10 -t 5m`) y capturar el dashboard `ShopFast-Operacion` de CloudWatch.
+6. Plan B: `PREDICTOR=tfserving docker compose --profile local up -d --build` en el PC.
+7. Al terminar: `python sagemaker/cleanup.py`, detener la EC2 y `DESPLIEGUE_HABILITADO=false`.
+
 
 * **Al terminar cada sesión:** `python sagemaker/cleanup.py` (borra el endpoint) y detenga la EC2. El endpoint cobra por hora aunque nadie lo use.
 * **El día de la presentación** (empiece 1 hora antes):

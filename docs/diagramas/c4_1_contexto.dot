@@ -1,0 +1,24 @@
+digraph G {
+  label=<<b>C4 · Nivel 1 — Diagrama de contexto</b>>;
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.5, labelloc=t, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#ffffff", fontcolor="#ffffff", margin="0.18,0.10"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#555555", fontcolor="#333333", arrowsize=0.8];
+  cliente [label=<<b>Cliente de ShopFast</b><br/><font point-size="9">[Persona]</font><br/><font point-size="9.5">Compra electrónica en la tienda online;<br/>recibe vitrinas personalizadas</font>>, fillcolor="#08427b", fontcolor="#ffffff", shape=box];
+  negocio [label=<<b>Equipo de negocio y marketing</b><br/><font point-size="9">[Persona]</font><br/><font point-size="9.5">Revisa recomendaciones explicadas,<br/>calidad del modelo y operación</font>>, fillcolor="#08427b", fontcolor="#ffffff", shape=box];
+  equipo [label=<<b>Equipo de datos y plataforma</b><br/><font point-size="9">[Persona]</font><br/><font point-size="9.5">Entrena, despliega y opera<br/>(Equipo 3)</font>>, fillcolor="#08427b", fontcolor="#ffffff", shape=box];
+  sistema [label=<<b>Sistema de recomendación ShopFast</b><br/><font point-size="9">[Sistema de software]</font><br/><font point-size="9.5">Predice afinidad y probabilidad de compra por cliente-producto<br/>y entrega un Top-N explicado con decisión de negocio</font>>, fillcolor="#1168bd", fontcolor="#ffffff", shape=box, width=4.6];
+  tienda [label=<<b>Tienda online ShopFast</b><br/><font point-size="9">[Sistema externo]</font><br/><font point-size="9.5">Frontend React: «Recomendado para ti»<br/>y «También te puede interesar»</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  aws [label=<<b>Amazon Web Services</b><br/><font point-size="9">[Plataforma cloud / AIaaS]</font><br/><font point-size="9.5">SageMaker, EC2, S3, CloudWatch,<br/>Systems Manager, IAM</font>>, fillcolor="#d86613", fontcolor="#ffffff", shape=box];
+  github [label=<<b>GitHub</b><br/><font point-size="9">[Sistema externo]</font><br/><font point-size="9.5">Repositorio y GitHub Actions (CI/CD)</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  le [label=<<b>Let's Encrypt</b><br/><font point-size="9">[Sistema externo]</font><br/><font point-size="9.5">Certificados TLS</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  cliente -> tienda [label="navega y compra (HTTPS)"];
+  tienda -> sistema [label="pide Top-N y envía eventos\nREST/JSON · HTTPS · X-API-Key"];
+  negocio -> sistema [label="usa el dashboard (HTTPS)"];
+  equipo -> github [label="push de código y modelo"];
+  github -> sistema [label="despliega releases\nversionadas"];
+  sistema -> aws [label="inferencia, métricas, logs\n(SigV4 · rol IAM)"];
+  sistema -> le [label="emite/renueva certificado"];
+  {rank=same; cliente; negocio; equipo}
+  {rank=same; aws; le}
+}

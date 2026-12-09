@@ -1,0 +1,69 @@
+# Pipeline de despliegue del MODELO en SageMaker (separado del de la aplicación: el modelo
+# cambia con cada reentrenamiento semanal; el código, cada 2-3 semanas).
+#
+#   cambio en artifacts/model/** ─► 1. validar ──────────► 2. desplegar-modelo (aprobación manual)
+#   (nuevo SavedModel + métricas)     puerta de calidad      blue/green en SageMaker: flota nueva,
+#                                     (AUC, lift, recall)    100 % del tráfico, horneado de 5 min y
+#                                     pruebas del modelo     rollback automático si una alarma
+#                                                            (latencia p95 o 5XX) se dispara;
+#                                                            smoke test, auto-scaling y alarmas
+#
+# Usa los mismos secrets y el mismo environment "produccion" que ci-cd.yml.
+name: modelo
+
+on:
+  push:
+    branches: [main]
+    paths: ["artifacts/model/**", "artifacts/serving/**"]
+  workflow_dispatch:
+    inputs:
+      horneado_s:
+        description: "Segundos de observación de la flota nueva antes de retirar la anterior"
+        default: "300"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modelo
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    name: 1 · Puerta de calidad del modelo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - name: Métricas mínimas (AUC, lift@10 %, recall)
+        run: python sagemaker/validar_modelo.py
+      - name: Pruebas de features y recomendador (sin training/serving skew)
+        run: pytest tests/test_features.py tests/test_recommender.py -v
+
+  desplegar-modelo:
+    name: 2 · Blue/green en SageMaker
+    needs: validar
+    if: vars.DESPLIEGUE_HABILITADO == 'true'
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install boto3==1.35.90 "sagemaker<3" numpy==2.2.1 pandas==2.2.3 requests==2.34.2
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+      - name: Alarmas de rollback (deben existir antes del despliegue)
+        run: python infra/monitoreo.py
+      - name: Despliegue blue/green con rollback automático
+        run: python sagemaker/deploy.py --blue-green --tf-version 2.16 --horneado-s "${{ inputs.horneado_s || '300' }}"
+      - name: Prueba de humo del endpoint (100 invocaciones, p50/p95/p99)
+        run: python sagemaker/smoke_test.py --endpoint-name shopfast-endpoint --n 100
+      - name: Auto-scaling 1-3 instancias
+        run: python sagemaker/autoscaling.py --min 1 --max 3 --target 70

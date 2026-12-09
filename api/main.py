@@ -31,12 +31,13 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
 from shopfast.messaging import NullPublisher, RabbitPublisher
+from shopfast.observabilidad import MetricasCloudWatch
 from shopfast.recommender import Recomendador
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format='{"t":"%(asctime)s","lvl":"%(levelname)s","msg":"%(message)s"}')
 log = logging.getLogger("shopfast.api")
 
-VERSION = "3.0.0"
+VERSION = os.getenv("APP_VERSION", "4.0.0")
 TZ = ZoneInfo(os.getenv("TZ_NEGOCIO", "America/Santiago"))
 
 
@@ -61,6 +62,8 @@ class Settings:
         self.rate_limit = int(os.getenv("RATE_LIMIT_PER_MIN", "100"))
         self.rabbit_url = os.getenv("RABBITMQ_URL", "")
         self.events_db = os.getenv("EVENTS_DB", "/data/shopfast_events.db")
+        self.cw_metrics = os.getenv("CW_METRICS", "0") == "1"           # publica métricas propias en CloudWatch
+        self.fallback = os.getenv("FALLBACK_POPULARES", "1") == "1"     # vitrina de populares si el modelo falla
 
 
 def descargar_artefactos_s3(uri: str, destino: str):
@@ -144,6 +147,7 @@ class Estado:
     publisher: object
     limiter: RateLimiter
     metricas: MetricasAPI
+    cloudwatch: MetricasCloudWatch | None = None
 
 
 estado = Estado()
@@ -160,6 +164,9 @@ def inicializar(settings: Settings | None = None, reco: Recomendador | None = No
     estado.publisher = publisher or (RabbitPublisher(s.rabbit_url) if s.rabbit_url else NullPublisher())
     estado.limiter = RateLimiter(s.rate_limit, getattr(s, "limites_por_clave", {}))
     estado.metricas = MetricasAPI()
+    if getattr(s, "cw_metrics", False) and estado.cloudwatch is None:
+        estado.cloudwatch = MetricasCloudWatch(dimensiones={"Servicio": "api"}, region=s.region)
+        estado.cloudwatch.iniciar()
     if not s.api_keys:
         log.warning("API_KEYS vacío: la API rechazará todas las solicitudes protegidas")
     log.info(f"API lista | predictor={reco.predictor.nombre} | productos={len(reco.catalogo)}")
@@ -185,7 +192,7 @@ app = FastAPI(
     title="ShopFast Recommendation API",
     version=VERSION,
     description=(
-        "API REST del sistema de recomendación de ShopFast (EP3 · ITY1102).\n\n"
+        "API REST del sistema de recomendación de ShopFast (EFT · ITY1102).\n\n"
         "**Autenticación:** encabezado `X-API-Key`. **Límite:** 100 solicitudes/min por clave (HTTP 429 al exceder).\n\n"
         "El modelo (red neuronal multietiqueta en TensorFlow) está desplegado en un endpoint de AWS SageMaker."
     ),
@@ -220,6 +227,8 @@ async def medir(request: Request, call_next):
     ruta = request.scope.get("route").path if request.scope.get("route") else request.url.path
     if hasattr(estado, "metricas"):
         estado.metricas.registrar(ruta, resp.status_code, ms)
+    if estado.cloudwatch is not None and ruta != "/health":
+        estado.cloudwatch.registrar(resp.status_code, ms)
     resp.headers["X-Request-ID"] = rid
     resp.headers["X-Response-Time-ms"] = f"{ms:.1f}"
     resp.headers["X-Content-Type-Options"] = "nosniff"
@@ -317,7 +326,13 @@ def recomendaciones(
                                      precio_max=precio_max, orden=orden, max_por_categoria=max_por_categoria)
     except Exception as e:
         log.error(f"Fallo del modelo: {e}")
-        raise HTTPException(status_code=503, detail="Modelo no disponible temporalmente") from e
+        if not getattr(estado.settings, "fallback", True):
+            raise HTTPException(status_code=503, detail="Modelo no disponible temporalmente") from e
+        recs = estado.reco.populares(top_n, categoria, precio_max)
+        return {"user_id": user_id, "usuario_conocido": estado.reco.usuario_conocido(user_id),
+                "candidatos_evaluados": 0, "orden": "fallback", "cache": False,
+                "latencia_ms": round((time.perf_counter() - t0) * 1000, 1), "modelo": "fallback:mas-populares",
+                "recomendaciones": recs}
     ms = (time.perf_counter() - t0) * 1000
     recs = res["recomendaciones"]
     background.add_task(registrar_prediccion, {
@@ -380,13 +395,13 @@ def estadisticas(_: str = Depends(autenticar)):
         try:
             out["eventos_por_tipo"] = dict(con.execute(
                 "SELECT interaction_type, COUNT(*) FROM eventos GROUP BY interaction_type").fetchall())
-            out["ultimos_eventos"] = [dict(zip(("recibido_en", "user_id", "product_id", "interaction_type"), r))
+            out["ultimos_eventos"] = [dict(zip(("recibido_en", "user_id", "product_id", "interaction_type"), r, strict=True))
                                       for r in con.execute("SELECT recibido_en, user_id, product_id, interaction_type "
                                                            "FROM eventos ORDER BY id DESC LIMIT 10")]
             fila = con.execute("SELECT COUNT(*), AVG(latencia_ms), AVG(cache) FROM predicciones").fetchone()
             out["predicciones_servidas"] = {"total": fila[0], "latencia_media_ms": round(fila[1] or 0, 1),
                                             "tasa_cache": round(fila[2] or 0, 3)}
-            out["predicciones_por_minuto"] = [dict(zip(("minuto", "n"), r)) for r in con.execute(
+            out["predicciones_por_minuto"] = [dict(zip(("minuto", "n"), r, strict=True)) for r in con.execute(
                 "SELECT substr(recibido_en,1,16) m, COUNT(*) FROM predicciones GROUP BY m ORDER BY m DESC LIMIT 60")]
         except sqlite3.Error as e:
             out["worker"] = f"sin datos: {e}"

@@ -1,0 +1,41 @@
+Resumen de la ejecución en AWS Academy · EFT · 8 de diciembre de 2026 (hora de Chile, UTC-3)
+Generado con infra/resumen_aws.py desde el notebook de SageMaker (rol LabRole). Región us-east-1.
+
+== Endpoint
+InService shopfast-cfg-20261209-022901 instancias: 3
+== Historial de despliegues del endpoint (configuraciones)
+08/12 23:29:01 shopfast-cfg-20261209-022901   <- blue/green (flota green)
+08/12 23:16:59 shopfast-cfg-20261209-021658   <- despliegue inicial (flota blue)
+== Auto-scaling (actividades)
+08/12 23:37:51 Successful Setting desired instance count to 3.
+01/12 05:02:23 Successful Setting desired instance count to 3.   (ejecución EP3)
+== Releases en S3 (punteros)
+current = 56ccab0
+previous = 3b0fcd3
+== Historial de alarmas (cambios de estado)
+08/12 23:21:48 shopfast-api-sin-heartbeat | Alarm updated from INSUFFICIENT_DATA to ALARM
+08/12 23:35:48 shopfast-api-sin-heartbeat | Alarm updated from ALARM to OK
+08/12 23:20:25 shopfast-api-latencia-p95-advertencia | Alarm updated from INSUFFICIENT_DATA to OK
+08/12 23:21:34 shopfast-endpoint-errores-5xx | Alarm updated from INSUFFICIENT_DATA to OK
+== Endpoint en la última hora (CloudWatch)
+Invocations 7775.0
+Invocation5XXErrors 0.0
+Invocation4XXErrors 0.0
+ModelLatency (ms): {'p99': 13.3, 'p50': 3.5, 'p95': 8.5}
+== API (métricas propias ShopFast/API, desde la corrección 56ccab0)
+{'Solicitudes': 5825.0, 'Errores5xx': 0.0, 'Errores4xx': 4.0, 'Heartbeat': 14.0}
+Latencia API (ms): {'p99': 418, 'p50': 16, 'p95': 242}
+
+== Línea de tiempo
+23:16  Endpoint (EP3 deploy.py) y EC2 lanzados desde el notebook; la API sirve la versión 3.0.0 (EP3)
+23:20  infra/monitoreo.py crea el dashboard ShopFast-Operacion y 7 alarmas
+23:21  La alarma de heartbeat pasa a ALARM: ninguna métrica de la API llega (defecto: cliente boto3 sin región en el contenedor)
+23:22  CD: release 3b0fcd3 (EFT) desplegada por SSM, health check por versión y smoke HTTPS público OK
+23:23  CD: release roto-demo (API que no arranca) -> health check falla -> rollback automático a 3b0fcd3, salida 1
+23:28  Prueba de carga (20 usuarios, 9 min) + blue/green del modelo (horneado 300 s, rollback por alarmas)
+23:33  CD: release 56ccab0 con la corrección de región -> despliegue OK; publica métricas desde 23:34
+23:35  La alarma de heartbeat vuelve a OK
+23:37  Bajo carga, el auto-scaling del endpoint sube a 3 instancias
+23:37  Blue/green termina: endpoint InService con la nueva configuración, 0 errores 5XX durante la actualización
+23:38  Prueba de carga limpia: 20 usuarios, 4 min, 3.640 solicitudes, 0 errores, p95 210 ms
+23:43  Limpieza: endpoint eliminado, EC2 y notebook detenidos

@@ -1,0 +1,131 @@
+# Pipeline CI/CD de la aplicación ShopFast (API, worker, dashboard, proxy).
+#
+#   push/PR ─► 1. calidad ──────► 2. imagenes ─────────► 3. desplegar (producción, aprobación manual)
+#              lint (ruff)         build de 3 imágenes    release versionada por SHA en S3 → EC2 (SSM)
+#              SAST (bandit)       escaneo Trivy          health check de la versión nueva
+#              pip-audit           prueba funcional E2E   smoke test público por HTTPS
+#              36 pruebas pytest   con el modelo real     rollback automático si algo falla
+#              puerta de calidad   (TF Serving)           dashboard y alarmas de CloudWatch
+#
+# El despliegue usa credenciales temporales de AWS Academy (se renuevan en cada sesión del
+# Learner Lab: AWS Details → AWS CLI). Configuración en el repositorio (Settings):
+#   Secrets  AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, SHOPFAST_API_KEY
+#   Variable DESPLIEGUE_HABILITADO = true   (sin ella, el job 3 se omite: útil fuera de la sesión)
+#   Environment "produccion" con "Required reviewers" = aprobación manual antes de desplegar
+name: ci-cd
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**.md"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: "Volver a la versión anterior en vez de desplegar"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: false   # nunca cortar un despliegue a la mitad
+
+jobs:
+  calidad:
+    name: 1 · Build, lint, seguridad y pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Análisis estático de seguridad (bandit)
+        run: bandit -r api shopfast worker dashboard infra sagemaker e2e -ll -ii
+      - name: Auditoría de dependencias (pip-audit)
+        run: |
+          pip-audit -r api/requirements.txt
+          pip-audit -r dashboard/requirements.txt
+      - name: Pruebas unitarias, de integración y de operación (pytest)
+        run: pytest -v --junitxml=reporte-pruebas.xml --cov=shopfast --cov=api --cov-report=term --cov-report=xml
+      - name: Puerta de calidad del modelo
+        run: python sagemaker/validar_modelo.py
+      - name: Publicar reporte de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas
+          path: |
+            reporte-pruebas.xml
+            coverage.xml
+
+  imagenes:
+    name: 2 · Imágenes Docker y escaneo
+    needs: calidad
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build de api, worker y dashboard
+        run: |
+          echo "RABBITMQ_PASS=solo-para-build" > .env
+          docker compose -p shopfast build api worker dashboard
+          docker image ls | grep shopfast
+      - name: Escaneo de vulnerabilidades de la imagen de la API (Trivy)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image --severity CRITICAL --ignore-unfixed \
+            --exit-code 1 --no-progress shopfast-api:latest
+      - name: Prueba funcional de punta a punta (Compose + TF Serving + RabbitMQ + worker)
+        shell: bash
+        run: |
+          printf 'PREDICTOR=tfserving\nAPI_KEYS=ci-key\nRABBITMQ_PASS=ci\nDASHBOARD_API_KEY=ci-key\nAPP_VERSION=ci\n' > .env
+          docker compose -p shopfast --profile local up -d --no-build rabbitmq tfserving api worker
+          BASE_URL=http://localhost:8000 SHOPFAST_API_KEY=ci-key PROBAR_FALLBACK=1 python3 e2e/prueba_funcional.py | tee e2e.txt
+      - name: Logs de los contenedores si falla
+        if: failure()
+        run: docker compose -p shopfast logs --tail 60
+      - name: Publicar resultado funcional
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-funcional
+          path: e2e.txt
+
+  desplegar:
+    name: 3 · Despliegue a producción (EC2)
+    needs: imagenes
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DESPLIEGUE_HABILITADO == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: produccion
+      url: ${{ steps.despliegue.outputs.url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install boto3==1.35.90
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+      - name: Desplegar release (o rollback)
+        id: despliegue
+        shell: bash
+        env:
+          SHOPFAST_API_KEY: ${{ secrets.SHOPFAST_API_KEY }}
+        run: |
+          if [ "${{ inputs.rollback }}" = "true" ]; then
+            python infra/actualizar_app.py --rollback --smoke | tee salida.txt
+          else
+            python infra/actualizar_app.py --version "${GITHUB_SHA::7}" --smoke | tee salida.txt
+          fi
+          echo "url=$(grep -o 'https://api[^ ]*/docs' salida.txt | tail -1)" >> "$GITHUB_OUTPUT"
+      - name: Actualizar dashboard y alarmas de CloudWatch
+        run: python infra/monitoreo.py

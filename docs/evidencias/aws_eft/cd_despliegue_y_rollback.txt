@@ -1,0 +1,50 @@
+Despliegue continuo de la aplicación (infra/actualizar_app.py) en AWS · 8/12/2026
+Salidas reales, sin las líneas de construcción de imágenes Docker ni los reintentos de curl.
+
+===== 1. Release 3b0fcd3 (versión EFT sobre la EP3 3.0.0) =====
+Release 3b0fcd3 subida a s3://sagemaker-us-east-1-252628638180/shopfast/app/releases/ (en producción: None)
+Comando SSM: 39fab940-09a3-41fe-9010-8c7d1bbae354 en i-0688c0f1f86ca81bc
+Estado: Success
+HEALTH_OK
+api: Up About a minute (healthy)
+caddy: Up 3 minutes
+dashboard: Up About a minute
+rabbitmq: Up 3 minutes (healthy)
+worker: Up About a minute
+Smoke OK: https://api.32-199-172-248.sslip.io · versión 3b0fcd3 · top1 PROD_2486 · 330.9 ms
+DESPLIEGUE OK · versión 3b0fcd3 · https://api.32-199-172-248.sslip.io/docs
+
+===== 2. Release roto-demo (API modificada a propósito para que no arranque) =====
+Release roto-demo subida a s3://sagemaker-us-east-1-252628638180/shopfast/app/releases/ (en producción: 3b0fcd3)
+Comando SSM: 93bdc1ab-ae23-401a-961f-3068886e35dd en i-0688c0f1f86ca81bc
+Estado: Failed
+stderr: curl: (56) Recv failure: Connection reset by peer   [x 36 intentos durante 3 minutos]
+failed to run commands: exit status 1
+DESPLIEGUE FALLIDO · versión roto-demo
+Rollback automático a 3b0fcd3...
+Comando SSM: 0b3f3f41-1bd5-4014-ae10-c83fef6398b9 en i-0688c0f1f86ca81bc
+Estado: Success
+HEALTH_OK
+api: Up 5 seconds (health: starting)
+caddy: Up 7 minutes
+dashboard: Up 5 seconds
+rabbitmq: Up 8 minutes (healthy)
+worker: Up 6 seconds
+Rollback OK
+codigo de salida del pipeline: 1
+GET /health -> {"status":"ok","version":"3b0fcd3","modelo":"sagemaker:shopfast-endpoint","productos_catalogo":2500,"usuarios_con_perfil":7901,"rabbitmq":"conectado"}
+
+===== 3. Release 56ccab0 (corrección: región del cliente CloudWatch) =====
+Release 56ccab0 subida a s3://sagemaker-us-east-1-252628638180/shopfast/app/releases/ (en producción: 3b0fcd3)
+Comando SSM: faac8acf-4fd8-47c7-a0fd-29911f11f312 en i-0688c0f1f86ca81bc
+Estado: Success
+HEALTH_OK
+api: Up 5 seconds (health: starting)
+caddy: Up 14 minutes
+dashboard: Up 6 minutes
+rabbitmq: Up 14 minutes (healthy)
+worker: Up 6 minutes
+Smoke OK: https://api.32-199-172-248.sslip.io · versión 56ccab0 · top1 PROD_2486 · 282.1 ms
+DESPLIEGUE OK · versión 56ccab0 · https://api.32-199-172-248.sslip.io/docs
+
+Punteros finales en S3: current = 56ccab0 · previous = 3b0fcd3

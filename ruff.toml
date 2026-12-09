@@ -1,0 +1,7 @@
+# Linter del pipeline CI (job "calidad")
+line-length = 130
+extend-exclude = ["*.ipynb"]
+
+[lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501", "B008"]   # líneas largas en SQL/strings; Depends()/Query() como valores por defecto (patrón FastAPI)

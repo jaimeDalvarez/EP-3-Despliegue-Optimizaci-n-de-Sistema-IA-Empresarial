@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0 -- /home/claude/venv2/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/ep-3-despliegue-optimizaci-n-de-sistema-ia-empresarial
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.9, anyio-4.16.0, cov-7.1.0
+collecting ... collected 36 items
+
+tests/test_api.py::test_cp12_health_sin_autenticacion PASSED             [  2%]
+tests/test_api.py::test_cp13_rechaza_sin_api_key_valida[headers0] PASSED [  5%]
+tests/test_api.py::test_cp13_rechaza_sin_api_key_valida[headers1] PASSED [  8%]
+tests/test_api.py::test_cp14_recomendaciones_contrato PASSED             [ 11%]
+tests/test_api.py::test_cp15_validacion_de_parametros[params0-USR_04235] PASSED [ 13%]
+tests/test_api.py::test_cp15_validacion_de_parametros[params1-USR_04235] PASSED [ 16%]
+tests/test_api.py::test_cp15_validacion_de_parametros[params2-USR_04235] PASSED [ 19%]
+tests/test_api.py::test_cp15_validacion_de_parametros[params3-usuario-invalido] PASSED [ 22%]
+tests/test_api.py::test_cp16_rate_limiting PASSED                        [ 25%]
+tests/test_api.py::test_cp17_predicciones_por_lote PASSED                [ 27%]
+tests/test_api.py::test_cp18_producto_inexistente PASSED                 [ 30%]
+tests/test_api.py::test_cp19_evento_se_publica_en_la_cola PASSED         [ 33%]
+tests/test_api.py::test_cp20_evento_invalido PASSED                      [ 36%]
+tests/test_api.py::test_cp21_recomendacion_queda_auditada PASSED         [ 38%]
+tests/test_api.py::test_cp22_endpoint_caido_fallback_populares PASSED    [ 41%]
+tests/test_api.py::test_cp23_documentacion_openapi PASSED                [ 44%]
+tests/test_features.py::test_cp01_etiquetas_de_negocio PASSED            [ 47%]
+tests/test_features.py::test_cp02_variables_temporales PASSED            [ 50%]
+tests/test_features.py::test_cp03_oof_evita_fuga_de_datos PASSED         [ 52%]
+tests/test_features.py::test_cp04_usuario_y_producto_nuevos_reciben_valores_por_defecto PASSED [ 55%]
+tests/test_features.py::test_cp05_preprocesador_serializable_da_mismo_resultado PASSED [ 58%]
+tests/test_features.py::test_cp06_categoria_desconocida_no_rompe PASSED  [ 61%]
+tests/test_operacion.py::test_cp28_metricas_cloudwatch_agrega_y_reinicia PASSED [ 63%]
+tests/test_operacion.py::test_cp29_cloudwatch_caido_no_afecta_la_api PASSED [ 66%]
+tests/test_operacion.py::test_cp30_middleware_alimenta_cloudwatch_sin_contar_health PASSED [ 69%]
+tests/test_operacion.py::test_cp31_puerta_de_calidad_rechaza_modelo_degradado PASSED [ 72%]
+tests/test_operacion.py::test_cp32_despliegue_verifica_version_y_salud PASSED [ 75%]
+tests/test_operacion.py::test_cp33_alarmas_alineadas_con_el_caso[shopfast-api-latencia-p95-advertencia-500] PASSED [ 77%]
+tests/test_operacion.py::test_cp33_alarmas_alineadas_con_el_caso[shopfast-api-latencia-p95-critica-1500] PASSED [ 80%]
+tests/test_operacion.py::test_cp33_alarmas_alineadas_con_el_caso[shopfast-api-tasa-error-critica-5] PASSED [ 83%]
+tests/test_operacion.py::test_cp34_alarmas_de_rollback_existen PASSED    [ 86%]
+tests/test_recommender.py::test_cp07_top_n_ordenado_por_relevancia PASSED [ 88%]
+tests/test_recommender.py::test_cp08_filtros_de_negocio PASSED           [ 91%]
+tests/test_recommender.py::test_cp09_cada_recomendacion_tiene_explicacion PASSED [ 94%]
+tests/test_recommender.py::test_cp10_cache_evita_reinvocar_el_modelo PASSED [ 97%]
+tests/test_recommender.py::test_cp11_cliente_nuevo_recibe_recomendaciones PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                         Stmts   Miss  Cover
+------------------------------------------------
+api/main.py                    259     52    80%
+shopfast/__init__.py             0      0   100%
+shopfast/features.py           121      0   100%
+shopfast/messaging.py           65     42    35%
+shopfast/observabilidad.py      59      9    85%
+shopfast/recommender.py        176     33    81%
+------------------------------------------------
+TOTAL                          680    136    80%
+============================== 36 passed in 2.60s ==============================

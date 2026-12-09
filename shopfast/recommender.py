@@ -189,6 +189,32 @@ class Recomendador:
         return "Baja prioridad"
 
     # ---- casos de uso -------------------------------------------------------
+    def populares(self, top_n: int = 10, categoria: str | None = None, precio_max: float | None = None) -> list[dict]:
+        """Fallback sin modelo: productos con más interacciones y mejor tasa histórica de compra.
+
+        Se usa cuando el endpoint no responde. No invoca a SageMaker y responde en milisegundos,
+        así la vitrina nunca queda vacía (requisito de confiabilidad del caso)."""
+        ps = self.perfiles["prod_stats"].merge(self.catalogo, on="product_id")
+        if categoria:
+            ps = ps[ps["categoria"] == categoria]
+        if precio_max is not None:
+            ps = ps[ps["precio"] <= precio_max]
+        ps = ps.assign(score=ps["p_popularidad"].rank(pct=True) * 0.5 + ps["p_tasa_conv"].rank(pct=True) * 0.5)
+        recs = []
+        for pos, (_, r) in enumerate(ps.nlargest(top_n, "score").iterrows(), start=1):
+            ph, pc = float(r["p_tasa_high"]), float(r["p_tasa_conv"])
+            recs.append({
+                "posicion": pos, "product_id": r["product_id"], "categoria": r["categoria"],
+                "precio": round(float(r["precio"]), 2),
+                "prob_alta_afinidad": round(ph, 4), "prob_conversion": round(pc, 4),
+                "relevance_score": round(self.PESO_AFINIDAD * ph + self.PESO_CONVERSION * pc, 4),
+                "valor_esperado": round(pc * float(r["precio"]), 2),
+                "decision": "Fallback: más populares",
+                "motivos": ["Modelo no disponible: se muestran los productos más populares que más convierten "
+                            "(tasas históricas, no personalizadas)"],
+            })
+        return recs
+
     def puntuar_pares(self, items: list[dict], hora_dia: int, dia_semana: int) -> list[dict]:
         """Probabilidad de alta afinidad y de conversión para pares usuario-producto."""
         filas = []

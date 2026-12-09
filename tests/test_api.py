@@ -90,12 +90,24 @@ def test_cp21_recomendacion_queda_auditada(client, H, reco):
     assert any(rk == "prediccion.servida" and msg["user_id"] == u for rk, msg in client.publisher.mensajes)
 
 
-def test_cp22_endpoint_caido_responde_503(client, H, artifacts_dir):
-    """CP-22 (resiliencia): si SageMaker falla, la API responde 503 controlado, no 500."""
+def test_cp22_endpoint_caido_fallback_populares(client, H, artifacts_dir):
+    """CP-22 (resiliencia): si SageMaker falla, la vitrina no queda vacía: Top-N de populares (200).
+    Con el fallback desactivado, 503 controlado (no 500). El lote de predicciones sigue en 503."""
     from shopfast.recommender import Recomendador
     m.estado.reco = Recomendador(artifacts_dir, FakePredictor(falla=True))
-    r = client.get("/v1/recomendaciones/USR_04235", headers=H)
-    assert r.status_code == 503
+    r = client.get("/v1/recomendaciones/USR_04235?top_n=5&categoria=Gaming%20y%20Consolas", headers=H)
+    assert r.status_code == 200
+    cuerpo = r.json()
+    assert cuerpo["modelo"] == "fallback:mas-populares" and len(cuerpo["recomendaciones"]) == 5
+    assert all(x["categoria"] == "Gaming y Consolas" for x in cuerpo["recomendaciones"])
+    assert m.estado.reco.predictor.llamadas == 1        # intentó el modelo una vez y no reintentó en bucle
+    m.estado.settings.fallback = False
+    try:
+        assert client.get("/v1/recomendaciones/USR_04235", headers=H).status_code == 503
+    finally:
+        m.estado.settings.fallback = True
+    r = client.post("/v1/predicciones", json={"items": [{"user_id": "USR_04235", "product_id": "PROD_0152"}]}, headers=H)
+    assert r.status_code in (503, 404)
 
 
 def test_cp23_documentacion_openapi(client):

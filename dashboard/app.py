@@ -112,13 +112,13 @@ with tab1:
             color=alt.Color("categoria:N", title="Categoría"),
             tooltip=["product_id", "categoria", "precio", "prob_alta_afinidad", "prob_conversion", "decision"],
         ).properties(height=30 * len(recs) + 40)
-        st.altair_chart(graf, use_container_width=True)
+        st.altair_chart(graf, width="stretch")
 
         tabla = recs.assign(motivos=recs.motivos.apply(lambda m: " · ".join(m)))
         st.dataframe(
             tabla[["posicion", "product_id", "categoria", "precio", "prob_alta_afinidad", "prob_conversion",
                    "relevance_score", "valor_esperado", "decision", "motivos"]],
-            hide_index=True, use_container_width=True,
+            hide_index=True, width="stretch",
             column_config={
                 "prob_alta_afinidad": st.column_config.ProgressColumn("P(afinidad)", min_value=0, max_value=1, format="%.2f"),
                 "prob_conversion": st.column_config.ProgressColumn("P(compra)", min_value=0, max_value=1, format="%.2f"),
@@ -145,7 +145,7 @@ with tab2:
         st.subheader("Métricas en test (datos no vistos)")
         met = pd.DataFrame(m["metricas_test"])
         st.dataframe(met.style.format({c: "{:.3f}" for c in ["accuracy", "precision", "recall", "f1", "auc", "lift@10%"]}),
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
         st.caption(f"Umbrales calibrados en validación: {info['umbrales']}. "
                    f"Entrenado {m['fecha_entrenamiento']} con {m['split']['train']:,} filas · TensorFlow {m['tensorflow']}.")
         c1, c2 = st.columns(2)
@@ -158,7 +158,7 @@ with tab2:
                 color=alt.Color("etiqueta:N", title="Etiqueta"),
                 yOffset="etiqueta:N",
                 tooltip=["modelo", "etiqueta", alt.Tooltip("auc:Q", format=".3f")]).properties(height=260),
-                use_container_width=True)
+                width="stretch")
             st.caption("Si un Gradient Boosting con las mismas variables no supera a la red, "
                        "el límite está en la señal del dataset y no en la arquitectura.")
         with c2:
@@ -168,7 +168,7 @@ with tab2:
                 x=alt.X("caida_auc:Q", title="Caída de AUC al permutar"), y=alt.Y("variable:N", sort="-x", title=None, axis=alt.Axis(labelLimit=220)),
                 color="etiqueta:N", yOffset="etiqueta:N",
                 tooltip=["variable", "etiqueta", alt.Tooltip("caida_auc:Q", format=".4f")]).properties(height=420),
-                use_container_width=True)
+                width="stretch")
         st.json(m["hiperparametros"], expanded=False)
 
 # ----------------------------------------------------------------------------- 3. operación
@@ -199,14 +199,14 @@ with tab3:
             ppm = pd.DataFrame(est["predicciones_por_minuto"])
             st.altair_chart(alt.Chart(ppm).mark_line(point=True).encode(
                 x=alt.X("minuto:T", title="Minuto (UTC)"), y=alt.Y("n:Q", title="Recomendaciones")),
-                use_container_width=True)
+                width="stretch")
         e1, e2 = st.columns([1, 2])
         with e1:
             st.markdown("**Eventos por tipo**")
             st.bar_chart(pd.Series(est.get("eventos_por_tipo", {}), name="eventos"))
         with e2:
             st.markdown("**Últimos eventos recibidos**")
-            st.dataframe(pd.DataFrame(est.get("ultimos_eventos", [])), hide_index=True, use_container_width=True)
+            st.dataframe(pd.DataFrame(est.get("ultimos_eventos", [])), hide_index=True, width="stretch")
     else:
         st.info(est.get("worker", "Worker sin datos todavía."))
 

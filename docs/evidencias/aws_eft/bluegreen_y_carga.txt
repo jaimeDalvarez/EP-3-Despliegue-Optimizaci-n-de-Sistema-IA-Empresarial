@@ -1,0 +1,45 @@
+Blue/green del modelo bajo carga y pruebas de carga · AWS · 8/12/2026
+
+===== Blue/green en SageMaker (python sagemaker/deploy.py --blue-green --horneado-s 300) =====
+Modelo subido a: s3://sagemaker-us-east-1-252628638180/shopfast/model/20261209-022901/model.tar.gz
+Imagen: 763104351884.dkr.ecr.us-east-1.amazonaws.com/tensorflow-inference:2.16-cpu
+Rol: arn:aws:iam::252628638180:role/LabRole
+Auto-scaling pausado (1-3) durante la actualización
+Blue/green en curso: horneado 300 s, rollback con alarmas ['shopfast-endpoint-errores-5xx', 'shopfast-endpoint-latencia-p95']
+Actualizando endpoint 'shopfast-endpoint' (5-15 min)...
+     0s  Updating
+   ...   Updating
+   453s  Updating
+   483s  InService
+Auto-scaling restaurado (1-3)
+Endpoint listo: shopfast-endpoint · configuración shopfast-cfg-20261209-022901
+
+Durante la actualización y la carga (CloudWatch, AWS/SageMaker, última hora):
+  Invocations 7775 · Invocation5XXErrors 0 · Invocation4XXErrors 0
+  ModelLatency p50 3,5 ms · p95 8,5 ms · p99 13,3 ms
+  Auto-scaling: "Setting desired instance count to 3" a las 23:37:51
+
+===== Carga 1: 20 usuarios, 9 min, en paralelo con el blue/green (load_tests/locustfile.py) =====
+Type,Name,Request Count,Failure Count,Median (ms),Average (ms),Min (ms),Max (ms),Requests/s
+POST,/v1/eventos,1216,12,10,17.8,4.1,1032.2,2.26
+POST,/v1/predicciones,1142,12,64,83.9,4.0,1058.5,2.12
+GET,/v1/recomendaciones/{user_id},5771,50,18,76.3,3.9,1315.3,10.71
+GET,/v1/usuarios/ejemplo,20,0,72,98.0,64.1,181.8,0.04
+,Aggregated,8149,74,24,68.7,3.9,1315.3,15.12
+Percentiles agregados: p50 24 · p95 250 · p99 470 ms
+
+Fallas (74, 0,91 %): todas "502 Bad Gateway" de Caddy durante los segundos en que se recreó
+el contenedor de la API al desplegar la release 56ccab0 (una sola EC2). El endpoint no tuvo
+errores: 0 Invocation5XXErrors durante el blue/green.
+
+===== Carga 2: 20 usuarios, 4 min, sistema estable (versión 56ccab0, modelo green) =====
+Type,Name,Request Count,Failure Count,Median (ms),Average (ms),Min (ms),Max (ms),Requests/s
+POST,/v1/eventos,560,0,10,14.5,8.0,113.0,2.34
+POST,/v1/predicciones,577,0,59,76.1,43.8,370.2,2.41
+GET,/v1/recomendaciones/{user_id},2483,0,12,61.3,5.3,749.9,10.37
+GET,/v1/usuarios/ejemplo,20,0,72,107.6,63.2,234.2,0.08
+,Aggregated,3640,0,19,56.7,5.3,749.9,15.20
+Percentiles: p50 19 · p75 75 · p90 150 · p95 210 · p99 330 ms (agregado)
+             /v1/recomendaciones: p95 230 · p99 350 ms
+Métricas propias de la API en CloudWatch (ShopFast/API, desde 56ccab0): 5.825 solicitudes,
+0 errores 5xx, latencia p50 16 · p95 242 · p99 418 ms.

@@ -1,0 +1,41 @@
+digraph G {
+  label=<<b>C4 · Nivel 2 — Diagrama de contenedores</b>>;
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.5, labelloc=t, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#ffffff", fontcolor="#ffffff", margin="0.18,0.10"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#555555", fontcolor="#333333", arrowsize=0.8];
+  tienda [label=<<b>Tienda online ShopFast</b><br/><font point-size="9">[Sistema externo · React]</font><br/><font point-size="9.5">Consume la API</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  negocio [label=<<b>Negocio y marketing</b><br/><font point-size="9">[Persona]</font>>, fillcolor="#08427b", fontcolor="#ffffff", shape=box];
+  subgraph cluster_sys { label=<<b>Sistema de recomendación ShopFast</b>>; style="dashed,rounded"; color="#1168bd"; fontcolor="#1168bd";
+    subgraph cluster_ec2 { label="EC2 t3.medium · Docker Compose"; style="rounded"; color="#bbbbbb"; fontcolor="#666666";
+  caddy [label=<<b>Proxy inverso</b><br/><font point-size="9">[Caddy 2.8]</font><br/><font point-size="9.5">TLS 1.2/1.3, HSTS,<br/>cabeceras de seguridad</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  api [label=<<b>API de recomendaciones</b><br/><font point-size="9">[Python · FastAPI · Uvicorn ×2]</font><br/><font point-size="9.5">Auth, rate limit, features, ranking,<br/>explicación, OpenAPI, métricas</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box, width=3.2];
+  dash [label=<<b>Dashboard</b><br/><font point-size="9">[Python · Streamlit]</font><br/><font point-size="9.5">Top-N explicado, calidad del modelo,<br/>operación y simulador de eventos</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  rabbit [label=<<b>Broker de mensajes</b><br/><font point-size="9">[RabbitMQ 3.13]</font><br/><font point-size="9.5">Exchange topic «shopfast»,<br/>colas durables y DLQ</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  worker [label=<<b>Worker de eventos</b><br/><font point-size="9">[Python · pika]</font><br/><font point-size="9.5">Persiste eventos y auditoría<br/>con ack manual</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  db [label=<<b>Base de eventos</b><br/><font point-size="9">[SQLite (WAL) · volumen]</font><br/><font point-size="9.5">Interacciones nuevas y<br/>predicciones servidas</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=cylinder];
+    }
+  ep [label=<<b>Endpoint de inferencia</b><br/><font point-size="9">[SageMaker real-time · TF Serving 2.16]</font><br/><font point-size="9.5">MLP multietiqueta (SavedModel)<br/>ml.m5.large · auto-scaling 1-3</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box, width=3.2];
+  nb [label=<<b>Entrenamiento</b><br/><font point-size="9">[SageMaker notebook · TensorFlow 2.22]</font><br/><font point-size="9.5">Notebook: ETL, entrenamiento,<br/>evaluación y exportación</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  s3 [label=<<b>Almacén de artefactos</b><br/><font point-size="9">[Amazon S3]</font><br/><font point-size="9.5">Dataset, model.tar.gz, releases<br/>de la app, artefactos de serving</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=cylinder];
+  }
+  cw [label=<<b>Amazon CloudWatch</b><br/><font point-size="9">[Observabilidad]</font><br/><font point-size="9.5">Métricas ShopFast/API y SageMaker,<br/>logs, dashboard y alarmas</font>>, fillcolor="#d86613", fontcolor="#ffffff", shape=box];
+  gha [label=<<b>GitHub Actions</b><br/><font point-size="9">[CI/CD]</font><br/><font point-size="9.5">ci-cd.yml y modelo.yml</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  tienda -> caddy [label="HTTPS :443\nREST/JSON"];
+  negocio -> caddy [label="HTTPS"];
+  caddy -> api [label="HTTP interno :8000"];
+  caddy -> dash [label=":8501"];
+  dash -> api [label="REST + X-API-Key"];
+  api -> ep [label="invoke_endpoint\nHTTPS + SigV4 (síncrono)"];
+  api -> rabbit [label="AMQP publish\n(asíncrono)"];
+  rabbit -> worker [label="consume"];
+  worker -> db [label="INSERT + ack"];
+  api -> db [label="lee estadísticas", style=dashed];
+  nb -> s3 [label="SavedModel + artefactos"];
+  s3 -> ep [label="model.tar.gz"];
+  api -> cw [label="PutMetricData", style=dashed];
+  ep -> cw [label="métricas y logs", style=dashed];
+  gha -> s3 [label="release <sha>.zip"];
+  gha -> api [label="despliegue vía SSM", style=dashed];
+  gha -> ep [label="blue/green", style=dashed];
+}

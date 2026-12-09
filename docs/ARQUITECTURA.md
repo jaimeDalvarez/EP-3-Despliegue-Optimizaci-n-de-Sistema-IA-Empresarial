@@ -1,6 +1,6 @@
 # Arquitectura desplegada y decisiones técnicas
 
-Este documento sirve de insumo para el informe técnico (secciones 2.1–2.3) y la defensa (IE3, IE6, IE8, IE11).
+Este documento complementa el informe técnico final (arc42) con el detalle de los componentes, las decisiones y el glosario.
 
 ## 1. Flujo de una recomendación (diagrama de secuencia)
 
@@ -113,3 +113,33 @@ Queda dentro del presupuesto de USD 200/mes del caso. Para optimizar: Savings Pl
 | AUC de conversión 0,55 (techo del dataset) | Variables de sesión (secuencia de clics), recencia y precio relativo a la categoría | Mejor recall de compra |
 | Umbral fijo calibrado offline | Monitorear drift (PSI) y recalibrar umbrales con los eventos que guarda el worker | Mejora continua |
 | Reentrenamiento manual | Pipeline semanal (SageMaker Pipelines) con los eventos de `q.interacciones` | Modelo vigente |
+
+## 7. Cambios de la EFT
+
+* **CI/CD completo** (`.github/workflows/ci-cd.yml` y `modelo.yml`): build, lint, SAST, auditoría de dependencias, pruebas, prueba funcional E2E, despliegue con aprobación manual y rollback automático. Diagrama: `docs/diagramas/pipeline_cicd.png`.
+* **Blue/green del modelo** (`sagemaker/deploy.py --blue-green`) con rollback por las alarmas `shopfast-endpoint-latencia-p95` y `shopfast-endpoint-errores-5xx`.
+* **Observabilidad** (`shopfast/observabilidad.py`, `infra/monitoreo.py`): métricas `ShopFast/API`, dashboard `ShopFast-Operacion` y 7 alarmas.
+* **Fallback** (`Recomendador.populares`): si el endpoint falla, la API responde 200 con los productos más populares que más convierten.
+* **Dependencias**: FastAPI 0.165 (Starlette 1.10), Requests 2.34 y Streamlit 1.68 (Pillow 13) tras los hallazgos de pip-audit.
+* **Diagramas C4 en sus 4 niveles**, despliegue y flujos de runtime: `docs/diagramas/` (fuente en `generar.py`).
+
+## 8. Glosario
+
+| Término | Significado en este proyecto |
+|---|---|
+| AIaaS | Inteligencia artificial como servicio: aquí, SageMaker sirve el modelo y AWS gestiona la infraestructura |
+| Afinidad | Probabilidad de que el cliente valore el producto con 4 o más (`is_high_rating`) |
+| Conversión | Probabilidad de que el cliente agregue al carro o compre (`is_conversion`) |
+| Blue/green | Despliegue con dos flotas: la nueva (green) recibe el tráfico y la anterior (blue) queda lista para volver |
+| Cold start | Demora del primer llamado cuando el servicio estaba apagado (2 s en Lambda, EP1) |
+| DLQ | Cola de mensajes muertos (`q.dead`): recibe los mensajes inválidos |
+| Fallback | Respuesta de respaldo: Top-N de productos populares si el modelo no responde |
+| Fuga de datos | Usar información de la etiqueta al calcular variables; se evita con perfiles fuera de pliegue |
+| Heartbeat | Métrica que la API publica cada minuto; si falta, la API está caída |
+| Horneado | Minutos en que SageMaker observa la flota nueva antes de retirar la anterior |
+| Lift@10 % | Cuántas veces más positivos hay en el 10 % mejor puntuado que en el promedio |
+| p95 | Latencia bajo la cual queda el 95 % de las solicitudes |
+| Puerta de calidad | Métricas mínimas que un modelo debe cumplir para desplegarse |
+| Release | Paquete inmutable de la aplicación identificado por el SHA del commit |
+| SavedModel | Formato de TensorFlow que TF Serving carga sin código adicional |
+| Training/serving skew | Diferencia entre las variables al entrenar y al servir; se evita con el mismo módulo |
