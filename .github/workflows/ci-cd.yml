@@ -76,12 +76,10 @@ jobs:
           docker compose -p shopfast build api worker dashboard
           docker image ls | grep shopfast
       - name: Escaneo de vulnerabilidades de la imagen de la API (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: shopfast-api:latest
-          severity: CRITICAL
-          ignore-unfixed: true
-          exit-code: "1"
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image --severity CRITICAL --ignore-unfixed \
+            --exit-code 1 --no-progress shopfast-api:latest
       - name: Prueba funcional de punta a punta (Compose + TF Serving + RabbitMQ + worker)
         shell: bash
         run: |
