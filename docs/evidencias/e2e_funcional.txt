@@ -1,0 +1,12 @@
+✔ F-01 Salud: modelo TF Serving y RabbitMQ conectados  tfserving:http://tfserving:8501/v1/models/model:predict
+✔ F-02 Top-10 con el modelo real  114 ms, top1=PROD_2486
+✔ F-03 Probabilidades válidas y explicadas  
+✔ F-04 Orden por relevancia  
+✔ F-05 Filtros de negocio (Gaming y Consolas, ≤ USD 300)  5 productos
+✔ F-06 Seguridad: sin API Key → 401  
+✔ F-07 Validación: top_n fuera de rango → 422  
+✔ F-08 Evento de compra encolado en RabbitMQ → 202  q.interacciones
+✔ F-09 Worker persistió el evento y la auditoría de predicciones  eventos={'purchase': 1} predicciones=2
+✔ F-10 Modelo caído → vitrina de populares (200, no vacía)  fallback:mas-populares · 84 ms
+
+10/10 casos funcionales aprobados

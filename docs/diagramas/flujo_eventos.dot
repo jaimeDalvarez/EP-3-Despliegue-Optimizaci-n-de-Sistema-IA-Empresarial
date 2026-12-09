@@ -1,0 +1,25 @@
+digraph G {
+  label=<<b>Flujo de consumo de eventos: ingesta asíncrona (Pub/Sub)</b>>;
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.5, labelloc=t, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#ffffff", fontcolor="#ffffff", margin="0.18,0.10"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#555555", fontcolor="#333333", arrowsize=0.8];
+  c [label=<<b>Tienda</b><br/><font point-size="9">[cliente]</font><br/><font point-size="9.5">POST /v1/eventos {purchase}</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  a [label=<<b>API</b><br/><font point-size="9">[FastAPI]</font><br/><font point-size="9.5">valida con Pydantic</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  x [label=<<b>Exchange «shopfast»</b><br/><font point-size="9">[RabbitMQ topic]</font><br/><font point-size="9.5">mensaje persistente,<br/>publisher confirms</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  qi [label=<<b>q.interacciones</b><br/><font point-size="9">[cola durable]</font><br/><font point-size="9.5">evento.interaccion</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  qp [label=<<b>q.predicciones</b><br/><font point-size="9">[cola durable]</font><br/><font point-size="9.5">prediccion.servida</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  dl [label=<<b>q.dead</b><br/><font point-size="9">[DLQ]</font><br/><font point-size="9.5">mensajes inválidos</font>>, fillcolor="#d62728", fontcolor="#ffffff", shape=box];
+  w [label=<<b>Worker</b><br/><font point-size="9">[pika · ack manual]</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  db [label=<<b>SQLite</b><br/><font point-size="9">[eventos · predicciones]</font><br/><font point-size="9.5">insumo del reentrenamiento</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=cylinder];
+  c -> a [label="1 · HTTPS"];
+  a -> c [label="2 · 202 Accepted\n(no espera al worker)", style=dashed, constraint=false];
+  a -> x [label="3 · publish"];
+  x -> qi [label="evento.#"]; x -> qp [label="prediccion.#"];
+  qi -> w; qp -> w;
+  w -> db [label="4 · INSERT + ack"];
+  w -> dl [label="nack sin\nreencolar", style=dashed];
+  {rank=same; c; a; x}
+  {rank=same; qi; qp}
+  {rank=same; w; dl; db}
+}

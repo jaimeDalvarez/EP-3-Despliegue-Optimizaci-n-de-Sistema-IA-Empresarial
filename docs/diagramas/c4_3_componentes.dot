@@ -1,0 +1,36 @@
+digraph G {
+  label=<<b>C4 · Nivel 3 — Componentes de la API</b>>;
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.5, labelloc=t, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#ffffff", fontcolor="#ffffff", margin="0.18,0.10"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#555555", fontcolor="#333333", arrowsize=0.8];
+  cliente [label=<<b>Tienda / Dashboard / Postman</b><br/><font point-size="9">[Cliente de la API]</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  subgraph cluster_api { label=<<b>Contenedor: API de recomendaciones (FastAPI)</b>>; style="dashed,rounded"; color="#438dd5"; fontcolor="#438dd5";
+  mw [label=<<b>Middleware de medición</b><br/><font point-size="9">[FastAPI middleware]</font><br/><font point-size="9.5">X-Request-ID, tiempo de respuesta,<br/>log JSON estructurado</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  auth [label=<<b>Autenticación</b><br/><font point-size="9">[APIKeyHeader]</font><br/><font point-size="9.5">Valida X-API-Key<br/>(401 si falta)</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  rl [label=<<b>RateLimiter</b><br/><font point-size="9">[Token bucket en memoria]</font><br/><font point-size="9.5">100 req/min por clave<br/>(429 + Retry-After)</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  rutas [label=<<b>Controladores REST</b><br/><font point-size="9">[Rutas /v1 + Pydantic]</font><br/><font point-size="9.5">recomendaciones, predicciones,<br/>eventos, modelo, estadísticas, health</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box, width=3.0];
+  reco [label=<<b>Recomendador</b><br/><font point-size="9">[shopfast.recommender]</font><br/><font point-size="9.5">Candidatos, filtros, ranking,<br/>decisión de negocio y motivos</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box, width=3.0];
+  cache [label=<<b>TTLCache</b><br/><font point-size="9">[Caché en memoria]</font><br/><font point-size="9.5">Top-N por 5 min<br/>(66 % de aciertos en AWS)</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  feat [label=<<b>Features y Preprocesador</b><br/><font point-size="9">[shopfast.features]</font><br/><font point-size="9.5">Perfiles cliente/producto, temporales,<br/>IQR + RobustScaler (mismo código que entrenamiento)</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box, width=3.4];
+  pred [label=<<b>Predictor (estrategia)</b><br/><font point-size="9">[SageMaker · TFServing · Local]</font><br/><font point-size="9.5">Invoca el modelo en lotes<br/>de 1.000 filas</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  pub [label=<<b>Publicador de eventos</b><br/><font point-size="9">[RabbitPublisher / NullPublisher]</font><br/><font point-size="9.5">evento.interaccion<br/>prediccion.servida</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  met [label=<<b>Métricas</b><br/><font point-size="9">[MetricasAPI + MetricasCloudWatch]</font><br/><font point-size="9.5">p50/p95/p99 y errores locales;<br/>Heartbeat, Latencia, 5xx a CloudWatch</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  art [label=<<b>Artefactos de serving</b><br/><font point-size="9">[CSV + JSON (volumen ro)]</font><br/><font point-size="9.5">Catálogo, perfiles, preprocesador,<br/>umbrales y métricas</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=cylinder];
+  }
+  ep [label=<<b>Endpoint SageMaker</b><br/><font point-size="9">[Contenedor externo]</font><br/><font point-size="9.5">TF Serving</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  rabbit [label=<<b>RabbitMQ</b><br/><font point-size="9">[Contenedor externo]</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  cw [label=<<b>CloudWatch</b><br/><font point-size="9">[AWS]</font>>, fillcolor="#d86613", fontcolor="#ffffff", shape=box];
+  cliente -> mw [label="HTTP"];
+  mw -> auth; auth -> rl; rl -> rutas [label="solicitud permitida"];
+  rutas -> reco [label="recomendar() /\npuntuar_pares()"];
+  reco -> cache [label="get/set"];
+  reco -> feat [label="features de\n2.500 candidatos"];
+  reco -> pred [label="predict(X[n×21])"];
+  feat -> art [label="carga al iniciar"];
+  pred -> ep [label="HTTPS + SigV4"];
+  rutas -> pub [label="tarea en 2.º plano"];
+  pub -> rabbit [label="AMQP"];
+  mw -> met [label="registrar()"];
+  met -> cw [label="cada 60 s"];
+}

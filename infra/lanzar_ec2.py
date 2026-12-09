@@ -11,7 +11,7 @@ SageMaker Studio, sin pasar por la consola.
 """
 import argparse
 import secrets
-import time
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -19,7 +19,7 @@ import boto3
 from botocore.exceptions import ClientError
 
 REPO = Path(__file__).resolve().parents[1]
-EXCLUIR = {"data", ".git", ".ipynb_checkpoints", "__pycache__", ".pytest_cache"}
+EXCLUIR = {"data", ".git", ".github", ".ipynb_checkpoints", "__pycache__", ".pytest_cache", "docs", "load_tests", "tests"}
 
 
 def empaquetar(destino: Path):
@@ -44,6 +44,8 @@ DASHBOARD_API_KEY={c['dash']}
 DASHBOARD_PASSWORD={c['dashpass']}
 RABBITMQ_USER=shopfast
 RABBITMQ_PASS={c['rabbit']}
+CW_METRICS=1
+APP_VERSION=inicial
 """
     return env, c
 
@@ -85,8 +87,9 @@ def main():
     s3, ec2, ssm = s.client("s3"), s.client("ec2"), s.client("ssm")
 
     # 1-2) código + .env a S3
-    z = empaquetar(Path("/tmp/shopfast_app.zip"))
-    s3.upload_file(str(z), bucket, "shopfast/app/shopfast_app.zip")
+    with tempfile.TemporaryDirectory() as tmp:
+        z = empaquetar(Path(tmp) / "shopfast_app.zip")
+        s3.upload_file(str(z), bucket, "shopfast/app/shopfast_app.zip")
     env, claves = generar_env(args.endpoint_name, args.region)
     s3.put_object(Bucket=bucket, Key="shopfast/app/env", Body=env.encode(), ServerSideEncryption="AES256")
     (REPO / "infra" / ".env.generado").write_text(env)

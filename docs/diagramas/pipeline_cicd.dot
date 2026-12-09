@@ -1,0 +1,25 @@
+digraph G {
+  label=<<b>Pipeline CI/CD implementado (GitHub Actions)</b>>;
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.5, labelloc=t, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#ffffff", fontcolor="#ffffff", margin="0.18,0.10"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#555555", fontcolor="#333333", arrowsize=0.8];
+  dev [label=<<b>git push a main</b><br/><font point-size="9">[desarrollador]</font><br/><font point-size="9.5">o pull request</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  subgraph cluster_app { label=<<b>ci-cd.yml · aplicación</b>>; style="rounded"; color="#438dd5"; fontcolor="#438dd5";
+  c1 [label=<<b>1 · Calidad (build y test)</b><br/><font point-size="9">[job calidad]</font><br/><font point-size="9.5">ruff · bandit · pip-audit<br/>36 pruebas pytest (cobertura 80 %)<br/>puerta de calidad del modelo</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  c2 [label=<<b>2 · Imágenes</b><br/><font point-size="9">[job imagenes]</font><br/><font point-size="9.5">docker compose build ×3<br/>Trivy (CRITICAL)<br/>prueba funcional E2E 10/10</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  ap [label=<<b>Aprobación manual</b><br/><font point-size="9">[environment produccion]</font><br/><font point-size="9.5">revisor requerido</font>>, fillcolor="#f2c037", fontcolor="#000000", shape=diamond];
+  c3 [label=<<b>3 · Despliegue</b><br/><font point-size="9">[job desplegar]</font><br/><font point-size="9.5">release &lt;sha&gt;.zip → S3 → SSM<br/>health check de versión<br/>smoke HTTPS público</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  rb [label=<<b>Rollback automático</b><br/><font point-size="9">[a la release previous]</font>>, fillcolor="#d62728", fontcolor="#ffffff", shape=box];
+  }
+  subgraph cluster_mod { label=<<b>modelo.yml · modelo</b>>; style="rounded"; color="#2ca02c"; fontcolor="#2ca02c";
+  m1 [label=<<b>1 · Validar</b><br/><font point-size="9">[job validar]</font><br/><font point-size="9.5">AUC, lift, recall mínimos<br/>pruebas de features</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  m2 [label=<<b>2 · Blue/green SageMaker</b><br/><font point-size="9">[job desplegar-modelo]</font><br/><font point-size="9.5">flota nueva al 100 %<br/>horneado 5 min · alarmas</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  mr [label=<<b>Rollback de SageMaker</b><br/><font point-size="9">[a la flota blue]</font>>, fillcolor="#d62728", fontcolor="#ffffff", shape=box];
+  }
+  dev -> c1 -> c2 -> ap -> c3;
+  c3 -> rb [label="falla health/smoke", style=dashed];
+  dev -> m1 [label="cambia artifacts/model/**"];
+  m1 -> m2 [label="aprobado + revisor"];
+  m2 -> mr [label="alarma latencia p95\no errores 5XX", style=dashed];
+}

@@ -11,8 +11,18 @@ Qué corrige respecto de la versión anterior:
   * Usa boto3 directamente (API estable) en vez de ModelBuilder, cuyo
     comportamiento cambia entre versiones del SDK.
 
-Uso (desde la raíz del repositorio, en SageMaker Studio):
+Estrategias:
+  * Primera vez (no existe el endpoint): lo crea.
+  * --blue-green (la usa el pipeline CI/CD del modelo): si el endpoint ya existe, lo
+    actualiza sin cortar el servicio. SageMaker levanta la flota nueva (green), le pasa
+    el 100 % del tráfico y la observa durante el periodo de horneado (--horneado-s).
+    Si en ese tiempo se dispara una de las alarmas de CloudWatch (latencia p95 o errores
+    5XX, creadas por infra/monitoreo.py), vuelve solo a la flota anterior (blue).
+  * Sin --blue-green: borra y recrea (útil en AWS Academy al empezar una sesión).
+
+Uso (desde la raíz del repositorio, en SageMaker Studio o en GitHub Actions):
     python sagemaker/deploy.py --endpoint-name shopfast-endpoint
+    python sagemaker/deploy.py --blue-green --horneado-s 300
 """
 from __future__ import annotations
 
@@ -97,6 +107,51 @@ def borrar_si_existe(sm, endpoint_name: str):
             raise
 
 
+ALARMAS_ROLLBACK = ["shopfast-endpoint-latencia-p95", "shopfast-endpoint-errores-5xx"]
+DIM_ESCALADO = "sagemaker:variant:DesiredInstanceCount"
+
+
+def existe_endpoint(sm, endpoint_name: str) -> bool:
+    try:
+        return sm.describe_endpoint(EndpointName=endpoint_name)["EndpointStatus"] in ("InService", "Updating")
+    except ClientError:
+        return False
+
+
+def pausar_autoscaling(region: str, endpoint_name: str) -> dict | None:
+    """Application Auto Scaling no permite actualizar un endpoint registrado: se guarda y se quita."""
+    aas = boto3.client("application-autoscaling", region_name=region)
+    rid = f"endpoint/{endpoint_name}/variant/AllTraffic"
+    t = aas.describe_scalable_targets(ServiceNamespace="sagemaker", ResourceIds=[rid])["ScalableTargets"]
+    if not t:
+        return None
+    pols = aas.describe_scaling_policies(ServiceNamespace="sagemaker", ResourceId=rid)["ScalingPolicies"]
+    aas.deregister_scalable_target(ServiceNamespace="sagemaker", ResourceId=rid, ScalableDimension=DIM_ESCALADO)
+    print(f"Auto-scaling pausado ({t[0]['MinCapacity']}-{t[0]['MaxCapacity']}) durante la actualización")
+    return {"min": t[0]["MinCapacity"], "max": t[0]["MaxCapacity"], "politicas": pols, "rid": rid}
+
+
+def reanudar_autoscaling(region: str, guardado: dict | None):
+    if not guardado:
+        return
+    aas = boto3.client("application-autoscaling", region_name=region)
+    aas.register_scalable_target(ServiceNamespace="sagemaker", ResourceId=guardado["rid"], ScalableDimension=DIM_ESCALADO,
+                                 MinCapacity=guardado["min"], MaxCapacity=guardado["max"])
+    for p in guardado["politicas"]:
+        aas.put_scaling_policy(PolicyName=p["PolicyName"], ServiceNamespace="sagemaker", ResourceId=guardado["rid"],
+                               ScalableDimension=DIM_ESCALADO, PolicyType=p["PolicyType"],
+                               TargetTrackingScalingPolicyConfiguration=p["TargetTrackingScalingPolicyConfiguration"])
+    print(f"Auto-scaling restaurado ({guardado['min']}-{guardado['max']})")
+
+
+def alarmas_existentes(region: str) -> list[dict]:
+    cw = boto3.client("cloudwatch", region_name=region)
+    nombres = {a["AlarmName"] for a in cw.describe_alarms(AlarmNames=ALARMAS_ROLLBACK)["MetricAlarms"]}
+    if len(nombres) < len(ALARMAS_ROLLBACK):
+        print("Aviso: faltan alarmas para el rollback automático; ejecute infra/monitoreo.py antes.")
+    return [{"AlarmName": n} for n in sorted(nombres)]
+
+
 def imprimir_logs(region: str, endpoint_name: str, n: int = 40):
     logs = boto3.client("logs", region_name=region)
     grupo = f"/aws/sagemaker/Endpoints/{endpoint_name}"
@@ -123,6 +178,8 @@ def main():
     ap.add_argument("--model-dir", default=str(REPO / "artifacts" / "model"))
     ap.add_argument("--bucket", default=None, help="Por defecto, el bucket de SageMaker de la cuenta")
     ap.add_argument("--data-capture", action="store_true", help="Guarda en S3 una muestra de solicitudes/respuestas")
+    ap.add_argument("--blue-green", action="store_true", help="Si el endpoint existe, actualiza sin cortar servicio")
+    ap.add_argument("--horneado-s", type=int, default=300, help="Segundos de observación antes de retirar la flota anterior")
     args = ap.parse_args()
 
     region = args.region
@@ -151,7 +208,9 @@ def main():
     print("Rol:", role)
 
     # 2) Modelo -> configuración -> endpoint (nombres versionados para poder hacer rollback)
-    borrar_si_existe(sm, args.endpoint_name)
+    actualizar = args.blue_green and existe_endpoint(sm, args.endpoint_name)
+    if not actualizar:
+        borrar_si_existe(sm, args.endpoint_name)
     model_name = f"shopfast-tf-{version}"
     sm.create_model(
         ModelName=model_name,
@@ -178,10 +237,24 @@ def main():
             "CaptureOptions": [{"CaptureMode": "Input"}, {"CaptureMode": "Output"}],
         }
     sm.create_endpoint_config(**cfg)
-    sm.create_endpoint(EndpointName=args.endpoint_name, EndpointConfigName=cfg["EndpointConfigName"],
-                       Tags=[{"Key": "proyecto", "Value": "shopfast-ep3"}])
+    escalado = None
+    if actualizar:
+        escalado = pausar_autoscaling(region, args.endpoint_name)
+        alarmas = alarmas_existentes(region)
+        despliegue = {"BlueGreenUpdatePolicy": {
+            "TrafficRoutingConfiguration": {"Type": "ALL_AT_ONCE", "WaitIntervalInSeconds": 0},
+            "TerminationWaitInSeconds": args.horneado_s,
+            "MaximumExecutionTimeoutInSeconds": 3600}}
+        if alarmas:
+            despliegue["AutoRollbackConfiguration"] = {"Alarms": alarmas}
+        sm.update_endpoint(EndpointName=args.endpoint_name, EndpointConfigName=cfg["EndpointConfigName"],
+                           DeploymentConfig=despliegue)
+        print(f"Blue/green en curso: horneado {args.horneado_s} s, rollback con alarmas {[a['AlarmName'] for a in alarmas]}")
+    else:
+        sm.create_endpoint(EndpointName=args.endpoint_name, EndpointConfigName=cfg["EndpointConfigName"],
+                           Tags=[{"Key": "proyecto", "Value": "shopfast-ep3"}])
 
-    print(f"Creando endpoint '{args.endpoint_name}' (5-10 min)...")
+    print(f"{'Actualizando' if actualizar else 'Creando'} endpoint '{args.endpoint_name}' (5-15 min)...")
     t0 = time.time()
     while True:
         st = sm.describe_endpoint(EndpointName=args.endpoint_name)
@@ -195,7 +268,13 @@ def main():
             sys.exit(1)
         time.sleep(30)
 
-    print(f"\nEndpoint listo: {args.endpoint_name}")
+    reanudar_autoscaling(region, escalado)
+    if actualizar and st["EndpointConfigName"] != cfg["EndpointConfigName"]:
+        # Una alarma se disparó durante el horneado: SageMaker volvió a la flota anterior
+        print(f"ROLLBACK AUTOMÁTICO: el endpoint sigue con {st['EndpointConfigName']}.", st.get("FailureReason", ""))
+        sys.exit(1)
+
+    print(f"\nEndpoint listo: {args.endpoint_name} · configuración {st['EndpointConfigName']}")
     print(f"ARN: {st['EndpointArn']}")
     print("Siguiente paso: python sagemaker/smoke_test.py --endpoint-name", args.endpoint_name)
 

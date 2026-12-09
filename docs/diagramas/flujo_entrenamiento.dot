@@ -1,0 +1,24 @@
+digraph G {
+  label=<<b>Flujo de entrenamiento y despliegue del modelo (semanal)</b>>;
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.5, labelloc=t, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#ffffff", fontcolor="#ffffff", margin="0.18,0.10"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#555555", fontcolor="#333333", arrowsize=0.8];
+  csv [label=<<b>Dataset</b><br/><font point-size="9">[S3 / data/]</font><br/><font point-size="9.5">150.000 interacciones<br/>12 meses</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=cylinder];
+  etl [label=<<b>1 · Limpieza y etiquetas</b><br/><font point-size="9">[pandas]</font><br/><font point-size="9.5">is_high_rating (rating ≥ 4)<br/>is_conversion (carro o compra)</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  split [label=<<b>2 · Split estratificado</b><br/><font point-size="9">[scikit-learn]</font><br/><font point-size="9.5">64 % train · 16 % val · 20 % test</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  fe [label=<<b>3 · Features sin fuga</b><br/><font point-size="9">[shopfast.features]</font><br/><font point-size="9.5">Perfiles fuera de pliegue (5-fold)<br/>+ IQR + RobustScaler</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  tr [label=<<b>4 · Entrenamiento</b><br/><font point-size="9">[TensorFlow 2.22]</font><br/><font point-size="9.5">MLP 64-32-16 · EarlyStopping<br/>~72 s en ml.t3.medium (CPU)</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  ev [label=<<b>5 · Evaluación</b><br/><font point-size="9">[test no visto]</font><br/><font point-size="9.5">AUC, lift@10 %, umbral<br/>calibrado en validación</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  gate [label=<<b>6 · Puerta de calidad</b><br/><font point-size="9">[validar_modelo.py]</font><br/><font point-size="9.5">AUC ≥ 0,62 · lift ≥ 2,0<br/>recall ≥ 0,40</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  exp [label=<<b>7 · Exportación</b><br/><font point-size="9">[SavedModel 1/ + artefactos]</font><br/><font point-size="9.5">metrics.json, perfiles,<br/>preprocesador, catálogo</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  dep [label=<<b>8 · Despliegue</b><br/><font point-size="9">[modelo.yml · deploy.py]</font><br/><font point-size="9.5">Blue/green en SageMaker<br/>con rollback por alarma</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  {rank=same; csv; etl; split}
+  {rank=same; tr; fe}
+  {rank=same; ev; gate}
+  {rank=same; exp; dep}
+  csv -> etl -> split; split -> fe; tr -> fe [dir=back]; tr -> ev; ev -> gate;
+  gate -> exp [label="aprobado"];
+  gate -> tr [label="rechazado:\najustar", style=dashed, constraint=false];
+  exp -> dep [label="git push\nartifacts/"];
+}

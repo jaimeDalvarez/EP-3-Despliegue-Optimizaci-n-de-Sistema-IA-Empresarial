@@ -1,0 +1,28 @@
+digraph G {
+  label=<<b>Flujo de predicción: Top-N en línea (síncrono)</b>>;
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.5, labelloc=t, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#ffffff", fontcolor="#ffffff", margin="0.18,0.10"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#555555", fontcolor="#333333", arrowsize=0.8];
+  c [label=<<b>Tienda</b><br/><font point-size="9">[cliente]</font><br/><font point-size="9.5">GET /v1/recomendaciones/USR_04235</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  k [label=<<b>Caddy</b><br/><font point-size="9">[TLS]</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  a [label=<<b>API</b><br/><font point-size="9">[FastAPI]</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  ca [label=<<b>TTLCache</b>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  f [label=<<b>Features</b><br/><font point-size="9.5">2.500 candidatos × 21</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  e [label=<<b>Endpoint SageMaker</b><br/><font point-size="9">[TF Serving]</font><br/><font point-size="9.5">3-8 ms (CloudWatch)</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  r [label=<<b>Ranking y explicación</b><br/><font point-size="9.5">relevancia = 0,6·afin + 0,4·compra<br/>decisión + motivos</font>>, fillcolor="#85bbf0", fontcolor="#000000", shape=box];
+  q [label=<<b>RabbitMQ → worker</b><br/><font point-size="9">[asíncrono]</font><br/><font point-size="9.5">prediccion.servida</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  c -> k [label="1 · HTTPS + X-API-Key"];
+  k -> a [label="2 · proxy"];
+  a -> a [label="3 · auth + rate limit"];
+  a -> ca [label="4 · ¿en caché?"];
+  ca -> c [label="4a · sí: 200\n(cache=true)", style=dashed, constraint=false];
+  a -> f [label="5 · no: armar\nfeatures"];
+  f -> e [label="6 · invoke_endpoint\n(lote)"];
+  e -> r [label="7 · [P(afinidad), P(compra)]\n× 2.500"];
+  r -> c [label="8 · 200 Top-10 explicado\n(p95 260 ms con 20 usuarios)", constraint=false];
+  r -> q [label="9 · auditoría\n(no bloquea)", style=dashed];
+  {rank=same; c; k; a}
+  {rank=same; ca; f; e}
+  {rank=same; r; q}
+}

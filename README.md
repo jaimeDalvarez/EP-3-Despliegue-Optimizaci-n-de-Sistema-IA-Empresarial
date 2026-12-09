@@ -1,4 +1,6 @@
-# ShopFast · Despliegue y optimización de un sistema de IA empresarial (EP3)
+# ShopFast · Sistema de recomendación con IA en AWS (EFT, versión final)
+
+[![ci-cd](https://github.com/jaimeDalvarez/EP-3-Despliegue-Optimizaci-n-de-Sistema-IA-Empresarial/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/jaimeDalvarez/EP-3-Despliegue-Optimizaci-n-de-Sistema-IA-Empresarial/actions/workflows/ci-cd.yml)
 
 **ITY1102 Arquitectura de Sistemas de Inteligencia Artificial · Duoc UC · Equipo 3**
 
@@ -24,6 +26,27 @@ flowchart LR
     subgraph EC2["EC2 t3.medium - Docker Compose"]
       C; A; D; R; W; DB
     end
+```
+
+## Novedades de la EFT
+
+| Requisito de la pauta | Dónde está |
+|---|---|
+| Pipeline CI/CD (build, test, deploy) | `.github/workflows/ci-cd.yml` (app) y `modelo.yml` (modelo, blue/green) |
+| Testing unitario, de integración y funcional | `tests/` (37 pruebas, 80 % de cobertura) y `e2e/prueba_funcional.py` (10 casos con el sistema real) |
+| Monitoreo (uso y disponibilidad) | `shopfast/observabilidad.py` (métricas `ShopFast/API`) e `infra/monitoreo.py` (dashboard y 7 alarmas) |
+| Seguridad | HTTPS, API Key, rate limit, IAM; bandit, pip-audit y Trivy en el pipeline |
+| Diagramas C4 (4 niveles), despliegue y flujos | `docs/diagramas/` |
+| Confiabilidad | Fallback a populares si el modelo cae; rollback automático en app y modelo |
+| Evidencias de la ejecución en AWS (EFT) | `docs/evidencias/aws_eft/` (CI, CD con rollback, blue/green bajo carga, CloudWatch, capturas) |
+| Guía de despliegue | `docs/GUIA_DESPLIEGUE.md` (incluye la configuración de GitHub para el CI/CD) |
+| Informe técnico final (arc42) | `docs/entrega/EFT_Equipo3_Fuentes_Alvarez.pdf` y `.docx` |
+
+```bash
+pip install -r requirements-dev.txt
+ruff check . && pytest -v                                   # 37 pruebas
+PREDICTOR=tfserving docker compose --profile local up -d --build
+BASE_URL=http://localhost:8000 SHOPFAST_API_KEY=<clave> PROBAR_FALLBACK=1 python e2e/prueba_funcional.py
 ```
 
 ## Resultados

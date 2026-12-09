@@ -1,0 +1,36 @@
+digraph G {
+  label=<<b>Vista de despliegue en AWS</b>>;
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.5, labelloc=t, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#ffffff", fontcolor="#ffffff", margin="0.18,0.10"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#555555", fontcolor="#333333", arrowsize=0.8];
+  subgraph cluster_aws { label=<<b>AWS · us-east-1 (cuenta AWS Academy, rol LabRole)</b>>; style="rounded"; color="#d86613"; fontcolor="#d86613";
+    subgraph cluster_vpc { label="VPC por defecto · security group shopfast-app-sg (entrada 22, 80, 443)"; style="dashed,rounded"; color="#999999"; fontcolor="#666666";
+      subgraph cluster_ec2 { label="EC2 t3.medium · Amazon Linux 2023 · LabInstanceProfile · IMDSv2"; style="rounded"; color="#438dd5"; fontcolor="#438dd5";
+  caddy [label=<<b>caddy</b><br/><font point-size="9">[contenedor]</font><br/><font point-size="9.5">:80 → :443 (público)</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  api [label=<<b>api</b><br/><font point-size="9">[contenedor ×2 procesos]</font><br/><font point-size="9.5">127.0.0.1:8000</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  dash [label=<<b>dashboard</b><br/><font point-size="9">[contenedor]</font><br/><font point-size="9.5">127.0.0.1:8501</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  rabbit [label=<<b>rabbitmq</b><br/><font point-size="9">[contenedor]</font><br/><font point-size="9.5">127.0.0.1:15672 (túnel SSH)</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  worker [label=<<b>worker</b><br/><font point-size="9">[contenedor]</font><br/><font point-size="9.5">volumen eventos</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+      }
+    }
+    subgraph cluster_sm { label="SageMaker AI"; style="rounded"; color="#438dd5"; fontcolor="#438dd5";
+  ep [label=<<b>shopfast-endpoint</b><br/><font point-size="9">[real-time · variante AllTraffic]</font><br/><font point-size="9.5">ml.m5.large · 1-3 instancias<br/>target 70 inv/instancia/min</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+  nb [label=<<b>Notebook instance</b><br/><font point-size="9">[ml.t3.medium]</font><br/><font point-size="9.5">Entrenamiento y pruebas de carga</font>>, fillcolor="#438dd5", fontcolor="#ffffff", shape=box];
+    }
+  s3 [label=<<b>S3 sagemaker-us-east-1-&lt;cuenta&gt;</b><br/><font point-size="9">[bucket]</font><br/><font point-size="9.5">shopfast/model/&lt;fecha&gt;/ · shopfast/app/releases/&lt;sha&gt;.zip<br/>current · previous · env (SSE-AES256)</font>>, fillcolor="#d86613", fontcolor="#ffffff", shape=cylinder];
+  cw [label=<<b>CloudWatch</b><br/><font point-size="9">[servicio]</font><br/><font point-size="9.5">Dashboard ShopFast-Operacion<br/>7 alarmas · logs del endpoint</font>>, fillcolor="#d86613", fontcolor="#ffffff", shape=box];
+  ssm [label=<<b>Systems Manager</b><br/><font point-size="9">[Run Command]</font><br/><font point-size="9.5">Despliegue sin SSH</font>>, fillcolor="#d86613", fontcolor="#ffffff", shape=box];
+  aas [label=<<b>Application Auto Scaling</b><br/><font point-size="9">[servicio]</font><br/><font point-size="9.5">Target tracking</font>>, fillcolor="#d86613", fontcolor="#ffffff", shape=box];
+  }
+  internet [label=<<b>Internet</b><br/><font point-size="9">[Clientes, tienda, Postman]</font><br/><font point-size="9.5">api.&lt;ip&gt;.sslip.io · dashboard.&lt;ip&gt;.sslip.io</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  gha [label=<<b>GitHub Actions</b><br/><font point-size="9">[runner ubuntu-latest]</font><br/><font point-size="9.5">credenciales temporales en Secrets</font>>, fillcolor="#8a8a8a", fontcolor="#ffffff", shape=box];
+  internet -> caddy [label="HTTPS 443"];
+  caddy -> api; caddy -> dash; dash -> api; api -> rabbit; rabbit -> worker;
+  api -> ep [label="HTTPS + SigV4"];
+  aas -> ep [label="ajusta instancias"];
+  ep -> cw [style=dashed]; api -> cw [style=dashed, label="ShopFast/API"];
+  nb -> s3; s3 -> ep [label="model.tar.gz"];
+  gha -> s3 [label="release"]; gha -> ssm [label="send_command"]; ssm -> caddy [label="docker compose up", lhead=cluster_ec2, style=dashed];
+  gha -> ep [label="update_endpoint\nblue/green", style=dashed];
+}

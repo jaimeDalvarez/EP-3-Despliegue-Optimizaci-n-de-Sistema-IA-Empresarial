@@ -1,0 +1,58 @@
+Etapa de calidad del pipeline (job "calidad" de ci-cd.yml) ejecutada en AWS · 8/12/2026
+Contenedor python:3.11-slim en el notebook de SageMaker, mismos comandos que GitHub Actions.
+(Extracto de la salida; se omiten las líneas de instalación de pip y la tabla de cobertura por archivo.)
+
+== Entorno: python:3.11-slim (igual que el job calidad de GitHub Actions)
+Python 3.11.18
+== 1. Lint (ruff)
+All checks passed!
+== 2. Analisis estatico de seguridad (bandit)
+Sin hallazgos de severidad media o alta
+== 3. Auditoria de dependencias (pip-audit)
+No known vulnerabilities found        (api/requirements.txt)
+No known vulnerabilities found        (dashboard/requirements.txt)
+== 4. Puerta de calidad del modelo
+APROBADO: el modelo cumple la puerta de calidad
+== 5. Pruebas (pytest + cobertura)
+platform linux -- Python 3.11.18, pytest-8.3.4, pluggy-1.7.0
+tests/test_api.py::test_cp12_health_sin_autenticacion PASSED
+tests/test_api.py::test_cp13_rechaza_sin_api_key_valida[headers0] PASSED
+tests/test_api.py::test_cp13_rechaza_sin_api_key_valida[headers1] PASSED
+tests/test_api.py::test_cp14_recomendaciones_contrato PASSED
+tests/test_api.py::test_cp15_validacion_de_parametros[params0-USR_04235] PASSED
+tests/test_api.py::test_cp15_validacion_de_parametros[params1-USR_04235] PASSED
+tests/test_api.py::test_cp15_validacion_de_parametros[params2-USR_04235] PASSED
+tests/test_api.py::test_cp15_validacion_de_parametros[params3-usuario-invalido] PASSED
+tests/test_api.py::test_cp16_rate_limiting PASSED
+tests/test_api.py::test_cp17_predicciones_por_lote PASSED
+tests/test_api.py::test_cp18_producto_inexistente PASSED
+tests/test_api.py::test_cp19_evento_se_publica_en_la_cola PASSED
+tests/test_api.py::test_cp20_evento_invalido PASSED
+tests/test_api.py::test_cp21_recomendacion_queda_auditada PASSED
+tests/test_api.py::test_cp22_endpoint_caido_fallback_populares PASSED
+tests/test_api.py::test_cp23_documentacion_openapi PASSED
+tests/test_features.py::test_cp01_etiquetas_de_negocio PASSED
+tests/test_features.py::test_cp02_variables_temporales PASSED
+tests/test_features.py::test_cp03_oof_evita_fuga_de_datos PASSED
+tests/test_features.py::test_cp04_usuario_y_producto_nuevos_reciben_valores_por_defecto PASSED
+tests/test_features.py::test_cp05_preprocesador_serializable_da_mismo_resultado PASSED
+tests/test_features.py::test_cp06_categoria_desconocida_no_rompe PASSED
+tests/test_operacion.py::test_cp28_metricas_cloudwatch_agrega_y_reinicia PASSED
+tests/test_operacion.py::test_cp29_cloudwatch_caido_no_afecta_la_api PASSED
+tests/test_operacion.py::test_cp30_middleware_alimenta_cloudwatch_sin_contar_health PASSED
+tests/test_operacion.py::test_cp31_puerta_de_calidad_rechaza_modelo_degradado PASSED
+tests/test_operacion.py::test_cp32_despliegue_verifica_version_y_salud PASSED
+tests/test_operacion.py::test_cp33_alarmas_alineadas_con_el_caso[...-advertencia-500] PASSED
+tests/test_operacion.py::test_cp33_alarmas_alineadas_con_el_caso[...-critica-1500] PASSED
+tests/test_operacion.py::test_cp33_alarmas_alineadas_con_el_caso[...-tasa-error-critica-5] PASSED
+tests/test_operacion.py::test_cp34_alarmas_de_rollback_existen PASSED
+tests/test_recommender.py::test_cp07_top_n_ordenado_por_relevancia PASSED
+tests/test_recommender.py::test_cp08_filtros_de_negocio PASSED
+tests/test_recommender.py::test_cp09_cada_recomendacion_tiene_explicacion PASSED
+tests/test_recommender.py::test_cp10_cache_evita_reinvocar_el_modelo PASSED
+tests/test_recommender.py::test_cp11_cliente_nuevo_recibe_recomendaciones PASSED
+TOTAL                          680    136    80%
+============================== 36 passed in 5.20s ==============================
+
+Nota: después de esta ejecución se agregó CP-35 (región explícita del cliente CloudWatch, defecto
+encontrado en AWS por la alarma de heartbeat). La suite local queda en 37 pruebas.
